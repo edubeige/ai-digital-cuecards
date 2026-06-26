@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 디지털 발표 큐카드</title>
+  <meta name="description" content="10번 과정과 12번 과정 30분 발표용 iPad 큐카드">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --ink: #172033;
+      --muted: #5d697b;
+      --line: #dce3ee;
+      --surface: #ffffff;
+      --blue: #2563eb;
+      --green: #15803d;
+      --shadow: 0 18px 45px rgba(30, 41, 59, 0.09);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      font-size: 21px;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+    header {
+      padding: 42px 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0;
+      max-width: 860px;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+    .lead {
+      max-width: 840px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: clamp(22px, 2.6vw, 30px);
+    }
+    main { padding: 36px 0 54px; }
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .course {
+      display: grid;
+      min-height: 330px;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 10px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+    }
+    .course:focus-visible {
+      outline: 4px solid #bfdbfe;
+      outline-offset: 4px;
+    }
+    .course strong {
+      color: var(--accent);
+      font-size: 23px;
+    }
+    .course h2 {
+      margin: 10px 0 16px;
+      font-size: clamp(34px, 4vw, 48px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    .course p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 22px;
+    }
+    .meta {
+      align-self: end;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .chip {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 8px 14px;
+      border: 1px solid #c7d2fe;
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 800;
+      background: #f8fafc;
+    }
+    footer {
+      padding: 22px 0 44px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    @media (max-width: 760px) {
+      body { font-size: 19px; }
+      .wrap { width: min(100% - 28px, 1120px); }
+      header { padding-top: 28px; }
+      .course-grid { grid-template-columns: 1fr; }
+      .course { min-height: 280px; padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">AI 디지털 강사 브리핑</p>
+      <h1>30분 발표 큐카드</h1>
+      <p class="lead">iPad에서 바로 열어 큰 글씨로 넘겨 보는 10번 과정, 12번 과정 발표용 정리본입니다.</p>
+    </div>
+  </header>
+  <main class="wrap" aria-label="과정 선택">
+    <div class="course-grid">
+      <a class="course" href="10.html" style="--accent: var(--blue);">
+        <span>
+          <strong>10번 과정</strong>
+          <h2>AI 디지털 기반 교수학습 실행</h2>
+          <p>참여, 협력, 형성평가, AI 피드백을 하나의 수업 판단 루프로 묶는 발표 흐름.</p>
+        </span>
+        <span class="meta">
+          <span class="chip">30분</span>
+          <span class="chip">16차시-19차시</span>
+          <span class="chip">10.html</span>
+        </span>
+      </a>
+      <a class="course" href="12.html" style="--accent: var(--green);">
+        <span>
+          <strong>12번 과정</strong>
+          <h2>평가 결과 기반 교수학습 환류</h2>
+          <p>학생 사고 증거, 데이터 패턴, AI 피드백 검토를 다음 수업 행동으로 연결하는 발표 흐름.</p>
+        </span>
+        <span class="meta">
+          <span class="chip">30분</span>
+          <span class="chip">22차시-24차시</span>
+          <span class="chip">12.html</span>
+        </span>
+      </a>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">Standalone static files. External CSS, JS, fonts, images are not used.</div>
+  </footer>
+</body>
+</html>

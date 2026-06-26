@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12번 과정 30분 발표 큐카드</title>
+  <meta name="description" content="12번 과정 평가 결과 기반 교수학습 환류 30분 발표 큐카드">
+  <style>
+    :root {
+      --accent: #15803d;
+      --accent-dark: #166534;
+      --bg: #f7fbf8;
+      --ink: #15251c;
+      --muted: #5d6b61;
+      --line: #dce9df;
+      --surface: #ffffff;
+      --soft: #edf8f0;
+      --shadow: 0 16px 42px rgba(21, 128, 61, 0.09);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      font-size: 21px;
+      line-height: 1.62;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 251, 248, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 2px;
+      font-weight: 900;
+    }
+    .brand small { color: var(--muted); font-size: 16px; font-weight: 800; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .nav a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .hero { padding: 36px 0 24px; }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent-dark);
+      font-size: 18px;
+      font-weight: 900;
+    }
+    h1 {
+      margin: 0;
+      max-width: 980px;
+      font-size: clamp(42px, 5.2vw, 72px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+    .lead {
+      max-width: 920px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: clamp(22px, 2.4vw, 30px);
+    }
+    .rule {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-top: 26px;
+      padding: 18px 20px;
+      background: var(--soft);
+      border-left: 8px solid var(--accent);
+      border-radius: var(--radius);
+    }
+    .rule strong { color: var(--accent-dark); font-size: 20px; }
+    .rule p { margin: 0; font-size: 25px; font-weight: 900; line-height: 1.42; }
+    main { padding: 8px 0 52px; }
+    .timeline {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .card {
+      display: grid;
+      grid-template-columns: 178px 1fr;
+      gap: 22px;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 96px;
+    }
+    .time {
+      color: var(--accent-dark);
+      font-size: clamp(30px, 3.4vw, 42px);
+      font-weight: 950;
+      line-height: 1.05;
+    }
+    .label {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 17px;
+      font-weight: 800;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 20px 0 8px;
+      color: var(--accent-dark);
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 8px 0 0; padding-left: 1.25em; }
+    li + li { margin-top: 6px; }
+    .cue {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-left: 6px solid var(--accent);
+      background: var(--soft);
+      border-radius: var(--radius);
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.48;
+    }
+    .two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .mini {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfffc;
+    }
+    .mini strong { color: var(--accent-dark); }
+    footer {
+      padding: 24px 0 48px;
+      color: var(--muted);
+      font-size: 17px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 820px) {
+      body { font-size: 19px; }
+      .wrap { width: min(100% - 28px, 1180px); }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .nav { justify-content: flex-start; }
+      .rule, .card { grid-template-columns: 1fr; }
+      .two { grid-template-columns: 1fr; }
+      .hero { padding-top: 26px; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <small>30분 발표 큐카드</small>
+        <span>12번 과정</span>
+      </div>
+      <nav class="nav" aria-label="페이지 이동">
+        <a href="index.html">목록</a>
+        <a href="#open">오프닝</a>
+        <a href="#c22">22차시</a>
+        <a href="#c24">24차시</a>
+        <a href="#qa">예비 Q&A</a>
+        <a href="#close">마무리</a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">평가 결과 기반 교수학습 환류</p>
+      <h1>평가 결과를 다음 수업 행동으로 바꾸는 30분</h1>
+      <p class="lead">발표 중에는 “사고 증거-패턴-AI 초안 검토-환류 결정”을 하나의 흐름으로 계속 되돌려 주세요.</p>
+      <div class="rule">
+        <strong>핵심 문장</strong>
+        <p>평가 결과는 끝이 아니라 학생을 다시 보고 다음 수업을 바꾸는 출발점입니다.</p>
+      </div>
+    </div>
+  </section>
+  <main class="wrap">
+    <section class="timeline" aria-label="발표 시간표">
+      <article class="card" id="open">
+        <div class="time">0:00-2:00<span class="label">오프닝</span></div>
+        <div>
+          <h2>12번 과정의 방향을 먼저 고정</h2>
+          <p>“평가를 빨리 처리하는 과정”이 아니라 “평가 결과를 다음 수업 행동으로 바꾸는 과정”이라고 시작합니다.</p>
+          <ul>
+            <li>Snorkl, Gemini, Sheets, Brisk를 도구 목록이 아니라 환류 장면으로 묶기.</li>
+            <li>AI가 피드백을 만들었다는 것과 학생이 다음 행동을 알게 되었다는 것은 다르다고 말하기.</li>
+            <li>학생의 사고 증거, 패턴, AI 피드백 초안, 다음 수업 결정의 흐름을 반복하기.</li>
+          </ul>
+          <div class="cue">말문: “평가 결과는 끝이 아닙니다. 다음 수업을 바꾸는 출발점입니다.”</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="time">2:00-5:00<span class="label">필요성</span></div>
+        <div>
+          <h2>평가 결과는 많아졌지만 환류는 자동으로 일어나지 않는다</h2>
+          <p>디지털 도구는 점수, 문항, 학생군을 보여 줄 수 있지만 다음 수업 도입, 미니레슨, 개별 피드백을 결정하는 사람은 교사입니다.</p>
+          <ul>
+            <li>좋은 피드백은 방법보다 학생의 다음 학습 행동이 보이느냐로 판단.</li>
+            <li>AI 피드백의 품질은 자연스러운 문장이 아니라 근거성, 실행성, 안전성, 환류성으로 확인.</li>
+            <li>발표 전체에서 “다음 수업에서 무엇을 바꿀까?”를 마지막 질문으로 유지.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card" id="c22">
+        <div class="time">5:00-12:00<span class="label">22차시</span></div>
+        <div>
+          <h2>정답만 보지 말고 학생 사고 과정을 본다</h2>
+          <p>22차시는 Snorkl 기능 소개보다 “같은 정답, 다른 사고”를 보게 하는 시간이 핵심입니다.</p>
+          <ul>
+            <li>음성 설명, 식, 표, 그림, AI 즉각 피드백, 재시도 여부, 교사용 결과 화면을 학습 증거로 보기.</li>
+            <li>정답은 맞았지만 개념이 흔들리는 학생, 오답이지만 전략은 좋은 학생을 구분하기.</li>
+            <li>Snorkl은 피드백 완료가 아니라 환류의 출발점이라고 정리하기.</li>
+          </ul>
+          <div class="cue">강조: “정답만 보면 학생의 생각이 사라집니다.”</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="time">12:00-18:00<span class="label">23차시</span></div>
+        <div>
+          <h2>시트에 모이면 학생군이 보인다</h2>
+          <p>23차시는 학생 응답을 모아 개별 피드백과 학생군별 지원 단서를 함께 찾는 구간입니다.</p>
+          <ul>
+            <li>한 명씩 보면 개별 단서, 표로 모으면 공통 보완점과 학생군별 지원 단서가 보임.</li>
+            <li>AI 분석 초안과 교사 판단을 구분하기.</li>
+            <li>학생 정보는 익명화하고 불필요한 식별 정보와 민감 정보를 넣지 않기.</li>
+          </ul>
+          <div class="cue">네 질문: 근거성, 실행성, 안전성, 환류성으로 AI 피드백 초안을 검토합니다.</div>
+        </div>
+      </article>
+
+      <article class="card" id="c24">
+        <div class="time">18:00-25:00<span class="label">24차시</span></div>
+        <div>
+          <h2>AI 피드백 초안을 환류 결정으로 완성한다</h2>
+          <p>24차시는 Brisk가 피드백을 달아 주는 장면보다 교사가 루브릭으로 검토하고 승인하는 장면을 앞세웁니다.</p>
+          <ul>
+            <li>루브릭이 선명해야 AI 피드백도 평가 목표를 향함.</li>
+            <li>학생 글의 실제 내용, 루브릭 기준, 바로 고칠 다음 행동, 안전한 표현을 확인.</li>
+            <li>같은 주제라도 학생마다 피드백 지점이 다르다는 점을 사례로 보여 주기.</li>
+            <li>마지막에는 학생 피드백, 학생군 지원, 다음 수업 개선 중 무엇으로 이어질지 결정하기.</li>
+          </ul>
+          <div class="cue">말문: “Brisk가 피드백을 단 순간이 끝이 아닙니다. 내일 무엇을 다시 가르칠지 정하는 순간이 환류입니다.”</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="time">25:00-28:00<span class="label">운영 감각</span></div>
+        <div>
+          <h2>4시간 전체도 환류 행동 하나를 남기는 방향으로 운영</h2>
+          <p>긴 운영표를 설명하기보다, 강사가 현장에서 붙잡을 기준만 짧게 전달합니다.</p>
+          <ul>
+            <li>도구 가입과 화면 따라 하기로 채우지 않기.</li>
+            <li>각 차시마다 산출물 하나: 22차시 지원 단서, 23차시 학생군 피드백 초안, 24차시 교사 피드백 수정본과 다음 수업 개선안.</li>
+            <li>수업 전체를 다시 설계하자는 것이 아니라 다음 수업에서 바꿀 장면 하나를 정하게 하기.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card" id="qa">
+        <div class="time">현장 반응<span class="label">예비 Q&A</span></div>
+        <div>
+          <h2>질문은 단정하지 말고 대체 활동까지 제시</h2>
+          <div class="two">
+            <div class="mini"><strong>“AI 피드백을 믿어도 되나요?”</strong><br>믿자는 과정이 아니라 근거성, 실행성, 안전성, 환류성으로 의심하고 검토하는 과정입니다.</div>
+            <div class="mini"><strong>“데이터가 다음 수업이랑 어떻게 연결되죠?”</strong><br>다음 수업 도입, 소그룹 미니레슨, 개별 피드백 중 하나로 연결해 보겠습니다.</div>
+            <div class="mini"><strong>“Snorkl이 바로 되나요?”</strong><br>계정, 학생 참여 방식, 마이크 권한을 사전 확인하고 예시 응답을 준비합니다.</div>
+            <div class="mini"><strong>“Brisk 설치가 어려우면요?”</strong><br>설치에 매달리지 말고 생성된 피드백 예시를 루브릭으로 검토하는 활동으로 전환합니다.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="close">
+        <div class="time">28:00-30:00<span class="label">마무리</span></div>
+        <div>
+          <h2>피드백보다 환류 결정이 남으면 성공</h2>
+          <ol>
+            <li>학생의 사고 과정을 본다.</li>
+            <li>여러 학생의 응답을 모아 패턴을 본다.</li>
+            <li>AI 피드백 초안을 루브릭과 교사 판단으로 검토한다.</li>
+            <li>다음 수업에서 무엇을 바꿀지 정한다.</li>
+          </ol>
+          <div class="cue">마무리: “AI는 출발점을 조금 더 빨리 보여 줄 수 있지만, 방향을 정하는 사람은 여전히 교사입니다.”</div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Source condensed for 30-minute presenter cue-card use only. No external dependencies.</div>
+  </footer>
+</body>
+</html>
