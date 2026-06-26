@@ -1,11 +1,7 @@
-# AI 디지털 발표 큐카드
+# 강사 연수 발표 참고본
 
-Publish-only static folder for the iPad presenter cue cards.
+10번 과정과 12번 과정의 기존 Markdown 스크립트를 내용 수정 없이 HTML로 변환한 GitHub Pages 배포본입니다.
 
-Files:
-
-- `index.html`: landing page
-- `10.html`: 10번 과정 30분 발표 큐카드
-- `12.html`: 12번 과정 30분 발표 큐카드
-
-The HTML files are standalone and use embedded CSS only. No PDFs, images, source Markdown, temporary files, or evidence files belong in this folder.
+- `10.html`: 10번 과정 강사 대상 소개 스크립트
+- `12.html`: 12번 과정 강사 대상 소개 스크립트
+- 각 문서 하단에는 원문 Markdown을 그대로 볼 수 있는 접기 영역이 있습니다.

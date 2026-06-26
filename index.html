@@ -3,165 +3,331 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI 디지털 발표 큐카드</title>
-  <meta name="description" content="10번 과정과 12번 과정 30분 발표용 iPad 큐카드">
+  <title>강사 연수 발표 참고본</title>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --ink: #172033;
-      --muted: #5d697b;
-      --line: #dce3ee;
-      --surface: #ffffff;
-      --blue: #2563eb;
-      --green: #15803d;
-      --shadow: 0 18px 45px rgba(30, 41, 59, 0.09);
-      --radius: 8px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
-      font-size: 21px;
-      line-height: 1.6;
-    }
-    a { color: inherit; }
-    .wrap {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-    header {
-      padding: 42px 0 24px;
-      border-bottom: 1px solid var(--line);
-    }
-    .eyebrow {
-      margin: 0 0 10px;
-      color: var(--muted);
-      font-size: 18px;
-      font-weight: 700;
-    }
-    h1 {
-      margin: 0;
-      max-width: 860px;
-      font-size: clamp(42px, 6vw, 72px);
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-    .lead {
-      max-width: 840px;
-      margin: 20px 0 0;
-      color: var(--muted);
-      font-size: clamp(22px, 2.6vw, 30px);
-    }
-    main { padding: 36px 0 54px; }
-    .course-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .course {
-      display: grid;
-      min-height: 330px;
-      padding: 28px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-top: 10px solid var(--accent);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      text-decoration: none;
-    }
-    .course:focus-visible {
-      outline: 4px solid #bfdbfe;
-      outline-offset: 4px;
-    }
-    .course strong {
-      color: var(--accent);
-      font-size: 23px;
-    }
-    .course h2 {
-      margin: 10px 0 16px;
-      font-size: clamp(34px, 4vw, 48px);
-      line-height: 1.15;
-      letter-spacing: 0;
-    }
-    .course p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 22px;
-    }
-    .meta {
-      align-self: end;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 28px;
-    }
-    .chip {
-      display: inline-flex;
-      min-height: 44px;
-      align-items: center;
-      padding: 8px 14px;
-      border: 1px solid #c7d2fe;
-      border-radius: 999px;
-      color: var(--accent);
-      font-size: 18px;
-      font-weight: 800;
-      background: #f8fafc;
-    }
-    footer {
-      padding: 22px 0 44px;
-      color: var(--muted);
-      font-size: 17px;
-    }
-    @media (max-width: 760px) {
-      body { font-size: 19px; }
-      .wrap { width: min(100% - 28px, 1120px); }
-      header { padding-top: 28px; }
-      .course-grid { grid-template-columns: 1fr; }
-      .course { min-height: 280px; padding: 22px; }
-    }
-  </style>
+:root {
+  color-scheme: light;
+  --ink: #18202a;
+  --muted: #657284;
+  --paper: #ffffff;
+  --soft: #f5f7fb;
+  --line: #dfe5ee;
+  --accent: #2563eb;
+  --accent-soft: #eaf1ff;
+  --quote: #f8fafc;
+  --shadow: 0 18px 48px rgba(21, 31, 48, 0.10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--soft);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  line-height: 1.72;
+  letter-spacing: 0;
+}
+a { color: inherit; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(223, 229, 238, 0.9);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+}
+.header-inner {
+  width: min(1120px, calc(100vw - 32px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+.brand strong { font-size: 0.98rem; line-height: 1.3; }
+.brand span { color: var(--muted); font-size: 0.82rem; line-height: 1.3; }
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.nav a, .top-link {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav a[aria-current="page"] {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.page {
+  width: min(1120px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 28px 0 56px;
+}
+.hero {
+  display: grid;
+  gap: 14px;
+  padding: 24px 0 20px;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.meta span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  padding: 4px 10px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 28px;
+  align-items: start;
+}
+.article {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  padding: clamp(20px, 4vw, 42px);
+}
+.article > *:first-child { margin-top: 0; }
+.article h1 { display: none; }
+.article h2 {
+  margin: 2.2em 0 0.75em;
+  padding-top: 0.3em;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  line-height: 1.35;
+}
+.article h2:first-of-type { border-top: 0; margin-top: 0.4em; }
+.article h3 {
+  margin: 1.8em 0 0.65em;
+  font-size: 1.18rem;
+  line-height: 1.45;
+}
+.article h4 { margin: 1.5em 0 0.5em; font-size: 1.04rem; }
+.article p { margin: 0.85em 0; }
+.article p, .article li, .article td, .article th, .meta span {
+  overflow-wrap: anywhere;
+}
+.article ul, .article ol { padding-left: 1.35em; margin: 0.8em 0; }
+.article li { margin: 0.32em 0; }
+.article blockquote {
+  margin: 1.2em 0;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--quote);
+  padding: 12px 16px;
+  color: #263142;
+}
+.article blockquote p { margin: 0.35em 0; }
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.15em 0;
+  font-size: 0.94rem;
+}
+.article th, .article td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  vertical-align: top;
+}
+.article th { background: var(--accent-soft); text-align: left; }
+.article pre {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #101827;
+  color: #edf4ff;
+  padding: 16px;
+  line-height: 1.55;
+}
+.article code {
+  border-radius: 6px;
+  background: #eef2f7;
+  padding: 0.08em 0.32em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
+}
+.article pre code { background: transparent; padding: 0; color: inherit; }
+.toc {
+  position: sticky;
+  top: 82px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 28px rgba(21, 31, 48, 0.08);
+  padding: 16px;
+}
+.toc h2 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+.toc a {
+  display: block;
+  border-radius: 8px;
+  padding: 6px 8px;
+  color: #425064;
+  font-size: 0.88rem;
+  line-height: 1.42;
+  text-decoration: none;
+}
+.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+.raw {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  padding: 0;
+  overflow: hidden;
+}
+.raw summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  color: var(--muted);
+  font-weight: 800;
+}
+.raw pre {
+  margin: 0;
+  max-height: 70vh;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  background: #fbfcfe;
+  padding: 18px;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Apple SD Gothic Neo", monospace;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.course-card {
+  display: grid;
+  gap: 12px;
+  min-height: 250px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  text-decoration: none;
+}
+.course-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.course-card h2 { margin: 0; font-size: 1.35rem; line-height: 1.38; }
+.course-card p { margin: 0; color: var(--muted); }
+.course-card .open { align-self: end; color: var(--accent); font-weight: 800; }
+.footer {
+  width: min(1120px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 0 0 36px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+body.course-12 { --accent: #047857; --accent-soft: #e8f7f1; }
+@media (max-width: 860px) {
+  .header-inner { align-items: flex-start; flex-direction: column; }
+  .nav { justify-content: flex-start; }
+  .layout { grid-template-columns: 1fr; }
+  .article, .toc { min-width: 0; width: 100%; }
+  .article table { display: block; overflow-x: auto; }
+  .toc { position: static; order: -1; }
+  .index-grid { grid-template-columns: 1fr; }
+  .article { border-radius: 14px; }
+}
+@media print {
+  .site-header, .toc, .raw, .footer { display: none; }
+  body { background: #fff; }
+  .page { width: auto; padding: 0; }
+  .layout { display: block; }
+  .article { border: 0; box-shadow: none; padding: 0; }
+  .article h1 { display: block; }
+}
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <p class="eyebrow">AI 디지털 강사 브리핑</p>
-      <h1>30분 발표 큐카드</h1>
-      <p class="lead">iPad에서 바로 열어 큰 글씨로 넘겨 보는 10번 과정, 12번 과정 발표용 정리본입니다.</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="목록으로 이동">
+        <strong>강사 연수 발표 참고본</strong>
+        <span>10번·12번 과정 원본 스크립트 표시</span>
+      </a>
+      <nav class="nav" aria-label="문서 이동">
+        <a href="index.html" aria-current="page">목록</a>
+        <a href="10.html">10번</a>
+        <a href="12.html">12번</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap" aria-label="과정 선택">
-    <div class="course-grid">
-      <a class="course" href="10.html" style="--accent: var(--blue);">
-        <span>
-          <strong>10번 과정</strong>
-          <h2>AI 디지털 기반 교수학습 실행</h2>
-          <p>참여, 협력, 형성평가, AI 피드백을 하나의 수업 판단 루프로 묶는 발표 흐름.</p>
-        </span>
-        <span class="meta">
-          <span class="chip">30분</span>
-          <span class="chip">16차시-19차시</span>
-          <span class="chip">10.html</span>
-        </span>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">AI 디지털 기반 교수학습 실행 · 평가 결과 기반 교수학습 환류</p>
+      <h1>강사 연수 발표 참고본</h1>
+      <div class="meta">
+        <span>원문 유지</span>
+        <span>iPad 읽기용</span>
+        <span>GitHub Pages 배포본</span>
+      </div>
+    </section>
+    <section class="index-grid" aria-label="과정 선택">
+      <a class="course-card" href="10.html">
+        <p class="eyebrow">10번 과정</p>
+        <h2>10번 과정 강사 대상 소개 스크립트</h2>
+        <p>764줄 / 26,662자 원본 스크립트를 읽기용 HTML로 표시했습니다.</p>
+        <span class="open">열기</span>
       </a>
-      <a class="course" href="12.html" style="--accent: var(--green);">
-        <span>
-          <strong>12번 과정</strong>
-          <h2>평가 결과 기반 교수학습 환류</h2>
-          <p>학생 사고 증거, 데이터 패턴, AI 피드백 검토를 다음 수업 행동으로 연결하는 발표 흐름.</p>
-        </span>
-        <span class="meta">
-          <span class="chip">30분</span>
-          <span class="chip">22차시-24차시</span>
-          <span class="chip">12.html</span>
-        </span>
+      <a class="course-card" href="12.html">
+        <p class="eyebrow">12번 과정</p>
+        <h2>12번 과정 강사 대상 소개 스크립트</h2>
+        <p>723줄 / 23,529자 원본 스크립트를 읽기용 HTML로 표시했습니다.</p>
+        <span class="open">열기</span>
       </a>
-    </div>
+    </section>
   </main>
-  <footer>
-    <div class="wrap">Standalone static files. External CSS, JS, fonts, images are not used.</div>
-  </footer>
+  <footer class="footer">요약본이 아니라 기존 Markdown 스크립트를 그대로 변환한 표시본입니다.</footer>
 </body>
 </html>

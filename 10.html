@@ -3,340 +3,1809 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>10번 과정 30분 발표 큐카드</title>
-  <meta name="description" content="10번 과정 AI 디지털 기반 교수학습 실행 30분 발표 큐카드">
+  <title>10번 과정 강사 대상 소개 스크립트</title>
+  <meta name="source-sha256" content="96111fdcdca2">
   <style>
-    :root {
-      --accent: #2563eb;
-      --accent-dark: #1d4ed8;
-      --bg: #f7f9fd;
-      --ink: #142033;
-      --muted: #5b6678;
-      --line: #dce5f2;
-      --surface: #ffffff;
-      --soft: #eff6ff;
-      --shadow: 0 16px 42px rgba(37, 99, 235, 0.09);
-      --radius: 8px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
-      font-size: 21px;
-      line-height: 1.62;
-    }
-    a { color: inherit; }
-    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(247, 249, 253, 0.96);
-      border-bottom: 1px solid var(--line);
-    }
-    .topbar {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 10px 0;
-    }
-    .brand {
-      display: flex;
-      min-width: 0;
-      flex-direction: column;
-      gap: 2px;
-      font-weight: 900;
-    }
-    .brand small { color: var(--muted); font-size: 16px; font-weight: 800; }
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-    .nav a {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 17px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .hero { padding: 36px 0 24px; }
-    .eyebrow {
-      margin: 0 0 10px;
-      color: var(--accent-dark);
-      font-size: 18px;
-      font-weight: 900;
-    }
-    h1 {
-      margin: 0;
-      max-width: 980px;
-      font-size: clamp(42px, 5.2vw, 72px);
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-    .lead {
-      max-width: 920px;
-      margin: 18px 0 0;
-      color: var(--muted);
-      font-size: clamp(22px, 2.4vw, 30px);
-    }
-    .rule {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 16px;
-      align-items: center;
-      margin-top: 26px;
-      padding: 18px 20px;
-      background: var(--soft);
-      border-left: 8px solid var(--accent);
-      border-radius: var(--radius);
-    }
-    .rule strong { color: var(--accent-dark); font-size: 20px; }
-    .rule p { margin: 0; font-size: 25px; font-weight: 900; line-height: 1.42; }
-    main { padding: 8px 0 52px; }
-    .timeline {
-      display: grid;
-      gap: 16px;
-      margin-top: 18px;
-    }
-    .card {
-      display: grid;
-      grid-template-columns: 178px 1fr;
-      gap: 22px;
-      padding: 24px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      scroll-margin-top: 96px;
-    }
-    .time {
-      color: var(--accent-dark);
-      font-size: clamp(30px, 3.4vw, 42px);
-      font-weight: 950;
-      line-height: 1.05;
-    }
-    .label {
-      display: block;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 17px;
-      font-weight: 800;
-    }
-    h2 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 3vw, 40px);
-      line-height: 1.18;
-      letter-spacing: 0;
-    }
-    h3 {
-      margin: 20px 0 8px;
-      color: var(--accent-dark);
-      font-size: 22px;
-      line-height: 1.25;
-    }
-    p { margin: 0 0 12px; }
-    ul, ol { margin: 8px 0 0; padding-left: 1.25em; }
-    li + li { margin-top: 6px; }
-    .cue {
-      margin-top: 14px;
-      padding: 16px 18px;
-      border-left: 6px solid var(--accent);
-      background: var(--soft);
-      border-radius: var(--radius);
-      font-size: 23px;
-      font-weight: 800;
-      line-height: 1.48;
-    }
-    .two {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .mini {
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fbfdff;
-    }
-    .mini strong { color: var(--accent-dark); }
-    footer {
-      padding: 24px 0 48px;
-      color: var(--muted);
-      font-size: 17px;
-      border-top: 1px solid var(--line);
-    }
-    @media (max-width: 820px) {
-      body { font-size: 19px; }
-      .wrap { width: min(100% - 28px, 1180px); }
-      .topbar { align-items: flex-start; flex-direction: column; }
-      .nav { justify-content: flex-start; }
-      .rule, .card { grid-template-columns: 1fr; }
-      .two { grid-template-columns: 1fr; }
-      .hero { padding-top: 26px; }
-      .card { padding: 20px; }
-    }
-  </style>
+:root {
+  color-scheme: light;
+  --ink: #18202a;
+  --muted: #657284;
+  --paper: #ffffff;
+  --soft: #f5f7fb;
+  --line: #dfe5ee;
+  --accent: #2563eb;
+  --accent-soft: #eaf1ff;
+  --quote: #f8fafc;
+  --shadow: 0 18px 48px rgba(21, 31, 48, 0.10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--soft);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  line-height: 1.72;
+  letter-spacing: 0;
+}
+a { color: inherit; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(223, 229, 238, 0.9);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+}
+.header-inner {
+  width: min(1120px, calc(100vw - 32px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+.brand strong { font-size: 0.98rem; line-height: 1.3; }
+.brand span { color: var(--muted); font-size: 0.82rem; line-height: 1.3; }
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.nav a, .top-link {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav a[aria-current="page"] {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.page {
+  width: min(1120px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 28px 0 56px;
+}
+.hero {
+  display: grid;
+  gap: 14px;
+  padding: 24px 0 20px;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.meta span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  padding: 4px 10px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 28px;
+  align-items: start;
+}
+.article {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  padding: clamp(20px, 4vw, 42px);
+}
+.article > *:first-child { margin-top: 0; }
+.article h1 { display: none; }
+.article h2 {
+  margin: 2.2em 0 0.75em;
+  padding-top: 0.3em;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  line-height: 1.35;
+}
+.article h2:first-of-type { border-top: 0; margin-top: 0.4em; }
+.article h3 {
+  margin: 1.8em 0 0.65em;
+  font-size: 1.18rem;
+  line-height: 1.45;
+}
+.article h4 { margin: 1.5em 0 0.5em; font-size: 1.04rem; }
+.article p { margin: 0.85em 0; }
+.article p, .article li, .article td, .article th, .meta span {
+  overflow-wrap: anywhere;
+}
+.article ul, .article ol { padding-left: 1.35em; margin: 0.8em 0; }
+.article li { margin: 0.32em 0; }
+.article blockquote {
+  margin: 1.2em 0;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--quote);
+  padding: 12px 16px;
+  color: #263142;
+}
+.article blockquote p { margin: 0.35em 0; }
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.15em 0;
+  font-size: 0.94rem;
+}
+.article th, .article td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  vertical-align: top;
+}
+.article th { background: var(--accent-soft); text-align: left; }
+.article pre {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #101827;
+  color: #edf4ff;
+  padding: 16px;
+  line-height: 1.55;
+}
+.article code {
+  border-radius: 6px;
+  background: #eef2f7;
+  padding: 0.08em 0.32em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
+}
+.article pre code { background: transparent; padding: 0; color: inherit; }
+.toc {
+  position: sticky;
+  top: 82px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 28px rgba(21, 31, 48, 0.08);
+  padding: 16px;
+}
+.toc h2 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+.toc a {
+  display: block;
+  border-radius: 8px;
+  padding: 6px 8px;
+  color: #425064;
+  font-size: 0.88rem;
+  line-height: 1.42;
+  text-decoration: none;
+}
+.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+.raw {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  padding: 0;
+  overflow: hidden;
+}
+.raw summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  color: var(--muted);
+  font-weight: 800;
+}
+.raw pre {
+  margin: 0;
+  max-height: 70vh;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  background: #fbfcfe;
+  padding: 18px;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Apple SD Gothic Neo", monospace;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.course-card {
+  display: grid;
+  gap: 12px;
+  min-height: 250px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  text-decoration: none;
+}
+.course-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.course-card h2 { margin: 0; font-size: 1.35rem; line-height: 1.38; }
+.course-card p { margin: 0; color: var(--muted); }
+.course-card .open { align-self: end; color: var(--accent); font-weight: 800; }
+.footer {
+  width: min(1120px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 0 0 36px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+body.course-12 { --accent: #047857; --accent-soft: #e8f7f1; }
+@media (max-width: 860px) {
+  .header-inner { align-items: flex-start; flex-direction: column; }
+  .nav { justify-content: flex-start; }
+  .layout { grid-template-columns: 1fr; }
+  .article, .toc { min-width: 0; width: 100%; }
+  .article table { display: block; overflow-x: auto; }
+  .toc { position: static; order: -1; }
+  .index-grid { grid-template-columns: 1fr; }
+  .article { border-radius: 14px; }
+}
+@media print {
+  .site-header, .toc, .raw, .footer { display: none; }
+  body { background: #fff; }
+  .page { width: auto; padding: 0; }
+  .layout { display: block; }
+  .article { border: 0; box-shadow: none; padding: 0; }
+  .article h1 { display: block; }
+}
+</style>
 </head>
-<body>
-  <header>
-    <div class="wrap topbar">
-      <div class="brand">
-        <small>30분 발표 큐카드</small>
-        <span>10번 과정</span>
-      </div>
-      <nav class="nav" aria-label="페이지 이동">
+<body class="course-10">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="목록으로 이동">
+        <strong>강사 연수 발표 참고본</strong>
+        <span>원본 스크립트 표시</span>
+      </a>
+      <nav class="nav" aria-label="문서 이동">
         <a href="index.html">목록</a>
-        <a href="#open">오프닝</a>
-        <a href="#c16">16차시</a>
-        <a href="#c19">19차시</a>
-        <a href="#close">마무리</a>
+        <a href="10.html" aria-current="page">10번</a>
+        <a href="12.html">12번</a>
       </nav>
     </div>
   </header>
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">AI 디지털 기반 교수학습 실행</p>
-      <h1>도구 설명보다 수업 판단 루프를 남기는 30분</h1>
-      <p class="lead">발표 중에는 “참여-협력-형성평가-피드백”을 네 도구가 아니라 하나의 환류 흐름으로 연결해 주세요.</p>
-      <div class="rule">
-        <strong>핵심 문장</strong>
-        <p>AI를 수업에 하나 더 얹는 시간이 아니라, 학생을 더 잘 보기 위한 판단 루프를 연습하는 시간입니다.</p>
+  <main class="page" id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">10번 과정</p>
+      <h1 id="page-title">10번 과정 강사 대상 소개 스크립트</h1>
+      <div class="meta">
+        <span>764줄</span>
+        <span>26,662자</span>
+        <span>출처: 10과정_AI디지털기반_교수학습실행_강사소개_스크립트.md</span>
       </div>
-    </div>
-  </section>
-  <main class="wrap">
-    <section class="timeline" aria-label="발표 시간표">
-      <article class="card" id="open">
-        <div class="time">0:00-2:00<span class="label">오프닝</span></div>
-        <div>
-          <h2>10번 과정의 방향을 먼저 고정</h2>
-          <p>“AI 도구를 많이 아는 교사”가 아니라 “AI와 디지털 자료를 수업 판단에 연결하는 교사”를 돕는 과정이라고 시작합니다.</p>
-          <ul>
-            <li>PDF 분량을 설명하지 말고 네 번의 수업 루틴을 안전하게 경험시키는 교안이라고 말하기.</li>
-            <li>16차시는 학생 생각을 꺼내고, 17차시는 연결하고, 18차시는 흔들림을 확인하고, 19차시는 다음 행동으로 돌려보낸다고 묶기.</li>
-            <li>도구 투어로 흐르면 “내일 3교시에 뭘 하지?”만 남는다는 점을 짚기.</li>
-          </ul>
-          <div class="cue">말문: “도구는 빠르게, 판단은 천천히, 환류는 구체적으로 가겠습니다.”</div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="time">2:00-5:00<span class="label">필요성</span></div>
-        <div>
-          <h2>데이터는 많아졌지만 판단은 자동화되지 않는다</h2>
-          <p>응답 수, 투표 결과, 게임 점수, AI 산출물이 생겨도 “무엇을 다시 묻고, 누구를 도와주고, 어떤 활동을 바꿀지”는 교사의 전문성으로 결정됩니다.</p>
-          <ul>
-            <li>AI·디지털 도구는 교사를 대체하는 것이 아니라 놓치기 쉬운 학습 증거를 보게 하는 도구.</li>
-            <li>학생의 “챗GPT로 하면 되죠?”에는 “그 답의 근거는 어디에 있니?”로 연결.</li>
-            <li>하이테크가 하이 레이버가 되지 않도록 각 활동 끝에 다음 수업 행동을 남기기.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="card" id="c16">
-        <div class="time">5:00-10:00<span class="label">16차시</span></div>
-        <div>
-          <h2>참여는 클릭이 아니라 사고의 가시화</h2>
-          <p>16차시의 핵심은 접속 성공이 아니라 학생 생각이 드러나는 도입 질문 설계입니다.</p>
-          <ul>
-            <li>흐름은 질문-응답-판단. 접속 설명은 짧게, 질문 개선에 시간을 쓰기.</li>
-            <li>“인공지능이란 무엇인가요?”보다 “AI가 도와주면 좋지만 선생님이 꼭 판단해야 하는 일은?”처럼 맥락을 묻기.</li>
-            <li>응답 결과를 보고 다음 발문을 어떻게 바꿀지까지 연결하기.</li>
-          </ul>
-          <div class="cue">강조: “참여는 손가락이 움직인 횟수가 아니라, 학생 생각이 보이는 정도입니다.”</div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="time">10:00-15:00<span class="label">17차시</span></div>
-        <div>
-          <h2>협력은 모둠으로 앉힌다고 생기지 않는다</h2>
-          <p>협업 보드 사용법보다 개인 활동을 협력 활동으로 바꾸는 구조를 보게 합니다.</p>
-          <ul>
-            <li>역할, 책무성, 상호의존, 상호작용을 확인하기.</li>
-            <li>한 화면에 생각을 모으고, 관계를 연결하고, 친구 생각에 질문을 남기는가를 보기.</li>
-            <li>결과 이미지보다 생각이 이동한 흔적을 보게 하기.</li>
-          </ul>
-          <div class="cue">질문: “친구의 생각 때문에 내 생각이 바뀐 지점이 있나요?”</div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="time">15:00-20:00<span class="label">18차시</span></div>
-        <div>
-          <h2>게임형 형성평가는 점수판이 아니라 약점 지도</h2>
-          <p>Gimkit 같은 도구는 현장을 살리지만, 발표의 초점은 게임 모드가 아니라 문항 질과 결과 해석입니다.</p>
-          <ul>
-            <li>AI 문항은 빠르게 만들 수 있어도 정답, 오답 보기, 난이도는 교사가 검토해야 함.</li>
-            <li>문항별, 학생별 결과를 읽고 보충 지도와 피드백으로 연결하기.</li>
-            <li>경쟁이 학습 목표를 잡아먹지 않게 운영 기준을 잡기.</li>
-          </ul>
-          <div class="cue">말문: “점수판은 박수용, 문항별 결과는 수업용입니다.”</div>
-        </div>
-      </article>
-
-      <article class="card" id="c19">
-        <div class="time">20:00-25:00<span class="label">19차시</span></div>
-        <div>
-          <h2>AI 피드백은 초안, 최종 판단은 교사</h2>
-          <p>19차시는 Brisk 시연 욕심을 줄이고 생성보다 검토를 앞세우는 시간이 되어야 합니다.</p>
-          <ul>
-            <li>강사가 3분 시연 후 참가자는 짧은 글로 읽기 수준 변경을 실습.</li>
-            <li>산출물을 그대로 쓰지 말고 학년 적합성, 정확성, 누락, 어투를 확인.</li>
-            <li>Brisk Boost나 챗봇도 학생이 어떤 가드레일 안에서 사고하게 했는지로 보기.</li>
-          </ul>
-          <div class="cue">강조: “AI가 10초 만에 자료를 만들어 줬다고 10초 만에 수업에 넣으면 안 됩니다.”</div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="time">25:00-28:00<span class="label">운영 감각</span></div>
-        <div>
-          <h2>4시간 전체도 하나의 수업 루프로 운영</h2>
-          <p>이 구간은 긴 운영안을 읊지 말고, 강사가 붙잡을 운영 원칙만 짧게 전달합니다.</p>
-          <ul>
-            <li>설명 20%, 실습 50%, 토의 30%의 감각 유지.</li>
-            <li>각 차시마다 산출물 하나: 도입 질문, 협력 활동안, 형성평가 문항과 해석 기준, AI 자료 검토본.</li>
-            <li>모든 버튼을 설명하려고 하지 말고 수업에 바로 넣을 작은 장면 하나를 남기게 하기.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="card" id="close">
-        <div class="time">28:00-30:00<span class="label">마무리</span></div>
-        <div>
-          <h2>도구 이름보다 다음 수업 변화가 남으면 성공</h2>
-          <ol>
-            <li>학생 생각을 드러낸다.</li>
-            <li>그 생각을 함께 연결한다.</li>
-            <li>배움의 흔들리는 지점을 확인한다.</li>
-            <li>피드백으로 다시 수업에 돌려보낸다.</li>
-          </ol>
-          <div class="two">
-            <div class="mini"><strong>현장 반응</strong><br>“도구가 너무 많아요.” → “오늘은 도구 이름보다 학생 생각을 볼 장면에 집중하겠습니다.”</div>
-            <div class="mini"><strong>현장 반응</strong><br>“AI가 다 해 주면 교사는 뭘 하나요?” → “AI는 초안, 교사는 우리 반에 맞는지 판단합니다.”</div>
-          </div>
-          <div class="cue">마무리: “AI와 디지털 도구가 수업을 대신하게 하는 과정이 아닙니다. 선생님이 학생을 더 잘 보게 하는 과정입니다.”</div>
-        </div>
-      </article>
     </section>
+    <div class="layout">
+      <article class="article">
+<h1 id="10번-과정-강사-대상-소개-스크립트">10번 과정 강사 대상 소개 스크립트</h1>
+<p>작성일: 2026-06-26  <br>
+대상: 인공지능 활용 선도교사 연수 강사  <br>
+원자료: <code>★초등_공통_F.pdf</code> 394-529쪽, 10번 과정 <code>AI 디지털 기반 교수학습 실행</code>  <br>
+발표 목적: 내가 집필한 10번 과정의 의도, 흐름, 운영 방안을 강사들에게 30분 안에 소개</p>
+<h2 id="한-문장-소개">한 문장 소개</h2>
+<p>10번 과정은 AI와 디지털 도구를 많이 보여주는 시간이 아니라, 학생의 생각을 드러내고, 그 증거를 해석하고, 다음 수업 행동으로 되돌리는 과정을 실습하는 연수입니다.</p>
+<p>조금 더 강사용으로 말하면 이렇게 정리할 수 있습니다.</p>
+<blockquote>
+<p>이 과정의 핵심은 "도구 사용법"이 아니라 "교사의 판단력을 더 잘 작동시키는 수업 루프"입니다.</p>
+<p>참여를 만들고, 협력을 구조화하고, 형성평가 결과를 읽고, AI 피드백을 교사가 검토해서 환류하는 4단계 실행 과정입니다.</p>
+</blockquote>
+<h2 id="강사들이-먼저-공감할-요즘-흐름">강사들이 먼저 공감할 요즘 흐름</h2>
+<p>내일 강사 선생님들에게 가장 먼저 전하면 좋은 감정은 "새로운 걸 또 배워야 한다"가 아니라 "이미 교실에 들어온 AI를 수업답게 정리해 보자"입니다.</p>
+<p>요즘 교사들은 AI를 몰라서만 불안한 것이 아닙니다. 오히려 이미 조금씩 쓰고 있고, 주변에서도 쓰라고 하고, 학생들도 알고 있는데, 어디까지 어떻게 써야 하는지가 애매해서 피곤합니다. 그래서 이 과정의 출발점은 "AI를 더 많이 써 봅시다"보다 이렇게 잡는 편이 좋습니다.</p>
+<blockquote>
+<p>"선생님들께 AI를 하나 더 얹으려는 연수가 아닙니다. 이미 교실 문 앞까지 와 있는 AI를, 우리 수업의 언어로 정리해 보는 시간입니다."</p>
+</blockquote>
+<p>최근 흐름을 세 가지로 정리하면 강사들이 교안의 필요성을 쉽게 잡습니다.</p>
+<table><thead><tr><th>흐름</th><th>강사용 해석</th><th>10번 과정에서 받는 답</th></tr></thead><tbody>
+<tr><td>교사들은 이미 AI를 쓰지만 공식 안내는 부족함</td><td>현장은 빠르게 움직이는데, 교사는 여전히 "이렇게 해도 되나?"를 혼자 판단하는 경우가 많음</td><td>각 도구를 <code>수업 목적 - 학생 활동 - 교사 판단 - 환류</code>로 묶어 안내</td></tr>
+<tr><td>AI가 결과물은 빨리 만들지만 학습을 자동으로 깊게 하지는 않음</td><td>학생이 답을 빨리 얻는 것과 배움이 깊어지는 것은 다름</td><td>참여 응답, 협업 흔적, 형성평가 결과를 다시 발문과 피드백으로 연결</td></tr>
+<tr><td>AI가 시간을 아껴 주기도 하지만 새 업무가 되기도 함</td><td>접속, 계정, 검토, 안전 관리가 늘어나면 "AI 덕분에 일이 줄었다"는 말이 공허해짐</td><td>도구 설명보다 산출물과 운영 루틴을 남김</td></tr>
+</tbody></table>
+<p>발표 중에는 이렇게 풀어 말하면 좋습니다.</p>
+<blockquote>
+<p>"요즘 선생님들이 제일 피곤한 지점은 AI를 전혀 모르는 데서 오는 불안이 아니라, 이미 여기저기서 AI 이야기가 들리는데 수업으로 어떻게 정리해야 할지 모호하다는 점입니다. 10번 과정은 그 모호함을 네 개의 실행 루틴으로 정리한 교안입니다."</p>
+</blockquote>
+<h2 id="강사가-이-교안을-쉽게-이해하는-법">강사가 이 교안을 쉽게 이해하는 법</h2>
+<p>PDF 394-529쪽을 보면 분량이 커서 처음에는 부담스럽습니다. 하지만 강사에게는 이렇게 설명하면 됩니다.</p>
+<blockquote>
+<p>"136쪽을 다 설명하는 교안이 아니라, 4개의 수업 루틴을 한 번씩 경험시키는 교안입니다."</p>
+</blockquote>
+<p>네 차시는 도구별 묶음이 아니라 루틴별 묶음입니다.</p>
+<table><thead><tr><th>차시</th><th>강사가 기억할 한 문장</th><th>참가자가 가져갈 산출물</th><th>피해야 할 함정</th></tr></thead><tbody>
+<tr><td>16차시</td><td>참여는 클릭이 아니라 사고의 가시화</td><td>학생 사고가 드러나는 도입 질문 1개</td><td>접속 성공을 참여 성공으로 착각하기</td></tr>
+<tr><td>17차시</td><td>협력은 모둠 배치가 아니라 구조</td><td>역할과 상호작용이 있는 협력 활동안 1개</td><td>같은 파일을 열어 놓고 각자 작업하게 하기</td></tr>
+<tr><td>18차시</td><td>형성평가는 점수판이 아니라 약점 지도</td><td>문항 세트와 결과 해석 기준</td><td>게임의 재미가 평가 목적을 잡아먹게 하기</td></tr>
+<tr><td>19차시</td><td>AI 피드백은 초안, 최종 판단은 교사</td><td>AI 산출물 검토본 또는 피드백 설계안</td><td>AI가 만든 결과를 완성본처럼 다루기</td></tr>
+</tbody></table>
+<p>강사 입장에서는 모든 기능을 다 가르치려 하지 않아도 됩니다. 참가자가 연수장을 나갈 때 아래 네 문장을 말할 수 있으면 성공입니다.</p>
+<ol>
+<li>"응답 도구는 학생 생각을 보이게 하려고 쓴다."</li>
+<li>"협업 도구는 역할과 상호작용을 남기려고 쓴다."</li>
+<li>"게임형 평가는 점수가 아니라 약점을 읽으려고 쓴다."</li>
+<li>"AI 피드백은 교사가 검토하고 수정해서 환류하려고 쓴다."</li>
+</ol>
+<h2 id="강사가-잡고-들어갈-형성평가-루프">강사가 잡고 들어갈 형성평가 루프</h2>
+<p>10번 과정은 도구 순서로 보면 실시간 응답 도구, 협업 보드, Gimkit, Brisk Teaching처럼 보입니다. 하지만 강사가 잡고 들어가야 할 실제 뼈대는 형성평가 루프입니다.</p>
+<pre><code>지금 학생은 어디에 있나?
+        ↓
+어디로 가야 하나?
+        ↓
+어떻게 거기까지 가게 할 것인가?
+        ↓
+잘 가고 있는가?
+        ↓
+다음 수업에서 무엇을 달리할 것인가?</code></pre>
+<p>이 루프로 보면 네 차시의 역할이 선명해집니다.</p>
+<table><thead><tr><th>차시</th><th>루프에서의 역할</th><th>수강생에게 일어나야 할 변화</th></tr></thead><tbody>
+<tr><td>16차시</td><td>지금 학생 25명이 어디 있는지 동시에 본다</td><td>응답 데이터가 수업을 바꾸는 재료라는 것을 안다</td></tr>
+<tr><td>17차시</td><td>학생 생각이 서로 연결되도록 구조를 만든다</td><td>협업 실패는 학생 성향보다 활동 설계 문제일 수 있음을 안다</td></tr>
+<tr><td>18차시</td><td>잘 가고 있는지 문항별로 확인한다</td><td>점수 순위보다 많이 흔들린 문항을 보게 된다</td></tr>
+<tr><td>19차시</td><td>다음 수업에서 무엇을 달리할지 피드백으로 준비한다</td><td>AI는 초안이고 최종 판단은 교사라는 것을 경험한다</td></tr>
+</tbody></table>
+<p>강사 선생님들은 수강생이 "이 앱을 왜 써야 하나요?"라고 물을 때 도구 장점부터 설명하지 않아도 됩니다. 이렇게 답하면 충분합니다.</p>
+<blockquote>
+<p>"이 도구가 지금 우리 반 학생들이 어디에서 흔들리는지 더 빨리 보게 해 주기 때문입니다. 중요한 것은 도구가 아니라, 그 결과를 보고 다음 수업을 어떻게 바꾸느냐입니다."</p>
+</blockquote>
+<h2 id="바로-써먹는-공감-오프닝-5개">바로 써먹는 공감 오프닝 5개</h2>
+<p>강사들이 자기 말투에 맞게 골라 쓸 수 있는 20초짜리 오프닝입니다.</p>
+<ol>
+<li>"오늘 선생님들께 AI를 하나 더 얹으려는 게 아닙니다. 이미 교실에 들어온 AI를 수업 판단 안에 차분히 넣어 보는 시간입니다."</li>
+</ol>
+<ol>
+<li>"AI 연수에서 제일 무서운 건 사실 AI가 아니라 로그인 실패와 와이파이일 때가 많습니다. 그래서 오늘은 도구보다 수업 흐름을 먼저 잡겠습니다."</li>
+</ol>
+<ol>
+<li>"교사는 이미 충분히 바쁩니다. 이 과정은 일을 늘리는 연수가 아니라, AI와 디지털 자료를 봤을 때 무엇을 판단해야 하는지 정리하는 연수입니다."</li>
+</ol>
+<ol>
+<li>"학생들이 이미 '챗GPT로 하면 되죠?'라고 묻는 시대입니다. 이제 우리의 질문은 '쓰지 마'에서 끝나지 않고, '그 답을 어떻게 확인할래?'로 이어져야 합니다."</li>
+</ol>
+<ol>
+<li>"AI가 수업을 대신하게 하는 시간이 아닙니다. 선생님이 학생을 더 잘 보게 하는 시간을 만들자는 것이 이 과정의 핵심입니다."</li>
+</ol>
+<h2 id="10번-과정의-전체-구조">10번 과정의 전체 구조</h2>
+<p>PDF 394-529쪽은 10번 과정 전체이며, 실제 흐름은 네 차시로 나뉩니다.</p>
+<table><thead><tr><th>차시</th><th>PDF 쪽</th><th>주제</th><th>핵심 메시지</th></tr></thead><tbody>
+<tr><td>16차시</td><td>398-432쪽</td><td>AI·디지털 기반 학생 참여 수업의 이해와 도입 활동 설계</td><td>참여는 클릭 수가 아니라 학생 사고의 가시화</td></tr>
+<tr><td>17차시</td><td>433-460쪽</td><td>AI·디지털 기반 협력 학습 활동 설계와 실행</td><td>협업은 도구가 아니라 역할, 책무성, 상호의존, 상호작용의 설계</td></tr>
+<tr><td>18차시</td><td>461-495쪽</td><td>AI·디지털 기반 형성평가 실행과 학습 결과 활용</td><td>게임형 평가는 점수놀이가 아니라 약점 지도 만들기</td></tr>
+<tr><td>19차시</td><td>496-527쪽</td><td>AI·디지털 기반 맞춤형 피드백 설계와 교수학습 환류</td><td>AI 피드백은 초안, 최종 판단은 교사</td></tr>
+</tbody></table>
+<p>교안 앞부분에는 학습 형태가 강의형 20%, 실습형 50%, 토의·토론형 30%로 제시되어 있습니다(397쪽). 따라서 강사는 설명을 많이 하는 사람이 아니라, 실습 흐름을 안전하게 굴러가게 하는 운영자에 가깝습니다.</p>
+<h2 id="요즘-넣으면-좋은-사례-카드">요즘 넣으면 좋은 사례 카드</h2>
+<p>아래 사례는 발표 중간에 20-40초짜리로 끼워 넣기 좋습니다. 너무 길게 설명하지 말고, "그래서 10번 과정과 어떻게 연결되는가"로 바로 넘기면 좋습니다.</p>
+<table><thead><tr><th>사례</th><th>짧은 멘트</th><th>10번 과정 연결</th></tr></thead><tbody>
+<tr><td>AI slop</td><td>2025년 영어권에서는 <code>AI slop</code>이 올해의 단어로 뽑힐 정도였습니다. 대량으로 만든 그럴듯하지만 낮은 품질의 AI 콘텐츠를 말합니다. 수업 자료도 예외가 아닙니다.</td><td>19차시: 생성보다 검토가 중요</td></tr>
+<tr><td>학생의 "그냥 ChatGPT에 물어보면 되죠"</td><td>교사 커뮤니티에서는 학생이 과제를 보자마자 "ChatGPT로 찾으면 되죠"라고 말하는 장면이 자주 공유됩니다. 이제 금지보다 "근거를 어디서 확인했니?"를 묻는 수업 설계가 필요합니다.</td><td>16차시: 응답을 근거와 다음 발문으로 연결</td></tr>
+<tr><td>AI가 만든 오답 보기</td><td>현장 교사들은 AI가 문제를 빨리 만들지만 객관식 정답 위치가 반복되거나, 오답 보기가 허술하거나, 아예 답이 틀리는 사례를 이야기합니다.</td><td>18차시: 문항 질 점검과 결과 해석</td></tr>
+<tr><td>AI 이미지 유행</td><td>2025년에는 특정 애니메이션풍 이미지 변환처럼 AI 이미지 유행이 크게 번졌습니다. 학생들은 이미 AI 이미지를 놀이처럼 접합니다. 그래서 "예쁘다"보다 "출처, 권리, 왜곡, 맥락"을 같이 봐야 합니다.</td><td>17차시: 협업 보드의 시각 자료도 판단 대상</td></tr>
+<tr><td>딥페이크와 초등 안전</td><td>최근 학교 현장에서는 AI 딥페이크가 사이버폭력과 교사 명예훼손 이슈로 다뤄집니다. 초등에서는 학생에게 바로 열어 주기보다 교사 주도 활동 코드와 모니터링이 중요합니다.</td><td>19차시: Brisk Boost와 학생-facing AI 활동 가드레일</td></tr>
+<tr><td>하이테크가 하이 레이버가 되는 순간</td><td>AI 디지털 자료가 맞춤형 학습을 돕는다고 해도 접속 불량, 유해 사이트 감시, 단순 정답률 확인에 그치면 교사의 일이 줄지 않습니다.</td><td>4시간 운영: 도구보다 수업 행동을 남기기</td></tr>
+<tr><td>교사용 맞춤 챗봇</td><td>해외 학교 사례에서는 학교 기준과 교육과정에 맞춘 교사용 수업 설계 챗봇을 만들고, 교사가 수업안을 통과시켜 보는 방식도 나옵니다.</td><td>19차시: 튜터형/역할형 챗봇을 수업 목적에 맞게 고르기</td></tr>
+<tr><td>초등 영어 발음 피드백</td><td>국내 AI 수업 사례에서는 초등 영어에서 AI 발음 피드백 도구를 활용해 수준 차가 큰 학생에게 즉각 피드백을 제공한 사례가 소개되었습니다.</td><td>19차시: AI는 피드백 초안과 반복 연습 지원</td></tr>
+</tbody></table>
+<p>짧은 농담으로 바꾸면 이렇게 말할 수 있습니다.</p>
+<blockquote>
+<p>"AI가 만든 자료는 요즘 너무 빨리 나와서 가끔 수업 자료가 아니라 급식 잔반처럼 나옵니다. 보기엔 양이 많은데, 교사가 한 번은 맛을 봐야 합니다."</p>
+</blockquote>
+<blockquote>
+<p>"AI가 문제를 10개 만들어 주면 고맙습니다. 그런데 정답이 전부 3번이면 그건 평가가 아니라 3번 신앙입니다."</p>
+</blockquote>
+<blockquote>
+<p>"학생이 '챗GPT로 하면 되죠'라고 말할 때, 이제 교사의 질문은 '쓰지 마'에서 끝나지 않습니다. '좋아, 그럼 근거는 어디에 있니?'로 바뀌어야 합니다."</p>
+</blockquote>
+<h2 id="30분-발표-스크립트">30분 발표 스크립트</h2>
+<h3 id="0-00-2-00-오프닝">0:00-2:00 오프닝</h3>
+<p>안녕하세요. 내일 10번 과정, <code>AI 디지털 기반 교수학습 실행</code>을 운영하실 강사 선생님들께 제가 집필한 교안의 의도와 운영 포인트를 간단히 소개드리겠습니다.</p>
+<p>먼저 이 과정을 한 문장으로 말씀드리면, "AI 도구를 많이 아는 교사를 만드는 과정"이 아니라 "AI와 디지털 자료를 수업 판단에 연결하는 교사를 돕는 과정"입니다.</p>
+<p>강사 입장에서 이 교안은 처음 보면 조금 두꺼워 보일 수 있습니다. PDF로는 394쪽부터 529쪽까지라서, 순간적으로 "이걸 4시간 안에 다 하라고요?"라는 생각이 들 수 있습니다. 그런데 걱정하지 않으셔도 됩니다. 이 교안은 136쪽을 다 설명하라는 교안이 아니라, 네 번의 수업 루틴을 안전하게 경험시키라는 교안입니다.</p>
+<p>오늘 강사 선생님들께 제가 부탁드리고 싶은 첫 문장은 이것입니다.</p>
+<blockquote>
+<p>"선생님들께 AI를 하나 더 얹으려는 연수가 아닙니다. 이미 교실에 들어온 AI를 수업 판단 안에 차분히 넣어 보는 시간입니다."</p>
+</blockquote>
+<p>요즘 AI 연수를 하면 자칫 "오늘은 이 사이트, 다음은 저 확장 프로그램, 마지막은 새로 나온 앱"처럼 도구 투어가 되기 쉽습니다. 그러면 연수 끝나고 선생님들 머릿속에는 남는 것이 하나입니다.</p>
+<blockquote>
+<p>"좋은 건 알겠는데, 내일 3교시에는 뭘 하지?"</p>
+</blockquote>
+<p>그래서 10번 과정은 도구를 소개하되, 도구 이름보다 수업 흐름을 앞에 두었습니다. 학생의 생각을 어떻게 드러낼지, 그 데이터를 어떻게 읽을지, 그리고 다음 발문이나 피드백으로 어떻게 이어갈지를 중심으로 구성했습니다.</p>
+<p>강사 선생님들이 이 과정을 운영하실 때 붙잡을 루프는 하나입니다.</p>
+<blockquote>
+<p>지금 학생은 어디에 있나, 어디로 가야 하나, 어떻게 거기까지 가게 할 것인가, 잘 가고 있는가, 다음 수업에서 무엇을 달리할 것인가.</p>
+</blockquote>
+<p>이 루프를 잡으면 도구가 많아 보여도 흐름은 복잡하지 않습니다. 16차시는 학생 생각을 꺼내고, 17차시는 그 생각을 연결하고, 18차시는 흔들리는 지점을 확인하고, 19차시는 다음 수업 행동으로 돌려보내는 과정입니다.</p>
+<p>유머를 살짝 섞어 말하면, AI는 빠른 조교입니다. 그런데 조교가 아무리 빨라도 우리 반 3학년이 쉬는 시간 뒤에 물병을 어디 두고 왔는지는 모릅니다. 더구나 요즘은 <code>AI slop</code>, 그러니까 AI가 대량으로 만든 그럴듯하지만 낮은 품질의 자료가 너무 많아졌습니다. 자료가 빨리 나오는 시대일수록 교사는 "이거 우리 반에 맞나?"를 더 잘 봐야 합니다.</p>
+<h3 id="2-00-5-00-왜-이-과정이-필요한가">2:00-5:00 왜 이 과정이 필요한가</h3>
+<p>교안의 초반부는 "왜 지금 AI·디지털 기반 교수학습 실행인가"를 다룹니다(399-408쪽). 핵심 문제의식은 간단합니다.</p>
+<p>교실에는 25명 안팎의 학생이 있고, 교사는 동시에 모든 학생의 이해 정도, 참여 정도, 오개념, 자신감 변화를 깊이 보기 어렵습니다. 그래서 AI·디지털 도구가 들어올 때 기대하는 바는 "교사를 대체하는 것"이 아니라 "교사가 놓치기 쉬운 학습 증거를 더 잘 보게 하는 것"입니다.</p>
+<p>이때 중요한 문장이 하나 있습니다.</p>
+<blockquote>
+<p>데이터는 많아졌지만 판단은 자동화되지 않는다.</p>
+</blockquote>
+<p>교안 405쪽의 메시지입니다. 이 문장은 강사 선생님들이 과정 전체에서 계속 붙잡아 주시면 좋겠습니다. 응답 수, 투표 결과, 게임 점수, AI가 바꿔 준 글이 생깁니다. 하지만 그것이 곧 수업 판단은 아닙니다. "무엇을 다시 묻고, 누구를 도와주고, 어떤 활동을 바꿀 것인가"는 교사의 전문성으로 결정됩니다.</p>
+<p>UNESCO의 <code>AI Competency Framework for Teachers</code>도 교사의 인간 중심 판단, AI 윤리, AI 교수학습 역량, 전문적 학습을 함께 강조합니다. 즉, 이 과정은 국제적 흐름으로 보아도 "도구 조작"보다 "교사 역량"에 맞춰져 있습니다.</p>
+<p>최근 해외 조사와 보고서에서도 비슷한 흐름이 보입니다. 교사들은 이미 AI를 조금씩 쓰고 있지만, 공식적인 안내와 수업 기준은 충분하지 않은 경우가 많습니다. 또 생성형 AI는 과제 수행을 빠르게 도울 수 있지만, 명확한 교수학습 원리 없이 쓰면 진짜 학습이 깊어졌는지는 불확실합니다. 그래서 내일 강사 선생님들의 역할은 "AI를 써 보세요"가 아니라 "어디에, 왜, 어디까지 쓸지 같이 판단해 봅시다"에 가깝습니다.</p>
+<p>요즘 현장의 재미있는 역설도 있습니다. 학생들은 "그냥 ChatGPT에 물어보면 되죠"라고 말하고, 교사는 "그럼 그 답이 맞는지는 어디서 확인했니?"라고 다시 묻는 시대가 되었습니다. 그래서 이 과정에서 말하는 AI·디지털 실행은 학생에게 답을 빨리 주는 일이 아니라, 근거를 확인하고 생각을 드러내는 장면을 만드는 일입니다.</p>
+<p>또 하나의 흐름은 시간입니다. AI가 교사의 시간을 아껴 준다는 말은 맞습니다. 하지만 접속 문제, 계정 문제, 결과 검토, 안전 관리가 늘어나면 금세 "하이테크"가 "하이 레이버"가 됩니다. 그래서 10번 과정은 도구를 많이 만져 보는 것보다, 각 활동 끝에 "그래서 다음 수업 행동이 무엇인가"를 남기도록 설계했습니다.</p>
+<h3 id="5-00-10-00-16차시-참여는-클릭이-아니라-사고의-가시화">5:00-10:00 16차시: 참여는 클릭이 아니라 사고의 가시화</h3>
+<p>첫 번째 차시는 <code>학생 참여 수업의 이해와 도입 활동 설계</code>입니다(398-432쪽).</p>
+<p>이 차시에서 강사 선생님들이 강조하실 문장은 이것입니다.</p>
+<blockquote>
+<p>참여는 손가락이 움직인 횟수가 아니라, 학생 생각이 보이는 정도입니다.</p>
+</blockquote>
+<p>아이들이 QR을 찍고, 버튼을 누르고, 답을 제출했다고 해서 참여가 완성되는 것은 아닙니다. 선생님들이 정말 보고 싶은 것은 "왜 그렇게 생각했는지", "어디에서 막혔는지", "어떤 오개념을 갖고 있는지"입니다.</p>
+<p>교안은 먼저 모둠 지도안 하나를 고르게 하고(409쪽), 클래스툴 AI 같은 실시간 응답 도구를 활용한 도입 활동 유형을 살펴봅니다(410쪽). 이후 흐름은 <code>질문 - 응답 - 판단</code>입니다(411쪽).</p>
+<p>여기서 강사는 도구 접속 설명을 너무 길게 끌고 가지 않는 것이 좋습니다. 접속, 이름 입력, 참가자 목록 확인은 필요한 만큼만 빠르게 지나가고(412-414쪽), 시간을 더 써야 할 곳은 415-418쪽입니다. 바로 "도입 질문을 학생 사고가 드러나는 질문으로 바꾸기"입니다.</p>
+<p>예를 들어 이런 질문이 있다고 해보겠습니다.</p>
+<blockquote>
+<p>"인공지능이란 무엇인가요?"</p>
+</blockquote>
+<p>나쁜 질문은 아닙니다. 그런데 학생 답은 대체로 "로봇", "챗GPT", "똑똑한 컴퓨터"로 끝날 수 있습니다. 이것을 조금 바꾸면 학생 사고가 보입니다.</p>
+<blockquote>
+<p>"우리 반에서 AI가 도와주면 좋겠지만, 선생님이 꼭 판단해야 하는 일은 무엇일까요?"</p>
+</blockquote>
+<p>이렇게 묻는 순간 학생은 기능보다 맥락을 생각하게 됩니다. 이 과정에서 좋은 질문이 좋은 데이터를 만든다는 메시지를 꼭 잡아 주세요(417쪽).</p>
+<p>더 생활감 있게 가려면 이런 질문도 가능합니다.</p>
+<blockquote>
+<p>"AI가 만든 답을 그대로 믿었다가 곤란해질 수 있는 교실 장면은 무엇일까요?"</p>
+</blockquote>
+<p>아이들은 "숙제", "뉴스", "사진", "친구 얼굴 합성" 같은 말을 꺼낼 수 있습니다. 그러면 강사는 바로 "맞습니다. 그래서 우리는 답을 빨리 얻는 법보다 확인하는 법을 가르쳐야 합니다"로 연결하면 됩니다.</p>
+<p>운영 팁은 간단합니다. 도입 활동은 "재미있게 접속 성공"에서 끝내지 말고, 반드시 "이 응답을 보면 다음 발문을 어떻게 바꿀까요?"까지 가야 합니다(422-431쪽). 투표 역시 정답 고르기가 아니라 생각 분포 읽기라고 설명하면 좋습니다(426쪽).</p>
+<p>이때 사용할 수 있는 가벼운 농담은 이런 정도입니다.</p>
+<blockquote>
+<p>"투표 결과가 25명 중 24명이 A라고 해서 수업이 끝난 것은 아닙니다. 교실에서는 가끔 나머지 1명이 다음 수업의 핵심입니다."</p>
+</blockquote>
+<h3 id="10-00-15-00-17차시-협력은-모둠으로-앉힌다고-생기지-않는다">10:00-15:00 17차시: 협력은 모둠으로 앉힌다고 생기지 않는다</h3>
+<p>두 번째 차시는 <code>AI·디지털 기반 협력 학습 활동 설계와 실행</code>입니다(433-460쪽).</p>
+<p>이 차시의 핵심은 협업 보드나 클래스보드를 쓰는 법이 아닙니다. 더 정확히는 "개인 활동을 협력 활동으로 바꾸는 설계"입니다.</p>
+<p>교안에서는 협업 활동이 무너지는 네 장면을 먼저 짚습니다(435쪽). 한 명만 쓰고, 누군가는 구경하고, 역할이 흐려지고, 결과만 합쳐지는 상황입니다. 초등 교실에서 너무 익숙합니다. 모둠 활동을 시켰는데 발표자는 발표만 하고, 기록자는 기록만 하고, 나머지는 지우개를 굴리는 장면입니다.</p>
+<p>그래서 교안은 협업의 네 가지 약속을 제시합니다(436쪽).</p>
+<ul>
+<li>역할</li>
+<li>책무성</li>
+<li>상호의존</li>
+<li>상호작용</li>
+</ul>
+<p>강사 선생님들은 여기서 "도구보다 구조"를 강조해 주시면 좋겠습니다. T셀파 클래스보드가 예시 도구로 등장하지만(444-449쪽), 중요한 것은 도구명이 아닙니다. 한 화면에 생각을 모으는가, 관계를 연결하는가, 친구 생각에 질문을 남기는가, 과정중심평가 근거가 남는가가 핵심입니다(440-443쪽).</p>
+<p>실습은 개인 활동 하나를 찾아 협력 활동으로 바꾸는 방식으로 운영하면 좋습니다(439쪽). 예를 들어 "환경 보호 방법을 개인별로 적기"를 "우리 동네를 더 좋게 만드는 방법을 마인드맵으로 연결하고, 서로의 아이디어에 보완 질문 남기기"로 바꾸는 식입니다.</p>
+<p>이 차시에서 강사가 계속 던질 질문은 네 가지입니다.</p>
+<ol>
+<li>누가 어떤 역할을 맡나요?</li>
+<li>혼자 해도 되는 일을 억지로 모둠으로 만들고 있지는 않나요?</li>
+<li>친구의 생각을 보고 내 생각이 바뀌는 지점이 있나요?</li>
+<li>활동 결과가 평가와 피드백 근거로 남나요?</li>
+</ol>
+<p>농담은 이렇게 넣을 수 있습니다.</p>
+<blockquote>
+<p>"모둠 활동의 목표는 종이 한 장을 네 명이 동시에 바라보게 하는 것이 아닙니다. 그것은 협력이 아니라 종이 관찰입니다."</p>
+</blockquote>
+<p>요즘 사례로는 AI 이미지 유행을 연결할 수 있습니다. 학생들이 AI로 멋진 이미지를 만들었다고 해도 협업이 된 것은 아닙니다. 누가 어떤 의도로 만들었는지, 어떤 자료를 참고했는지, 친구 의견으로 무엇이 바뀌었는지가 남아야 협력 학습입니다. 그래서 클래스보드나 협업 보드에서는 "결과 이미지"보다 "생각이 이동한 흔적"을 보게 해야 합니다.</p>
+<h3 id="15-00-20-00-18차시-게임형-형성평가는-점수판이-아니라-약점-지도">15:00-20:00 18차시: 게임형 형성평가는 점수판이 아니라 약점 지도</h3>
+<p>세 번째 차시는 <code>AI·디지털 기반 형성평가 실행과 학습 결과 활용</code>입니다(461-495쪽).</p>
+<p>여기서 가장 중요한 경고는 462쪽의 문장입니다.</p>
+<blockquote>
+<p>게이미피케이션은 수업을 게임으로 바꾸는 것이 아니다.</p>
+</blockquote>
+<p>Gimkit 같은 도구를 쓰면 현장이 활기차집니다(480-495쪽). 학생들은 몰입하고, 점수도 나오고, 순위도 나옵니다. 그런데 강사가 놓치지 말아야 할 것은 "재미" 다음입니다. 교안은 결과를 점수표가 아니라 약점 지도로 읽게 합니다(487-490쪽).</p>
+<p>즉, 이 차시의 흐름은 이렇습니다.</p>
+<ol>
+<li>평가 목적에 맞는 문항 유형을 선택한다(467쪽).</li>
+<li>형성평가에 맞는 문항을 구성한다(468쪽).</li>
+<li>공동 출제와 검토를 한다(466-472쪽).</li>
+<li>게임형 활동으로 실행한다(473-479쪽).</li>
+<li>결과를 문항별, 학생별로 읽는다(487-494쪽).</li>
+<li>다음 보충 지도와 피드백으로 연결한다.</li>
+</ol>
+<p>강사 운영의 핵심은 "문항 만들기" 시간을 충분히 주는 것입니다. 게임 모드를 고르는 시간보다 문항의 질을 보는 시간이 중요합니다. 특히 초등에서는 오답 보기가 학생의 흔한 오개념을 담고 있는지가 중요합니다.</p>
+<p>여기서 아주 현실적인 AI 사례를 넣을 수 있습니다. 교사 커뮤니티에서는 AI가 문제를 빨리 만들어 주지만, 객관식 정답 위치가 반복되거나 오답 보기가 너무 허술하거나, 심지어 정답 자체가 틀리는 경우가 공유됩니다. 그래서 "AI가 문항을 만들었다"가 아니라 "교사가 문항을 검토했다"가 형성평가의 출발점입니다.</p>
+<p>강사 멘트로는 이렇게 말할 수 있습니다.</p>
+<blockquote>
+<p>"Gimkit 점수는 아이들이 얼마나 신나게 눌렀는지를 보여줄 수도 있습니다. 하지만 우리가 보고 싶은 것은 '어느 문항에서 많이 흔들렸는가'입니다. 점수판은 박수용, 문항별 결과는 수업용입니다."</p>
+</blockquote>
+<p>그리고 운영상 주의할 점도 있습니다. 게임형 평가는 분위기가 쉽게 과열됩니다. 교안 이미지에도 모드 선택과 참여 방식 안내가 들어가 있습니다(475-477쪽). 강사는 경쟁을 완전히 없앨 필요는 없지만, 경쟁이 학습 목표를 잡아먹지 않게 해야 합니다.</p>
+<h3 id="20-00-25-00-19차시-ai-피드백은-초안-최종-판단은-교사">20:00-25:00 19차시: AI 피드백은 초안, 최종 판단은 교사</h3>
+<p>네 번째 차시는 <code>AI·디지털 기반 맞춤형 피드백 설계와 교수학습 환류</code>입니다(496-527쪽).</p>
+<p>이 차시의 중심 문장은 매우 분명합니다.</p>
+<blockquote>
+<p>AI 피드백은 초안, 최종 판단은 교사.</p>
+</blockquote>
+<p>교안에서는 Brisk Teaching을 활용해 읽기 수준을 바꾸고, 글을 다시 쓰고, 짧게 다듬고, 원문과 변환본을 비교합니다(499-513쪽). 이후 Brisk Boost 활동, AI 질문, 튜터형 챗봇, 역할형 챗봇으로 확장합니다(514-526쪽).</p>
+<p>이 부분은 강사 선생님들이 시연 욕심을 조금 조절하셔야 합니다. 확장 프로그램 설치, 계정 생성, 로그인, 한국어 설정 같은 단계가 있어서 실제 연수에서는 시간이 쉽게 흘러갑니다(500-504쪽). 그래서 준비가 중요합니다.</p>
+<p>추천 운영은 세 단계입니다.</p>
+<ol>
+<li>강사가 먼저 3분 시연한다.</li>
+<li>참가자는 준비된 기사나 짧은 글로 읽기 수준 변경을 실습한다.</li>
+<li>산출물을 그대로 쓰지 않고 "학년 적합성, 정확성, 누락, 어투"를 검토한다.</li>
+</ol>
+<p>이 차시의 핵심은 생성이 아니라 검토입니다. 509쪽에서도 수준별 자료는 생성보다 검토가 중요하다고 말합니다. 강사 선생님들은 AI가 바꿔 준 글이 매끄러워 보여도 초등 학습자에게 적절한지, 개념이 단순화되며 왜곡되지는 않았는지, 어려운 말이 남아 있지는 않은지 확인하게 해야 합니다.</p>
+<p>가볍게 말하면 이렇습니다.</p>
+<blockquote>
+<p>"AI가 10초 만에 자료를 만들어 줬다고 해서 10초 만에 수업에 넣으면 안 됩니다. 즉석밥도 데우고 나서 한 번은 뜨거운지 확인하잖아요."</p>
+</blockquote>
+<p>최근 K-12 AI 연구에서도 비슷한 메시지가 나옵니다. AI 도구는 학생이 도구에 접근해 있는 순간에는 수행을 돕지만, 혼자 해 보는 평가에서는 전이가 불확실하고, 일반 목적 챗봇보다 단계적 사고를 유도하는 가드레일이 있는 도구가 더 유망하다고 정리됩니다. 그래서 Brisk Boost나 챗봇 활동도 "학생이 AI와 대화했다"가 아니라 "어떤 가드레일 안에서 어떤 사고를 하게 했는가"로 봐야 합니다.</p>
+<p>마지막 527쪽은 과정 전체를 다시 묶는 문장입니다.</p>
+<blockquote>
+<p>과정중심평가는 데이터 수집이 아니라 피드백 루프.</p>
+</blockquote>
+<p>이 문장으로 10번 과정을 닫으면 좋습니다. 참여 응답, 협업 보드, 게임 결과, AI 피드백 산출물은 모두 데이터입니다. 하지만 데이터가 수업을 바꾸지 않으면 그냥 파일입니다. 수업을 바꾸는 순간 비로소 교수학습 실행이 됩니다.</p>
+<h3 id="25-00-28-00-4시간-운영-방안">25:00-28:00 4시간 운영 방안</h3>
+<p>실제 운영은 4시간 전체를 도구 설명으로 채우지 않는 것이 중요합니다. 교안의 의도대로라면 설명 20%, 실습 50%, 토의 30%입니다(397쪽).</p>
+<p>4시간을 실제 240분으로 운영한다면 저는 이렇게 권합니다.</p>
+<table><thead><tr><th>시간</th><th>내용</th><th>운영 포인트</th></tr></thead><tbody>
+<tr><td>0-20분</td><td>과정 취지와 전체 루프 소개</td><td>참여-협력-형성평가-피드백을 하나의 환류 흐름으로 안내</td></tr>
+<tr><td>20-65분</td><td>16차시 도입 응답 실습</td><td>질문을 바꾸고, 응답을 다음 발문으로 연결</td></tr>
+<tr><td>65-75분</td><td>휴식</td><td>접속 문제 정리</td></tr>
+<tr><td>75-120분</td><td>17차시 협력 학습 설계</td><td>개인 활동을 협력 활동으로 재설계</td></tr>
+<tr><td>120-130분</td><td>휴식</td><td>산출물 공유 준비</td></tr>
+<tr><td>130-175분</td><td>18차시 형성평가와 Gimkit</td><td>문항 질 점검 후 결과를 약점 지도로 읽기</td></tr>
+<tr><td>175-185분</td><td>휴식</td><td>Brisk 로그인 상태 확인</td></tr>
+<tr><td>185-230분</td><td>19차시 Brisk Teaching/Boost</td><td>생성보다 검토, 챗봇보다 피드백 루프 강조</td></tr>
+<tr><td>230-240분</td><td>정리</td><td>내 수업에 적용할 10분짜리 한 가지 행동 적기</td></tr>
+</tbody></table>
+<p>만약 연수가 4차시, 즉 50분 단위 4개 차시로 운영된다면 전체 200분 기준으로 줄여야 합니다.</p>
+<table><thead><tr><th>차시</th><th>50분 운영</th></tr></thead><tbody>
+<tr><td>1차시</td><td>도입 질문 설계와 실시간 응답</td></tr>
+<tr><td>2차시</td><td>협력 학습 구조와 클래스보드</td></tr>
+<tr><td>3차시</td><td>형성평가 문항, Gimkit, 결과 해석</td></tr>
+<tr><td>4차시</td><td>Brisk Teaching, Brisk Boost, 피드백 환류</td></tr>
+</tbody></table>
+<p>어느 방식이든 강사는 모든 버튼을 완벽히 설명하려고 하지 말고, 각 차시마다 하나의 산출물을 남기게 하면 됩니다.</p>
+<ul>
+<li>16차시 산출물: 학생 사고가 드러나는 도입 질문 1개</li>
+<li>17차시 산출물: 협력 활동 실행안 1개</li>
+<li>18차시 산출물: 형성평가 문항 세트와 결과 해석 기준</li>
+<li>19차시 산출물: AI가 만든 자료를 교사가 검토한 수정본 또는 챗봇 설계안</li>
+</ul>
+<h3 id="28-00-30-00-마무리">28:00-30:00 마무리</h3>
+<p>정리하겠습니다.</p>
+<p>10번 과정은 네 가지 도구 블록처럼 보이지만, 사실 하나의 흐름입니다.</p>
+<ol>
+<li>학생 생각을 드러냅니다.</li>
+<li>그 생각을 함께 연결합니다.</li>
+<li>배움의 흔들리는 지점을 확인합니다.</li>
+<li>피드백으로 다시 수업에 돌려보냅니다.</li>
+</ol>
+<p>그래서 강사 선생님들께 부탁드리고 싶은 운영 원칙은 세 가지입니다.</p>
+<p>첫째, 도구보다 수업 목적을 먼저 말해 주세요.  <br>
+둘째, 산출물보다 판단 과정을 보게 해 주세요.  <br>
+셋째, AI 결과를 그대로 쓰는 것이 아니라 교사가 검토하고 수정하는 경험을 반드시 넣어 주세요.</p>
+<p>이 연수가 잘 운영되었다는 기준은 도구 이름을 몇 개 외웠는지가 아닙니다. 연수 뒤에 수강생이 이런 말을 하면 성공입니다.</p>
+<blockquote>
+<p>"오늘 학생들 응답을 보니까, 이 개념은 내일 다시 짚어야겠어요."</p>
+</blockquote>
+<p>또는 이렇게 말해도 좋습니다.</p>
+<blockquote>
+<p>"이 활동은 우리 반에서 질문을 조금 바꿔서 써 볼 수 있겠어요."</p>
+</blockquote>
+<p>데이터를 보고 다음 수업을 바꾸겠다는 생각이 생겼다면, 10번 과정의 핵심은 전달된 것입니다.</p>
+<p>마지막으로 이런 문장으로 마무리하셔도 좋겠습니다.</p>
+<blockquote>
+<p>"AI와 디지털 도구가 수업을 대신하게 하는 과정이 아닙니다. 선생님이 학생을 더 잘 보게 하는 과정입니다. 도구는 빠르게, 판단은 천천히, 환류는 구체적으로 가면 됩니다."</p>
+</blockquote>
+<h2 id="강사용-운영-메모">강사용 운영 메모</h2>
+<h3 id="꼭-살릴-메시지">꼭 살릴 메시지</h3>
+<ul>
+<li>"AI 디지털 기반 교수학습 실행"은 도구 활용 능력보다 수업 판단 루프가 핵심입니다.</li>
+<li>참여는 클릭이 아니라 사고의 가시화입니다(408쪽).</li>
+<li>협력은 모둠 배치가 아니라 역할, 책무성, 상호의존, 상호작용의 구조입니다(436쪽).</li>
+<li>게임형 평가는 흥미 유발에서 끝나지 않고 보충 지도 자료가 되어야 합니다(479, 487-490쪽).</li>
+<li>AI 피드백은 초안이며, 최종 판단은 교사입니다(497쪽).</li>
+<li>과정중심평가는 데이터 수집이 아니라 피드백 루프입니다(527쪽).</li>
+</ul>
+<h3 id="강사가-조심할-점">강사가 조심할 점</h3>
+<ol>
+<li>도구 가입과 접속이 시간을 잡아먹습니다.</li>
+</ol>
+<p>   Brisk Teaching과 Gimkit은 로그인, 확장 프로그램, 링크 공유 단계가 있어 사전 준비가 필요합니다.</p>
+<ol>
+<li>실습이 "따라 누르기"로만 흘러가면 안 됩니다.</li>
+</ol>
+<p>   각 실습 뒤에는 반드시 "그래서 다음 수업 행동은 무엇인가?"를 물어야 합니다.</p>
+<ol>
+<li>게임형 평가는 분위기 조절이 필요합니다.</li>
+</ol>
+<p>   경쟁은 동기가 될 수 있지만, 학습 목표보다 앞서면 안 됩니다.</p>
+<ol>
+<li>AI 산출물은 검토 대상으로 다루어야 합니다.</li>
+</ol>
+<p>   맞춤형 피드백 차시의 핵심은 생성 속도가 아니라 교사의 수정 판단입니다.</p>
+<ol>
+<li>초등 연수에서는 "학생에게 바로 쓰기"보다 "교사가 먼저 검토하고 조절하기"를 강조하는 편이 안전합니다.</li>
+</ol>
+<p>   특히 개인정보, 학년 적합성, 자료 출처, 편향 가능성을 짧게라도 확인하게 하세요.</p>
+<ol>
+<li>AI 유행을 너무 무겁게만 다루지 말되, 안전 이슈는 빠뜨리지 않습니다.</li>
+</ol>
+<p>   AI 이미지 유행, AI slop, 딥페이크, 학생의 무비판적 복붙은 모두 "요즘 아이들이 이미 만나는 장면"입니다. 겁주기보다 확인 루틴을 가르치는 쪽으로 연결하세요.</p>
+<ol>
+<li>"하이테크"가 "하이 레이버"가 되지 않게 합니다.</li>
+</ol>
+<p>   AI 디지털 자료가 단순 정답률만 보여 주고, 교사는 접속 문제와 감시 업무만 떠안으면 연수 설득력이 떨어집니다. 그래서 각 활동은 반드시 "교사의 다음 행동"으로 끝나야 합니다.</p>
+<h3 id="강사의-마음을-편하게-하는-해석">강사의 마음을 편하게 하는 해석</h3>
+<p>강사 선생님들에게는 아래처럼 말해 주면 좋습니다.</p>
+<blockquote>
+<p>"이 교안은 모든 버튼을 완벽하게 설명하는 교안이 아닙니다. 선생님들이 AI와 디지털 자료를 보고 수업 판단을 어떻게 할지 연습시키는 교안입니다."</p>
+</blockquote>
+<p>운영 중 문제가 생겼을 때도 기준은 간단합니다.</p>
+<table><thead><tr><th>상황</th><th>강사의 대응 방향</th></tr></thead><tbody>
+<tr><td>참가자가 도구 접속에 실패함</td><td>전체 흐름을 멈추지 말고 짝 활동 또는 강사 화면 관찰로 전환</td></tr>
+<tr><td>시간이 부족함</td><td>기능 설명을 줄이고 <code>산출물 - 판단 - 다음 행동</code>만 남김</td></tr>
+<tr><td>참가자가 "이 도구 꼭 써야 하나요?"라고 물음</td><td>도구명이 아니라 같은 목적을 수행하는 대체 도구도 가능하다고 안내</td></tr>
+<tr><td>AI 결과가 이상하게 나옴</td><td>실패 사례로 삼아 "그래서 검토가 필요하다"로 연결</td></tr>
+<tr><td>분위기가 기술 연수처럼 굳어짐</td><td>교실 사례나 학생 발언 예시를 넣어 수업 이야기로 되돌림</td></tr>
+</tbody></table>
+<p>강사가 가져야 할 포지션은 "도구 전문가"보다 "수업 설계 안내자"입니다. 모든 메뉴를 아는 사람이 아니라, 참가자가 자기 수업에 적용할 질문 하나, 협력 구조 하나, 평가 해석 하나, 피드백 검토 루틴 하나를 가져가게 하는 사람입니다.</p>
+<h3 id="현장-반응별-응답">현장 반응별 응답</h3>
+<p>수강생을 유형으로 나누어 판단하기보다, 연수장에서 실제로 나올 수 있는 반응에 짧게 답할 준비를 해 두면 좋습니다. 핵심은 반박보다 인정, 그다음 수업 판단으로 되돌리는 것입니다.</p>
+<table><thead><tr><th>현장 반응</th><th>강사의 좋은 응답</th></tr></thead><tbody>
+<tr><td>"도구가 너무 많아요."</td><td>"맞습니다. 오늘은 도구 이름을 외우기보다, 어떤 장면에서 학생 생각을 볼지에 집중하겠습니다."</td></tr>
+<tr><td>"준비 시간이 더 걸릴 것 같아요."</td><td>"처음에는 그럴 수 있습니다. 그래서 오늘은 모든 것을 바꾸기보다, 내 수업에 바로 넣을 작은 장면 하나만 가져가는 것을 목표로 하겠습니다."</td></tr>
+<tr><td>"이미 써 본 도구예요."</td><td>"좋습니다. 그러면 오늘은 사용법보다, 결과 데이터를 어떻게 읽고 다음 수업을 어떻게 바꿀지에 초점을 맞춰 보겠습니다."</td></tr>
+<tr><td>"학생들이 대충 누르면 어떡하죠?"</td><td>"그것도 정보입니다. 질문이 사고를 부르는지, 클릭만 부르는지 확인하는 계기가 됩니다."</td></tr>
+<tr><td>"이 도구를 꼭 써야 하나요?"</td><td>"꼭 이 도구일 필요는 없습니다. 같은 목적, 즉 학생 생각을 드러내고 다음 수업 판단으로 연결할 수 있으면 됩니다."</td></tr>
+<tr><td>"AI가 다 해 주면 교사는 뭘 하나요?"</td><td>"AI는 초안을 빨리 만들고, 교사는 우리 반에 맞는지 판단합니다. 빠른 것과 정확한 것은 역할이 다릅니다."</td></tr>
+</tbody></table>
+<h3 id="요즘-교사들이-공감하는-말">요즘 교사들이 공감하는 말</h3>
+<p>아래 문장은 발표 중간중간 분위기가 딱딱해질 때 넣기 좋습니다.</p>
+<ul>
+<li>"AI가 시간을 아껴 준다고 했는데, 계정 만들다가 시간이 사라지는 날도 있습니다. 그래서 오늘은 계정이 아니라 수업 루프를 남기겠습니다."</li>
+<li>"AI가 만든 자료가 너무 그럴듯하면 오히려 위험합니다. 틀린 자료는 티가 나지만, 그럴듯하게 틀린 자료는 교사가 꼭 봐야 합니다."</li>
+<li>"학생이 AI 답을 가져왔을 때 혼내는 것만으로는 수업이 끝나지 않습니다. 이제는 '그 답의 근거가 뭐니?'를 가르쳐야 합니다."</li>
+<li>"형성평가 결과가 예쁜 그래프로 나와도, 다음 발문이 바뀌지 않으면 그냥 예쁜 그래프입니다."</li>
+<li>"협업 보드에 포스트잇이 많다고 협력이 많은 것은 아닙니다. 친구 생각 때문에 내 생각이 바뀐 흔적이 있어야 협력입니다."</li>
+</ul>
+<h2 id="4시간-연수-운영안-상세">4시간 연수 운영안 상세</h2>
+<h3 id="운영-원칙">운영 원칙</h3>
+<ul>
+<li>설명은 짧게: 각 도구 설명은 5분을 넘기지 않습니다.</li>
+<li>실습은 산출물 중심으로: 버튼을 누른 흔적보다 수업에 가져갈 결과물이 남아야 합니다.</li>
+<li>토의는 판단 중심으로: "잘 만들었나요?"보다 "이 결과를 보고 다음 수업을 어떻게 바꾸나요?"를 묻습니다.</li>
+<li>강사는 보험을 준비합니다: 예비 계정, 예비 링크, 예시 자료, 캡처 화면, 오프라인 대체 활동을 준비합니다.</li>
+<li>사례는 작게, 자주 넣습니다: 10분마다 한 번씩 "실제 교실에서는 이렇게 보입니다"를 끼워 넣으면 추상도가 확 내려갑니다.</li>
+</ul>
+<h3 id="240분-운영-시나리오">240분 운영 시나리오</h3>
+<h4 id="0-20분-전체-프레임">0-20분: 전체 프레임</h4>
+<p>목표: 강사와 참여자가 10번 과정을 하나의 환류 루프로 이해하게 합니다.</p>
+<p>진행:</p>
+<ul>
+<li>오늘의 핵심 문장 제시: "도구 사용법이 아니라 수업 판단 루프"</li>
+<li>네 차시 흐름 소개</li>
+<li>연수 산출물 안내</li>
+<li>개인정보와 AI 결과 검토 원칙 확인</li>
+</ul>
+<p>강사 멘트:</p>
+<blockquote>
+<p>"오늘은 버튼을 많이 누르는 연수가 아닙니다. 버튼을 누른 뒤 무엇을 볼 것인가를 연습하는 시간입니다."</p>
+</blockquote>
+<p>추가 오프닝 사례:</p>
+<blockquote>
+<p>"요즘 AI 자료는 너무 빨리 나와서, 교사가 자료를 만드는 사람에서 자료를 감별하는 사람으로도 바뀌고 있습니다. 오늘은 감별 눈을 같이 연습합니다."</p>
+</blockquote>
+<h4 id="20-65분-16차시-학생-참여와-도입-질문">20-65분: 16차시 학생 참여와 도입 질문</h4>
+<p>목표: 참가자가 학생 사고가 드러나는 도입 질문을 1개 만들고, 응답 결과를 다음 발문으로 바꿉니다.</p>
+<p>진행:</p>
+<ol>
+<li>실시간 응답 도구 접속</li>
+<li>기본 질문 입력</li>
+<li>질문 개선</li>
+<li>학생 입장 응답</li>
+<li>교사 입장 결과 확인</li>
+<li>다음 발문 작성</li>
+</ol>
+<p>질문 예시:</p>
+<ul>
+<li>"오늘 배울 주제에서 이미 알고 있다고 생각하는 것과 헷갈리는 것은 무엇인가요?"</li>
+<li>"이 문제를 풀 때 가장 먼저 확인해야 할 단서는 무엇이라고 생각하나요?"</li>
+<li>"친구가 이 개념을 오해한다면 어떤 부분에서 오해할 것 같나요?"</li>
+<li>"AI가 알려 준 답을 확인하려면 어떤 증거가 하나 더 필요할까요?"</li>
+</ul>
+<p>정리 질문:</p>
+<ul>
+<li>이 응답에서 보이는 오개념은 무엇인가요?</li>
+<li>다음 발문은 전체 질문, 모둠 질문, 개별 피드백 중 무엇이 적절한가요?</li>
+</ul>
+<h4 id="65-75분-휴식-및-접속-정리">65-75분: 휴식 및 접속 정리</h4>
+<p>목표: 다음 실습을 위해 계정, 네트워크, 링크 문제를 조용히 정리합니다.</p>
+<p>팁:</p>
+<ul>
+<li>문제가 생긴 참가자는 쉬는 시간에 1:1로 돕습니다.</li>
+<li>전체 시간을 멈추고 계정 문제를 해결하지 않습니다.</li>
+</ul>
+<h4 id="75-120분-17차시-협력-학습-설계">75-120분: 17차시 협력 학습 설계</h4>
+<p>목표: 개인 활동 하나를 협력 활동으로 바꾸고, 협업 보드 운영 구조를 설계합니다.</p>
+<p>진행:</p>
+<ol>
+<li>협업 실패 장면 공유</li>
+<li>네 가지 약속 확인: 역할, 책무성, 상호의존, 상호작용</li>
+<li>개인 활동 하나 선택</li>
+<li>T셀파 클래스보드 또는 협업 보드 예시 확인</li>
+<li>마인드맵형 또는 화이트보드형 구조 선택</li>
+<li>공간, 역할, 시간, 발문 설계</li>
+</ol>
+<p>활동 변환 예시:</p>
+<table><thead><tr><th>개인 활동</th><th>협력 활동으로 변환</th></tr></thead><tbody>
+<tr><td>환경 보호 방법 3가지 쓰기</td><td>모둠 마인드맵으로 아이디어 연결, 친구 생각에 보완 질문 남기기</td></tr>
+<tr><td>인물의 마음 추측하기</td><td>역할별 관점 카드로 근거를 붙이고 비교하기</td></tr>
+<tr><td>단원 핵심 낱말 정리</td><td>개념 관계망을 만들고 오개념 가능성 표시하기</td></tr>
+</tbody></table>
+<p>강사 멘트:</p>
+<blockquote>
+<p>"협력 활동은 네 명이 같은 파일을 열었다고 완성되지 않습니다. 서로 때문에 생각이 바뀌어야 협력입니다."</p>
+</blockquote>
+<p>실제감 있는 추가 사례:</p>
+<blockquote>
+<p>"학생 네 명이 AI 이미지 네 장을 각각 뽑아 붙이면 협업이 아닙니다. 그런데 한 친구가 만든 이미지를 보고 다른 친구가 '이 표현은 우리 주제와 안 맞아'라고 근거를 붙여 수정하면 그때부터 협업입니다."</p>
+</blockquote>
+<h4 id="120-130분-휴식">120-130분: 휴식</h4>
+<p>목표: 산출물 공유 링크를 정리하고, Gimkit 실습 준비 상태를 확인합니다.</p>
+<h4 id="130-175분-18차시-형성평가와-결과-활용">130-175분: 18차시 형성평가와 결과 활용</h4>
+<p>목표: 참가자가 형성평가 문항을 만들고, 게임형 결과를 약점 지도로 읽습니다.</p>
+<p>진행:</p>
+<ol>
+<li>형성평가 목적 확인</li>
+<li>문항 유형 선택</li>
+<li>문항 작성</li>
+<li>오답 보기 점검</li>
+<li>게임형 활동으로 구성</li>
+<li>결과를 문항별, 학생별로 읽기</li>
+<li>보충 지도 아이디어 작성</li>
+</ol>
+<p>문항 점검 질문:</p>
+<ul>
+<li>이 문항은 무엇을 확인하려는가?</li>
+<li>오답 보기는 실제 학생 오개념을 반영하는가?</li>
+<li>맞힌 학생과 틀린 학생에게 줄 다음 피드백은 다른가?</li>
+<li>AI가 만든 문항이라면 정답, 해설, 보기 순서, 학년 수준을 교사가 다시 확인했는가?</li>
+</ul>
+<p>강사 멘트:</p>
+<blockquote>
+<p>"점수는 아이들의 오늘 기분도 반영합니다. 문항별 결과가 수업을 바꾸는 자료입니다."</p>
+</blockquote>
+<p>짧은 농담:</p>
+<blockquote>
+<p>"AI가 만든 객관식 문항의 정답이 계속 3번이면, 그건 인공지능이 아니라 삼지선다의 영혼입니다. 반드시 섞고, 반드시 검토해야 합니다."</p>
+</blockquote>
+<h4 id="175-185분-휴식">175-185분: 휴식</h4>
+<p>목표: Brisk Teaching 설치, 로그인, 확장 프로그램 접근 문제를 해결합니다.</p>
+<p>대체 준비:</p>
+<ul>
+<li>로그인 실패자를 위한 강사용 시연 화면</li>
+<li>짧은 기사 텍스트 원문</li>
+<li>AI가 변환한 예시 결과물</li>
+<li>오프라인 검토 체크리스트</li>
+</ul>
+<h4 id="185-230분-19차시-ai-맞춤형-피드백과-환류">185-230분: 19차시 AI 맞춤형 피드백과 환류</h4>
+<p>목표: 참가자가 AI가 변환한 자료를 검토하고, 피드백 활동 또는 챗봇 설계를 수업 단계와 연결합니다.</p>
+<p>진행:</p>
+<ol>
+<li>Brisk Teaching 시연</li>
+<li>읽기 수준 변경 실습</li>
+<li>원문과 변환본 비교</li>
+<li>수정 또는 재작성</li>
+<li>Brisk Boost 활동 유형 확인</li>
+<li>튜터형과 역할형 챗봇의 차이 토의</li>
+<li>수업 전, 중, 후 중 어디에 넣을지 결정</li>
+</ol>
+<p>AI 산출물 검토 기준:</p>
+<ul>
+<li>내용이 정확한가?</li>
+<li>학년 수준에 맞는가?</li>
+<li>너무 많이 단순화되어 핵심 개념이 빠지지 않았는가?</li>
+<li>학생에게 직접 제시해도 되는 표현인가?</li>
+<li>교사의 피드백 의도와 맞는가?</li>
+<li>학생 개인정보나 민감한 맥락이 들어가 있지는 않은가?</li>
+<li>학생이 AI 답을 그대로 받아쓰기보다 한 번 더 생각하게 하는 질문이 포함되어 있는가?</li>
+</ul>
+<p>강사 멘트:</p>
+<blockquote>
+<p>"AI가 만든 자료는 완성본이 아니라 첫 번째 초안입니다. 초안을 잘 고치는 것이 교사의 전문성입니다."</p>
+</blockquote>
+<h4 id="230-240분-정리와-적용-약속">230-240분: 정리와 적용 약속</h4>
+<p>목표: 각 참가자가 다음 주 수업에서 시도할 작은 행동 하나를 정합니다.</p>
+<p>마무리 질문:</p>
+<ul>
+<li>내 수업에서 가장 먼저 바꿀 질문 하나는 무엇인가요?</li>
+<li>오늘 만든 산출물 중 바로 쓸 수 있는 것은 무엇인가요?</li>
+<li>AI나 디지털 도구가 아니라, 내가 더 잘 보게 된 학생의 학습 증거는 무엇인가요?</li>
+</ul>
+<p>마무리 멘트:</p>
+<blockquote>
+<p>"오늘의 목표는 멋진 도구 하나를 외우는 것이 아니라, 학생을 더 잘 보기 위한 루프 하나를 가져가는 것입니다."</p>
+</blockquote>
+<h2 id="강사에게-주면-좋은-5분-브리핑-요약">강사에게 주면 좋은 5분 브리핑 요약</h2>
+<p>시간이 아주 짧다면 아래만 말해도 됩니다.</p>
+<ol>
+<li>10번 과정은 <code>참여 - 협력 - 형성평가 - 맞춤형 피드백</code>의 4단계 환류 과정입니다.</li>
+<li>도구는 클래스툴 AI 등 실시간 응답 도구, T셀파 클래스보드, Gimkit, Brisk Teaching/Boost가 나오지만, 핵심은 도구명이 아닙니다.</li>
+<li>각 차시는 "실행 - 결과 확인 - 교사 판단 - 다음 수업 행동"으로 닫아야 합니다.</li>
+<li>강의 20%, 실습 50%, 토의 30%이므로 강사는 설명자보다 운영자 역할을 해야 합니다.</li>
+<li>요즘 흐름은 "AI를 쓸까 말까"보다 "이미 들어온 AI를 수업 원리와 안전 기준 안에서 어떻게 쓸까"로 바뀌고 있습니다.</li>
+<li>성공 기준은 수강생이 "이 결과를 보고 내일 수업을 이렇게 바꿔야겠다"라고 말하게 되는 것입니다.</li>
+<li>마지막 메시지는 "AI가 판단하는 수업"이 아니라 "교사가 더 잘 판단하도록 돕는 수업"입니다.</li>
+</ol>
+<h2 id="자료-근거">자료 근거</h2>
+<h3 id="pdf-근거">PDF 근거</h3>
+<ul>
+<li>394쪽: 과정명 <code>AI 디지털 기반 교수학습 실행</code></li>
+<li>395쪽: 교원 AI·디지털 교육 역량체계</li>
+<li>396-397쪽: 학습 안내, 학습 형태 20% 강의형, 50% 실습형, 30% 토의·토론형</li>
+<li>398-432쪽: 16차시 학생 참여 수업과 도입 활동 설계</li>
+<li>433-460쪽: 17차시 협력 학습 활동 설계와 실행</li>
+<li>461-495쪽: 18차시 형성평가 실행과 학습 결과 활용</li>
+<li>496-527쪽: 19차시 맞춤형 피드백 설계와 교수학습 환류</li>
+<li>528-529쪽: 정리 및 마무리</li>
+</ul>
+<h3 id="외부-참고-자료">외부 참고 자료</h3>
+<ul>
+<li>UNESCO, <code>AI competency framework for teachers</code></li>
+</ul>
+<p>  https://www.unesco.org/en/articles/ai-competency-framework-teachers  <br>
+  교사 AI 역량을 인간 중심 사고, AI 윤리, AI 기초와 활용, AI 교수법, 전문적 학습으로 제시합니다.</p>
+<ul>
+<li>UNESCO, <code>Artificial intelligence in education</code></li>
+</ul>
+<p>  https://www.unesco.org/en/digital-education/artificial-intelligence  <br>
+  AI가 교수학습 혁신 가능성을 갖지만 윤리, 정책, 규제, 위험 대응이 함께 필요하다는 균형 잡힌 프레임을 제공합니다.</p>
+<ul>
+<li>OECD, <code>Teaching for today's world: Results from TALIS 2024</code></li>
+</ul>
+<p>  https://www.oecd.org/en/publications/2025/10/results-from-talis-2024_28fbde1d/full-report/teaching-for-today-s-world_eefb146b.html  <br>
+  교사의 AI 활용이 이미 수업 준비, 주제 요약, 활동 생성 등으로 확산되고 있음을 보여줍니다.</p>
+<ul>
+<li>OECD, <code>AI adoption in the education system</code></li>
+</ul>
+<p>  https://www.oecd.org/en/publications/ai-adoption-in-the-education-system_69bd0a4a-en.html  <br>
+  AI 도입을 학교 시스템의 역량, 형평성, 실행 조건과 연결해 봐야 함을 시사합니다.</p>
+<ul>
+<li>OECD Digital Education Outlook 2026 소개, <code>How generative AI can support learning when used effectively</code></li>
+</ul>
+<p>  https://digital-skills-jobs.europa.eu/en/latest/news/oecd-digital-education-outlook-2026-how-generative-ai-can-support-learning-when-used  <br>
+  생성형 AI는 명확한 교수학습 원리 안에서 쓰일 때 학습을 지원하며, 그렇지 않으면 과제 수행만 빨라지고 실제 학습으로 이어지지 않을 수 있다는 관점을 제공합니다.</p>
+<ul>
+<li>Gallup, <code>Most Teachers Receive No Formal Guidance on AI Use</code></li>
+</ul>
+<p>  https://news.gallup.com/poll/710534/teachers-receive-no-formal-guidance.aspx  <br>
+  미국 K-12 교사 중 AI를 업무에 쓰는 교사는 늘고 있지만 공식 안내는 부족하다는 조사 결과로, 강사 연수에서 "도구 사용"보다 "판단 기준"이 필요하다는 맥락을 설명할 수 있습니다.</p>
+<ul>
+<li>Walton Family Foundation, <code>Six Weeks: Giving Teachers Time Back with AI</code></li>
+</ul>
+<p>  https://www.waltonfamilyfoundation.org/six-weeks-giving-teachers-time-back-with-ai  <br>
+  교사들이 AI 활용으로 주당 시간을 절약할 수 있다는 긍정적 가능성을 보여 주며, 절약된 시간이 학생 이해와 피드백으로 이어져야 한다는 메시지와 연결할 수 있습니다.</p>
+<ul>
+<li>Walton Family Foundation, <code>Unclear and Unrealistic Expectations Threaten Teacher Retention and Wellbeing</code></li>
+</ul>
+<p>  https://www.waltonfamilyfoundation.org/about-us/newsroom/unclear-and-unrealistic-expectations-threaten-teacher-retention-and-wellbeing  <br>
+  명확하지 않은 기대와 업무 부담이 교사 웰빙에 영향을 준다는 자료로, AI 연수를 "일을 더하는 연수"가 아니라 "판단을 정리하는 연수"로 소개할 때 활용할 수 있습니다.</p>
+<ul>
+<li>교육부, <code>2025년, 교실에서 마주할 인공지능(AI) 디지털교과서, 모두를 위한 맞춤 교육을 실현</code></li>
+</ul>
+<p>  https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=101774&amp;lev=0&amp;m=020402  <br>
+  2025년 초3·4, 중1, 고1 대상 영어, 수학, 정보 교과 AI 디지털교과서 활용 및 교원 역량 강화 준비를 밝힙니다.</p>
+<ul>
+<li>교육부, <code>2026년 교육부 업무계획</code></li>
+</ul>
+<p>  https://www.moe.go.kr/upload/filedown/2026_business_plan_data.pdf  <br>
+  2026년 AI 교육자료의 자율 선택·활용 지원, 선도학교 운영, AI 윤리 콘텐츠, 교수·학습·평가 AI 활용 가이드라인 마련 등을 제시합니다.</p>
+<ul>
+<li>KERIS, <code>2026년 인공지능 활용 선도교사 연수 수행기관 공모 안내</code></li>
+</ul>
+<p>  https://www.keris.or.kr/main/na/ntt/selectNttInfo.do?mi=1051&amp;nttSn=43481  <br>
+  2026년 인공지능 활용 선도교사 연수 프로그램 개발 및 운영 맥락을 확인할 수 있습니다.</p>
+<ul>
+<li>KERIS, <code>교육혁신 선도교사 누리집</code></li>
+</ul>
+<p>  https://educator.keris.or.kr/hp/hm/htmlConvert.do?menuId=3000001728  <br>
+  <code>쉽게 이해하는 초등 AI 디지털교과서 활용 수업</code> 등 초등 대상 AI·디지털 교수학습 연수 과정이 확인됩니다.</p>
+<ul>
+<li>Brisk Teaching, <code>Brisk Boost</code></li>
+</ul>
+<p>  https://www.briskteaching.com/briskboost  <br>
+  교사가 목표와 가드레일을 설정하고 학생 활동을 공유·모니터링한다는 관점에서 19차시 Brisk Boost 활동 설명에 참고할 수 있습니다.</p>
+<ul>
+<li>Merriam-Webster, <code>Word of the Year 2025: Slop</code></li>
+</ul>
+<p>  https://www.merriam-webster.com/wordplay/word-of-the-year  <br>
+  AI가 대량 생산한 저품질 디지털 콘텐츠를 가리키는 <code>slop</code>이 2025년 올해의 단어로 선정되어, AI 산출물 검토의 필요성을 설명하는 사례로 활용할 수 있습니다.</p>
+<ul>
+<li>Tech &amp; Learning, <code>AI Slop: What Educators Need To Know</code></li>
+</ul>
+<p>  https://www.techlearning.com/news/you-probably-already-saw-ai-slop-today-what-educators-need-to-know-about-this-fast-growing-and-harmful-trend  <br>
+  학교와 교실에서 AI slop을 비판적으로 읽어야 하는 이유를 설명하는 교육 맥락 자료입니다.</p>
+<ul>
+<li>Stanford SCALE Initiative, <code>The Evidence Base on AI in K-12: A 2026 Review</code></li>
+</ul>
+<p>  https://scale.stanford.edu/sites/default/files/The%20Evidence%20Base%20on%20AI%20in%20K-12%20Report.pdf  <br>
+  K-12 AI 연구에서 도구 접근 중 성과 향상, 독립 수행 전이의 불확실성, 가드레일이 있는 AI 튜터의 가능성 등을 정리합니다.</p>
+<ul>
+<li>Edutopia, <code>How Forward-Thinking Schools Are Shaping the Future of AI in Education</code></li>
+</ul>
+<p>  https://www.edutopia.org/article/how-forward-thinking-schools-are-shaping-the-future-of-ai-in-education/  <br>
+  학교 기준과 교육과정에 맞춘 교사용 챗봇 사례 등, AI를 학교 맥락에 맞게 조정하는 사례를 제공합니다.</p>
+<ul>
+<li>더에이아이, <code>[AI BUS 2025] 수업에 AI를 녹여라</code></li>
+</ul>
+<p>  https://www.newstheai.com/news/articleView.html?idxno=8376  <br>
+  국내 현직 교사의 초등 영어 발음 피드백, 퀴즈 생성, 가상 실험 등 AI 활용 수업 사례를 소개합니다.</p>
+<ul>
+<li>사이언스타임즈, <code>생성형AI, 교사들은 학교에서 어떻게 활용하고 있나</code></li>
+</ul>
+<p>  https://www.sciencetimes.co.kr/nscvrg/view/menu/249?searchCategory=221&amp;nscvrgSn=261884  <br>
+  AI 출력물을 그대로 실행하지 않고 교사가 수정·검토한다는 현장 교사들의 활용 원칙을 보여 줍니다.</p>
+<ul>
+<li>한국컴퓨터교육학회, <code>초등 교육을 위한 안전한 생성형 인공지능 수업 도구 개발 및 적용</code></li>
+</ul>
+<p>  https://journal.kace.re.kr/xml/45416/45416.pdf  <br>
+  초등 AI 활용에서 활동 코드, 교사 모니터링, 학년 수준과 개인정보 보호 같은 안전 장치를 설명합니다.</p>
+<ul>
+<li>교육을 비추다, <code>교과서 떼고 자료 된 AIDT... 2026년 확대 정책 유명무실 우려</code></li>
+</ul>
+<p>  https://www.kyobit.com/news/articleView.html?idxno=3879  <br>
+  AI 디지털 자료가 단순 정답률 확인, 접속 문제, 감시 업무로 흐를 때 교사 업무가 오히려 늘 수 있다는 현장 우려를 보여 줍니다.</p>
+<ul>
+<li>Reddit r/Teachers, <code>Teachers that use AI: Why?</code></li>
+</ul>
+<p>  https://www.reddit.com/r/Teachers/comments/1tsttjv/teachers_that_use_ai_why/  <br>
+  교사들이 AI를 학습자료 틀, 수준별 자료, 문항 생성에 쓰되 정답·보기·학년 수준을 다시 검토해야 한다고 말하는 커뮤니티 사례입니다.</p>
+<ul>
+<li>Reddit r/TeachingUK, <code>School I work in is plastered with AI slop artwork...</code></li>
+</ul>
+<p>  https://www.reddit.com/r/TeachingUK/comments/1qj80u1/school_i_work_in_is_plastered_with_ai_slop/  <br>
+  AI 이미지와 AI slop이 학교 게시물·학생 창작·연수 자료에 들어오는 현상을 보여 주는 교사 커뮤니티 사례입니다.</p>
+<h2 id="발표자가-기억할-마지막-문장">발표자가 기억할 마지막 문장</h2>
+<blockquote>
+<p>"10번 과정은 선생님들이 새로운 도구를 많이 알게 하는 과정이 아닙니다. 이미 하고 있는 좋은 수업 판단을 AI·디지털 자료로 더 선명하게 만드는 과정입니다."</p>
+</blockquote>
+<p>더 짧게 닫고 싶다면 이렇게 말하면 됩니다.</p>
+<blockquote>
+<p>"AI를 수업에 더 얹는 과정이 아니라, AI가 들어온 수업을 교사답게 운영하는 과정입니다."</p>
+</blockquote>
+<p>연수 성공 기준까지 붙여 말하면 이렇게 닫을 수 있습니다.</p>
+<blockquote>
+<p>"오늘의 목표는 도구 이름을 하나 더 외우는 것이 아니라, 학생 응답을 보고 내일 수업을 바꾸겠다는 생각 하나가 생기게 하는 것입니다."</p>
+</blockquote>
+      </article>
+      <aside class="toc" aria-label="목차">
+        <h2>목차</h2>
+        <a href="#한-문장-소개">한 문장 소개</a>
+<a href="#강사들이-먼저-공감할-요즘-흐름">강사들이 먼저 공감할 요즘 흐름</a>
+<a href="#강사가-이-교안을-쉽게-이해하는-법">강사가 이 교안을 쉽게 이해하는 법</a>
+<a href="#강사가-잡고-들어갈-형성평가-루프">강사가 잡고 들어갈 형성평가 루프</a>
+<a href="#바로-써먹는-공감-오프닝-5개">바로 써먹는 공감 오프닝 5개</a>
+<a href="#10번-과정의-전체-구조">10번 과정의 전체 구조</a>
+<a href="#요즘-넣으면-좋은-사례-카드">요즘 넣으면 좋은 사례 카드</a>
+<a href="#30분-발표-스크립트">30분 발표 스크립트</a>
+<a href="#0-00-2-00-오프닝">0:00-2:00 오프닝</a>
+<a href="#2-00-5-00-왜-이-과정이-필요한가">2:00-5:00 왜 이 과정이 필요한가</a>
+<a href="#5-00-10-00-16차시-참여는-클릭이-아니라-사고의-가시화">5:00-10:00 16차시: 참여는 클릭이 아니라 사고의 가시화</a>
+<a href="#10-00-15-00-17차시-협력은-모둠으로-앉힌다고-생기지-않는다">10:00-15:00 17차시: 협력은 모둠으로 앉힌다고 생기지 않는다</a>
+<a href="#15-00-20-00-18차시-게임형-형성평가는-점수판이-아니라-약점-지도">15:00-20:00 18차시: 게임형 형성평가는 점수판이 아니라 약점 지도</a>
+<a href="#20-00-25-00-19차시-ai-피드백은-초안-최종-판단은-교사">20:00-25:00 19차시: AI 피드백은 초안, 최종 판단은 교사</a>
+<a href="#25-00-28-00-4시간-운영-방안">25:00-28:00 4시간 운영 방안</a>
+<a href="#28-00-30-00-마무리">28:00-30:00 마무리</a>
+<a href="#강사용-운영-메모">강사용 운영 메모</a>
+<a href="#꼭-살릴-메시지">꼭 살릴 메시지</a>
+<a href="#강사가-조심할-점">강사가 조심할 점</a>
+<a href="#강사의-마음을-편하게-하는-해석">강사의 마음을 편하게 하는 해석</a>
+<a href="#현장-반응별-응답">현장 반응별 응답</a>
+<a href="#요즘-교사들이-공감하는-말">요즘 교사들이 공감하는 말</a>
+<a href="#4시간-연수-운영안-상세">4시간 연수 운영안 상세</a>
+<a href="#운영-원칙">운영 원칙</a>
+<a href="#240분-운영-시나리오">240분 운영 시나리오</a>
+<a href="#강사에게-주면-좋은-5분-브리핑-요약">강사에게 주면 좋은 5분 브리핑 요약</a>
+<a href="#자료-근거">자료 근거</a>
+<a href="#pdf-근거">PDF 근거</a>
+<a href="#외부-참고-자료">외부 참고 자료</a>
+<a href="#발표자가-기억할-마지막-문장">발표자가 기억할 마지막 문장</a>
+        <a class="top-link" href="#top">맨 위</a>
+      </aside>
+    </div>
+    <details class="raw">
+      <summary>원문 Markdown 그대로 보기</summary>
+      <pre># 10번 과정 강사 대상 소개 스크립트
+
+작성일: 2026-06-26  
+대상: 인공지능 활용 선도교사 연수 강사  
+원자료: `★초등_공통_F.pdf` 394-529쪽, 10번 과정 `AI 디지털 기반 교수학습 실행`  
+발표 목적: 내가 집필한 10번 과정의 의도, 흐름, 운영 방안을 강사들에게 30분 안에 소개
+
+## 한 문장 소개
+
+10번 과정은 AI와 디지털 도구를 많이 보여주는 시간이 아니라, 학생의 생각을 드러내고, 그 증거를 해석하고, 다음 수업 행동으로 되돌리는 과정을 실습하는 연수입니다.
+
+조금 더 강사용으로 말하면 이렇게 정리할 수 있습니다.
+
+&gt; 이 과정의 핵심은 &quot;도구 사용법&quot;이 아니라 &quot;교사의 판단력을 더 잘 작동시키는 수업 루프&quot;입니다.  
+&gt; 참여를 만들고, 협력을 구조화하고, 형성평가 결과를 읽고, AI 피드백을 교사가 검토해서 환류하는 4단계 실행 과정입니다.
+
+## 강사들이 먼저 공감할 요즘 흐름
+
+내일 강사 선생님들에게 가장 먼저 전하면 좋은 감정은 &quot;새로운 걸 또 배워야 한다&quot;가 아니라 &quot;이미 교실에 들어온 AI를 수업답게 정리해 보자&quot;입니다.
+
+요즘 교사들은 AI를 몰라서만 불안한 것이 아닙니다. 오히려 이미 조금씩 쓰고 있고, 주변에서도 쓰라고 하고, 학생들도 알고 있는데, 어디까지 어떻게 써야 하는지가 애매해서 피곤합니다. 그래서 이 과정의 출발점은 &quot;AI를 더 많이 써 봅시다&quot;보다 이렇게 잡는 편이 좋습니다.
+
+&gt; &quot;선생님들께 AI를 하나 더 얹으려는 연수가 아닙니다. 이미 교실 문 앞까지 와 있는 AI를, 우리 수업의 언어로 정리해 보는 시간입니다.&quot;
+
+최근 흐름을 세 가지로 정리하면 강사들이 교안의 필요성을 쉽게 잡습니다.
+
+| 흐름 | 강사용 해석 | 10번 과정에서 받는 답 |
+|---|---|---|
+| 교사들은 이미 AI를 쓰지만 공식 안내는 부족함 | 현장은 빠르게 움직이는데, 교사는 여전히 &quot;이렇게 해도 되나?&quot;를 혼자 판단하는 경우가 많음 | 각 도구를 `수업 목적 - 학생 활동 - 교사 판단 - 환류`로 묶어 안내 |
+| AI가 결과물은 빨리 만들지만 학습을 자동으로 깊게 하지는 않음 | 학생이 답을 빨리 얻는 것과 배움이 깊어지는 것은 다름 | 참여 응답, 협업 흔적, 형성평가 결과를 다시 발문과 피드백으로 연결 |
+| AI가 시간을 아껴 주기도 하지만 새 업무가 되기도 함 | 접속, 계정, 검토, 안전 관리가 늘어나면 &quot;AI 덕분에 일이 줄었다&quot;는 말이 공허해짐 | 도구 설명보다 산출물과 운영 루틴을 남김 |
+
+발표 중에는 이렇게 풀어 말하면 좋습니다.
+
+&gt; &quot;요즘 선생님들이 제일 피곤한 지점은 AI를 전혀 모르는 데서 오는 불안이 아니라, 이미 여기저기서 AI 이야기가 들리는데 수업으로 어떻게 정리해야 할지 모호하다는 점입니다. 10번 과정은 그 모호함을 네 개의 실행 루틴으로 정리한 교안입니다.&quot;
+
+## 강사가 이 교안을 쉽게 이해하는 법
+
+PDF 394-529쪽을 보면 분량이 커서 처음에는 부담스럽습니다. 하지만 강사에게는 이렇게 설명하면 됩니다.
+
+&gt; &quot;136쪽을 다 설명하는 교안이 아니라, 4개의 수업 루틴을 한 번씩 경험시키는 교안입니다.&quot;
+
+네 차시는 도구별 묶음이 아니라 루틴별 묶음입니다.
+
+| 차시 | 강사가 기억할 한 문장 | 참가자가 가져갈 산출물 | 피해야 할 함정 |
+|---|---|---|---|
+| 16차시 | 참여는 클릭이 아니라 사고의 가시화 | 학생 사고가 드러나는 도입 질문 1개 | 접속 성공을 참여 성공으로 착각하기 |
+| 17차시 | 협력은 모둠 배치가 아니라 구조 | 역할과 상호작용이 있는 협력 활동안 1개 | 같은 파일을 열어 놓고 각자 작업하게 하기 |
+| 18차시 | 형성평가는 점수판이 아니라 약점 지도 | 문항 세트와 결과 해석 기준 | 게임의 재미가 평가 목적을 잡아먹게 하기 |
+| 19차시 | AI 피드백은 초안, 최종 판단은 교사 | AI 산출물 검토본 또는 피드백 설계안 | AI가 만든 결과를 완성본처럼 다루기 |
+
+강사 입장에서는 모든 기능을 다 가르치려 하지 않아도 됩니다. 참가자가 연수장을 나갈 때 아래 네 문장을 말할 수 있으면 성공입니다.
+
+1. &quot;응답 도구는 학생 생각을 보이게 하려고 쓴다.&quot;
+2. &quot;협업 도구는 역할과 상호작용을 남기려고 쓴다.&quot;
+3. &quot;게임형 평가는 점수가 아니라 약점을 읽으려고 쓴다.&quot;
+4. &quot;AI 피드백은 교사가 검토하고 수정해서 환류하려고 쓴다.&quot;
+
+## 강사가 잡고 들어갈 형성평가 루프
+
+10번 과정은 도구 순서로 보면 실시간 응답 도구, 협업 보드, Gimkit, Brisk Teaching처럼 보입니다. 하지만 강사가 잡고 들어가야 할 실제 뼈대는 형성평가 루프입니다.
+
+```text
+지금 학생은 어디에 있나?
+        ↓
+어디로 가야 하나?
+        ↓
+어떻게 거기까지 가게 할 것인가?
+        ↓
+잘 가고 있는가?
+        ↓
+다음 수업에서 무엇을 달리할 것인가?
+```
+
+이 루프로 보면 네 차시의 역할이 선명해집니다.
+
+| 차시 | 루프에서의 역할 | 수강생에게 일어나야 할 변화 |
+|---|---|---|
+| 16차시 | 지금 학생 25명이 어디 있는지 동시에 본다 | 응답 데이터가 수업을 바꾸는 재료라는 것을 안다 |
+| 17차시 | 학생 생각이 서로 연결되도록 구조를 만든다 | 협업 실패는 학생 성향보다 활동 설계 문제일 수 있음을 안다 |
+| 18차시 | 잘 가고 있는지 문항별로 확인한다 | 점수 순위보다 많이 흔들린 문항을 보게 된다 |
+| 19차시 | 다음 수업에서 무엇을 달리할지 피드백으로 준비한다 | AI는 초안이고 최종 판단은 교사라는 것을 경험한다 |
+
+강사 선생님들은 수강생이 &quot;이 앱을 왜 써야 하나요?&quot;라고 물을 때 도구 장점부터 설명하지 않아도 됩니다. 이렇게 답하면 충분합니다.
+
+&gt; &quot;이 도구가 지금 우리 반 학생들이 어디에서 흔들리는지 더 빨리 보게 해 주기 때문입니다. 중요한 것은 도구가 아니라, 그 결과를 보고 다음 수업을 어떻게 바꾸느냐입니다.&quot;
+
+## 바로 써먹는 공감 오프닝 5개
+
+강사들이 자기 말투에 맞게 골라 쓸 수 있는 20초짜리 오프닝입니다.
+
+1. &quot;오늘 선생님들께 AI를 하나 더 얹으려는 게 아닙니다. 이미 교실에 들어온 AI를 수업 판단 안에 차분히 넣어 보는 시간입니다.&quot;
+
+2. &quot;AI 연수에서 제일 무서운 건 사실 AI가 아니라 로그인 실패와 와이파이일 때가 많습니다. 그래서 오늘은 도구보다 수업 흐름을 먼저 잡겠습니다.&quot;
+
+3. &quot;교사는 이미 충분히 바쁩니다. 이 과정은 일을 늘리는 연수가 아니라, AI와 디지털 자료를 봤을 때 무엇을 판단해야 하는지 정리하는 연수입니다.&quot;
+
+4. &quot;학생들이 이미 &#x27;챗GPT로 하면 되죠?&#x27;라고 묻는 시대입니다. 이제 우리의 질문은 &#x27;쓰지 마&#x27;에서 끝나지 않고, &#x27;그 답을 어떻게 확인할래?&#x27;로 이어져야 합니다.&quot;
+
+5. &quot;AI가 수업을 대신하게 하는 시간이 아닙니다. 선생님이 학생을 더 잘 보게 하는 시간을 만들자는 것이 이 과정의 핵심입니다.&quot;
+
+## 10번 과정의 전체 구조
+
+PDF 394-529쪽은 10번 과정 전체이며, 실제 흐름은 네 차시로 나뉩니다.
+
+| 차시 | PDF 쪽 | 주제 | 핵심 메시지 |
+|---|---:|---|---|
+| 16차시 | 398-432쪽 | AI·디지털 기반 학생 참여 수업의 이해와 도입 활동 설계 | 참여는 클릭 수가 아니라 학생 사고의 가시화 |
+| 17차시 | 433-460쪽 | AI·디지털 기반 협력 학습 활동 설계와 실행 | 협업은 도구가 아니라 역할, 책무성, 상호의존, 상호작용의 설계 |
+| 18차시 | 461-495쪽 | AI·디지털 기반 형성평가 실행과 학습 결과 활용 | 게임형 평가는 점수놀이가 아니라 약점 지도 만들기 |
+| 19차시 | 496-527쪽 | AI·디지털 기반 맞춤형 피드백 설계와 교수학습 환류 | AI 피드백은 초안, 최종 판단은 교사 |
+
+교안 앞부분에는 학습 형태가 강의형 20%, 실습형 50%, 토의·토론형 30%로 제시되어 있습니다(397쪽). 따라서 강사는 설명을 많이 하는 사람이 아니라, 실습 흐름을 안전하게 굴러가게 하는 운영자에 가깝습니다.
+
+## 요즘 넣으면 좋은 사례 카드
+
+아래 사례는 발표 중간에 20-40초짜리로 끼워 넣기 좋습니다. 너무 길게 설명하지 말고, &quot;그래서 10번 과정과 어떻게 연결되는가&quot;로 바로 넘기면 좋습니다.
+
+| 사례 | 짧은 멘트 | 10번 과정 연결 |
+|---|---|---|
+| AI slop | 2025년 영어권에서는 `AI slop`이 올해의 단어로 뽑힐 정도였습니다. 대량으로 만든 그럴듯하지만 낮은 품질의 AI 콘텐츠를 말합니다. 수업 자료도 예외가 아닙니다. | 19차시: 생성보다 검토가 중요 |
+| 학생의 &quot;그냥 ChatGPT에 물어보면 되죠&quot; | 교사 커뮤니티에서는 학생이 과제를 보자마자 &quot;ChatGPT로 찾으면 되죠&quot;라고 말하는 장면이 자주 공유됩니다. 이제 금지보다 &quot;근거를 어디서 확인했니?&quot;를 묻는 수업 설계가 필요합니다. | 16차시: 응답을 근거와 다음 발문으로 연결 |
+| AI가 만든 오답 보기 | 현장 교사들은 AI가 문제를 빨리 만들지만 객관식 정답 위치가 반복되거나, 오답 보기가 허술하거나, 아예 답이 틀리는 사례를 이야기합니다. | 18차시: 문항 질 점검과 결과 해석 |
+| AI 이미지 유행 | 2025년에는 특정 애니메이션풍 이미지 변환처럼 AI 이미지 유행이 크게 번졌습니다. 학생들은 이미 AI 이미지를 놀이처럼 접합니다. 그래서 &quot;예쁘다&quot;보다 &quot;출처, 권리, 왜곡, 맥락&quot;을 같이 봐야 합니다. | 17차시: 협업 보드의 시각 자료도 판단 대상 |
+| 딥페이크와 초등 안전 | 최근 학교 현장에서는 AI 딥페이크가 사이버폭력과 교사 명예훼손 이슈로 다뤄집니다. 초등에서는 학생에게 바로 열어 주기보다 교사 주도 활동 코드와 모니터링이 중요합니다. | 19차시: Brisk Boost와 학생-facing AI 활동 가드레일 |
+| 하이테크가 하이 레이버가 되는 순간 | AI 디지털 자료가 맞춤형 학습을 돕는다고 해도 접속 불량, 유해 사이트 감시, 단순 정답률 확인에 그치면 교사의 일이 줄지 않습니다. | 4시간 운영: 도구보다 수업 행동을 남기기 |
+| 교사용 맞춤 챗봇 | 해외 학교 사례에서는 학교 기준과 교육과정에 맞춘 교사용 수업 설계 챗봇을 만들고, 교사가 수업안을 통과시켜 보는 방식도 나옵니다. | 19차시: 튜터형/역할형 챗봇을 수업 목적에 맞게 고르기 |
+| 초등 영어 발음 피드백 | 국내 AI 수업 사례에서는 초등 영어에서 AI 발음 피드백 도구를 활용해 수준 차가 큰 학생에게 즉각 피드백을 제공한 사례가 소개되었습니다. | 19차시: AI는 피드백 초안과 반복 연습 지원 |
+
+짧은 농담으로 바꾸면 이렇게 말할 수 있습니다.
+
+&gt; &quot;AI가 만든 자료는 요즘 너무 빨리 나와서 가끔 수업 자료가 아니라 급식 잔반처럼 나옵니다. 보기엔 양이 많은데, 교사가 한 번은 맛을 봐야 합니다.&quot;
+
+&gt; &quot;AI가 문제를 10개 만들어 주면 고맙습니다. 그런데 정답이 전부 3번이면 그건 평가가 아니라 3번 신앙입니다.&quot;
+
+&gt; &quot;학생이 &#x27;챗GPT로 하면 되죠&#x27;라고 말할 때, 이제 교사의 질문은 &#x27;쓰지 마&#x27;에서 끝나지 않습니다. &#x27;좋아, 그럼 근거는 어디에 있니?&#x27;로 바뀌어야 합니다.&quot;
+
+## 30분 발표 스크립트
+
+### 0:00-2:00 오프닝
+
+안녕하세요. 내일 10번 과정, `AI 디지털 기반 교수학습 실행`을 운영하실 강사 선생님들께 제가 집필한 교안의 의도와 운영 포인트를 간단히 소개드리겠습니다.
+
+먼저 이 과정을 한 문장으로 말씀드리면, &quot;AI 도구를 많이 아는 교사를 만드는 과정&quot;이 아니라 &quot;AI와 디지털 자료를 수업 판단에 연결하는 교사를 돕는 과정&quot;입니다.
+
+강사 입장에서 이 교안은 처음 보면 조금 두꺼워 보일 수 있습니다. PDF로는 394쪽부터 529쪽까지라서, 순간적으로 &quot;이걸 4시간 안에 다 하라고요?&quot;라는 생각이 들 수 있습니다. 그런데 걱정하지 않으셔도 됩니다. 이 교안은 136쪽을 다 설명하라는 교안이 아니라, 네 번의 수업 루틴을 안전하게 경험시키라는 교안입니다.
+
+오늘 강사 선생님들께 제가 부탁드리고 싶은 첫 문장은 이것입니다.
+
+&gt; &quot;선생님들께 AI를 하나 더 얹으려는 연수가 아닙니다. 이미 교실에 들어온 AI를 수업 판단 안에 차분히 넣어 보는 시간입니다.&quot;
+
+요즘 AI 연수를 하면 자칫 &quot;오늘은 이 사이트, 다음은 저 확장 프로그램, 마지막은 새로 나온 앱&quot;처럼 도구 투어가 되기 쉽습니다. 그러면 연수 끝나고 선생님들 머릿속에는 남는 것이 하나입니다.
+
+&gt; &quot;좋은 건 알겠는데, 내일 3교시에는 뭘 하지?&quot;
+
+그래서 10번 과정은 도구를 소개하되, 도구 이름보다 수업 흐름을 앞에 두었습니다. 학생의 생각을 어떻게 드러낼지, 그 데이터를 어떻게 읽을지, 그리고 다음 발문이나 피드백으로 어떻게 이어갈지를 중심으로 구성했습니다.
+
+강사 선생님들이 이 과정을 운영하실 때 붙잡을 루프는 하나입니다.
+
+&gt; 지금 학생은 어디에 있나, 어디로 가야 하나, 어떻게 거기까지 가게 할 것인가, 잘 가고 있는가, 다음 수업에서 무엇을 달리할 것인가.
+
+이 루프를 잡으면 도구가 많아 보여도 흐름은 복잡하지 않습니다. 16차시는 학생 생각을 꺼내고, 17차시는 그 생각을 연결하고, 18차시는 흔들리는 지점을 확인하고, 19차시는 다음 수업 행동으로 돌려보내는 과정입니다.
+
+유머를 살짝 섞어 말하면, AI는 빠른 조교입니다. 그런데 조교가 아무리 빨라도 우리 반 3학년이 쉬는 시간 뒤에 물병을 어디 두고 왔는지는 모릅니다. 더구나 요즘은 `AI slop`, 그러니까 AI가 대량으로 만든 그럴듯하지만 낮은 품질의 자료가 너무 많아졌습니다. 자료가 빨리 나오는 시대일수록 교사는 &quot;이거 우리 반에 맞나?&quot;를 더 잘 봐야 합니다.
+
+### 2:00-5:00 왜 이 과정이 필요한가
+
+교안의 초반부는 &quot;왜 지금 AI·디지털 기반 교수학습 실행인가&quot;를 다룹니다(399-408쪽). 핵심 문제의식은 간단합니다.
+
+교실에는 25명 안팎의 학생이 있고, 교사는 동시에 모든 학생의 이해 정도, 참여 정도, 오개념, 자신감 변화를 깊이 보기 어렵습니다. 그래서 AI·디지털 도구가 들어올 때 기대하는 바는 &quot;교사를 대체하는 것&quot;이 아니라 &quot;교사가 놓치기 쉬운 학습 증거를 더 잘 보게 하는 것&quot;입니다.
+
+이때 중요한 문장이 하나 있습니다.
+
+&gt; 데이터는 많아졌지만 판단은 자동화되지 않는다.
+
+교안 405쪽의 메시지입니다. 이 문장은 강사 선생님들이 과정 전체에서 계속 붙잡아 주시면 좋겠습니다. 응답 수, 투표 결과, 게임 점수, AI가 바꿔 준 글이 생깁니다. 하지만 그것이 곧 수업 판단은 아닙니다. &quot;무엇을 다시 묻고, 누구를 도와주고, 어떤 활동을 바꿀 것인가&quot;는 교사의 전문성으로 결정됩니다.
+
+UNESCO의 `AI Competency Framework for Teachers`도 교사의 인간 중심 판단, AI 윤리, AI 교수학습 역량, 전문적 학습을 함께 강조합니다. 즉, 이 과정은 국제적 흐름으로 보아도 &quot;도구 조작&quot;보다 &quot;교사 역량&quot;에 맞춰져 있습니다.
+
+최근 해외 조사와 보고서에서도 비슷한 흐름이 보입니다. 교사들은 이미 AI를 조금씩 쓰고 있지만, 공식적인 안내와 수업 기준은 충분하지 않은 경우가 많습니다. 또 생성형 AI는 과제 수행을 빠르게 도울 수 있지만, 명확한 교수학습 원리 없이 쓰면 진짜 학습이 깊어졌는지는 불확실합니다. 그래서 내일 강사 선생님들의 역할은 &quot;AI를 써 보세요&quot;가 아니라 &quot;어디에, 왜, 어디까지 쓸지 같이 판단해 봅시다&quot;에 가깝습니다.
+
+요즘 현장의 재미있는 역설도 있습니다. 학생들은 &quot;그냥 ChatGPT에 물어보면 되죠&quot;라고 말하고, 교사는 &quot;그럼 그 답이 맞는지는 어디서 확인했니?&quot;라고 다시 묻는 시대가 되었습니다. 그래서 이 과정에서 말하는 AI·디지털 실행은 학생에게 답을 빨리 주는 일이 아니라, 근거를 확인하고 생각을 드러내는 장면을 만드는 일입니다.
+
+또 하나의 흐름은 시간입니다. AI가 교사의 시간을 아껴 준다는 말은 맞습니다. 하지만 접속 문제, 계정 문제, 결과 검토, 안전 관리가 늘어나면 금세 &quot;하이테크&quot;가 &quot;하이 레이버&quot;가 됩니다. 그래서 10번 과정은 도구를 많이 만져 보는 것보다, 각 활동 끝에 &quot;그래서 다음 수업 행동이 무엇인가&quot;를 남기도록 설계했습니다.
+
+### 5:00-10:00 16차시: 참여는 클릭이 아니라 사고의 가시화
+
+첫 번째 차시는 `학생 참여 수업의 이해와 도입 활동 설계`입니다(398-432쪽).
+
+이 차시에서 강사 선생님들이 강조하실 문장은 이것입니다.
+
+&gt; 참여는 손가락이 움직인 횟수가 아니라, 학생 생각이 보이는 정도입니다.
+
+아이들이 QR을 찍고, 버튼을 누르고, 답을 제출했다고 해서 참여가 완성되는 것은 아닙니다. 선생님들이 정말 보고 싶은 것은 &quot;왜 그렇게 생각했는지&quot;, &quot;어디에서 막혔는지&quot;, &quot;어떤 오개념을 갖고 있는지&quot;입니다.
+
+교안은 먼저 모둠 지도안 하나를 고르게 하고(409쪽), 클래스툴 AI 같은 실시간 응답 도구를 활용한 도입 활동 유형을 살펴봅니다(410쪽). 이후 흐름은 `질문 - 응답 - 판단`입니다(411쪽).
+
+여기서 강사는 도구 접속 설명을 너무 길게 끌고 가지 않는 것이 좋습니다. 접속, 이름 입력, 참가자 목록 확인은 필요한 만큼만 빠르게 지나가고(412-414쪽), 시간을 더 써야 할 곳은 415-418쪽입니다. 바로 &quot;도입 질문을 학생 사고가 드러나는 질문으로 바꾸기&quot;입니다.
+
+예를 들어 이런 질문이 있다고 해보겠습니다.
+
+&gt; &quot;인공지능이란 무엇인가요?&quot;
+
+나쁜 질문은 아닙니다. 그런데 학생 답은 대체로 &quot;로봇&quot;, &quot;챗GPT&quot;, &quot;똑똑한 컴퓨터&quot;로 끝날 수 있습니다. 이것을 조금 바꾸면 학생 사고가 보입니다.
+
+&gt; &quot;우리 반에서 AI가 도와주면 좋겠지만, 선생님이 꼭 판단해야 하는 일은 무엇일까요?&quot;
+
+이렇게 묻는 순간 학생은 기능보다 맥락을 생각하게 됩니다. 이 과정에서 좋은 질문이 좋은 데이터를 만든다는 메시지를 꼭 잡아 주세요(417쪽).
+
+더 생활감 있게 가려면 이런 질문도 가능합니다.
+
+&gt; &quot;AI가 만든 답을 그대로 믿었다가 곤란해질 수 있는 교실 장면은 무엇일까요?&quot;
+
+아이들은 &quot;숙제&quot;, &quot;뉴스&quot;, &quot;사진&quot;, &quot;친구 얼굴 합성&quot; 같은 말을 꺼낼 수 있습니다. 그러면 강사는 바로 &quot;맞습니다. 그래서 우리는 답을 빨리 얻는 법보다 확인하는 법을 가르쳐야 합니다&quot;로 연결하면 됩니다.
+
+운영 팁은 간단합니다. 도입 활동은 &quot;재미있게 접속 성공&quot;에서 끝내지 말고, 반드시 &quot;이 응답을 보면 다음 발문을 어떻게 바꿀까요?&quot;까지 가야 합니다(422-431쪽). 투표 역시 정답 고르기가 아니라 생각 분포 읽기라고 설명하면 좋습니다(426쪽).
+
+이때 사용할 수 있는 가벼운 농담은 이런 정도입니다.
+
+&gt; &quot;투표 결과가 25명 중 24명이 A라고 해서 수업이 끝난 것은 아닙니다. 교실에서는 가끔 나머지 1명이 다음 수업의 핵심입니다.&quot;
+
+### 10:00-15:00 17차시: 협력은 모둠으로 앉힌다고 생기지 않는다
+
+두 번째 차시는 `AI·디지털 기반 협력 학습 활동 설계와 실행`입니다(433-460쪽).
+
+이 차시의 핵심은 협업 보드나 클래스보드를 쓰는 법이 아닙니다. 더 정확히는 &quot;개인 활동을 협력 활동으로 바꾸는 설계&quot;입니다.
+
+교안에서는 협업 활동이 무너지는 네 장면을 먼저 짚습니다(435쪽). 한 명만 쓰고, 누군가는 구경하고, 역할이 흐려지고, 결과만 합쳐지는 상황입니다. 초등 교실에서 너무 익숙합니다. 모둠 활동을 시켰는데 발표자는 발표만 하고, 기록자는 기록만 하고, 나머지는 지우개를 굴리는 장면입니다.
+
+그래서 교안은 협업의 네 가지 약속을 제시합니다(436쪽).
+
+- 역할
+- 책무성
+- 상호의존
+- 상호작용
+
+강사 선생님들은 여기서 &quot;도구보다 구조&quot;를 강조해 주시면 좋겠습니다. T셀파 클래스보드가 예시 도구로 등장하지만(444-449쪽), 중요한 것은 도구명이 아닙니다. 한 화면에 생각을 모으는가, 관계를 연결하는가, 친구 생각에 질문을 남기는가, 과정중심평가 근거가 남는가가 핵심입니다(440-443쪽).
+
+실습은 개인 활동 하나를 찾아 협력 활동으로 바꾸는 방식으로 운영하면 좋습니다(439쪽). 예를 들어 &quot;환경 보호 방법을 개인별로 적기&quot;를 &quot;우리 동네를 더 좋게 만드는 방법을 마인드맵으로 연결하고, 서로의 아이디어에 보완 질문 남기기&quot;로 바꾸는 식입니다.
+
+이 차시에서 강사가 계속 던질 질문은 네 가지입니다.
+
+1. 누가 어떤 역할을 맡나요?
+2. 혼자 해도 되는 일을 억지로 모둠으로 만들고 있지는 않나요?
+3. 친구의 생각을 보고 내 생각이 바뀌는 지점이 있나요?
+4. 활동 결과가 평가와 피드백 근거로 남나요?
+
+농담은 이렇게 넣을 수 있습니다.
+
+&gt; &quot;모둠 활동의 목표는 종이 한 장을 네 명이 동시에 바라보게 하는 것이 아닙니다. 그것은 협력이 아니라 종이 관찰입니다.&quot;
+
+요즘 사례로는 AI 이미지 유행을 연결할 수 있습니다. 학생들이 AI로 멋진 이미지를 만들었다고 해도 협업이 된 것은 아닙니다. 누가 어떤 의도로 만들었는지, 어떤 자료를 참고했는지, 친구 의견으로 무엇이 바뀌었는지가 남아야 협력 학습입니다. 그래서 클래스보드나 협업 보드에서는 &quot;결과 이미지&quot;보다 &quot;생각이 이동한 흔적&quot;을 보게 해야 합니다.
+
+### 15:00-20:00 18차시: 게임형 형성평가는 점수판이 아니라 약점 지도
+
+세 번째 차시는 `AI·디지털 기반 형성평가 실행과 학습 결과 활용`입니다(461-495쪽).
+
+여기서 가장 중요한 경고는 462쪽의 문장입니다.
+
+&gt; 게이미피케이션은 수업을 게임으로 바꾸는 것이 아니다.
+
+Gimkit 같은 도구를 쓰면 현장이 활기차집니다(480-495쪽). 학생들은 몰입하고, 점수도 나오고, 순위도 나옵니다. 그런데 강사가 놓치지 말아야 할 것은 &quot;재미&quot; 다음입니다. 교안은 결과를 점수표가 아니라 약점 지도로 읽게 합니다(487-490쪽).
+
+즉, 이 차시의 흐름은 이렇습니다.
+
+1. 평가 목적에 맞는 문항 유형을 선택한다(467쪽).
+2. 형성평가에 맞는 문항을 구성한다(468쪽).
+3. 공동 출제와 검토를 한다(466-472쪽).
+4. 게임형 활동으로 실행한다(473-479쪽).
+5. 결과를 문항별, 학생별로 읽는다(487-494쪽).
+6. 다음 보충 지도와 피드백으로 연결한다.
+
+강사 운영의 핵심은 &quot;문항 만들기&quot; 시간을 충분히 주는 것입니다. 게임 모드를 고르는 시간보다 문항의 질을 보는 시간이 중요합니다. 특히 초등에서는 오답 보기가 학생의 흔한 오개념을 담고 있는지가 중요합니다.
+
+여기서 아주 현실적인 AI 사례를 넣을 수 있습니다. 교사 커뮤니티에서는 AI가 문제를 빨리 만들어 주지만, 객관식 정답 위치가 반복되거나 오답 보기가 너무 허술하거나, 심지어 정답 자체가 틀리는 경우가 공유됩니다. 그래서 &quot;AI가 문항을 만들었다&quot;가 아니라 &quot;교사가 문항을 검토했다&quot;가 형성평가의 출발점입니다.
+
+강사 멘트로는 이렇게 말할 수 있습니다.
+
+&gt; &quot;Gimkit 점수는 아이들이 얼마나 신나게 눌렀는지를 보여줄 수도 있습니다. 하지만 우리가 보고 싶은 것은 &#x27;어느 문항에서 많이 흔들렸는가&#x27;입니다. 점수판은 박수용, 문항별 결과는 수업용입니다.&quot;
+
+그리고 운영상 주의할 점도 있습니다. 게임형 평가는 분위기가 쉽게 과열됩니다. 교안 이미지에도 모드 선택과 참여 방식 안내가 들어가 있습니다(475-477쪽). 강사는 경쟁을 완전히 없앨 필요는 없지만, 경쟁이 학습 목표를 잡아먹지 않게 해야 합니다.
+
+### 20:00-25:00 19차시: AI 피드백은 초안, 최종 판단은 교사
+
+네 번째 차시는 `AI·디지털 기반 맞춤형 피드백 설계와 교수학습 환류`입니다(496-527쪽).
+
+이 차시의 중심 문장은 매우 분명합니다.
+
+&gt; AI 피드백은 초안, 최종 판단은 교사.
+
+교안에서는 Brisk Teaching을 활용해 읽기 수준을 바꾸고, 글을 다시 쓰고, 짧게 다듬고, 원문과 변환본을 비교합니다(499-513쪽). 이후 Brisk Boost 활동, AI 질문, 튜터형 챗봇, 역할형 챗봇으로 확장합니다(514-526쪽).
+
+이 부분은 강사 선생님들이 시연 욕심을 조금 조절하셔야 합니다. 확장 프로그램 설치, 계정 생성, 로그인, 한국어 설정 같은 단계가 있어서 실제 연수에서는 시간이 쉽게 흘러갑니다(500-504쪽). 그래서 준비가 중요합니다.
+
+추천 운영은 세 단계입니다.
+
+1. 강사가 먼저 3분 시연한다.
+2. 참가자는 준비된 기사나 짧은 글로 읽기 수준 변경을 실습한다.
+3. 산출물을 그대로 쓰지 않고 &quot;학년 적합성, 정확성, 누락, 어투&quot;를 검토한다.
+
+이 차시의 핵심은 생성이 아니라 검토입니다. 509쪽에서도 수준별 자료는 생성보다 검토가 중요하다고 말합니다. 강사 선생님들은 AI가 바꿔 준 글이 매끄러워 보여도 초등 학습자에게 적절한지, 개념이 단순화되며 왜곡되지는 않았는지, 어려운 말이 남아 있지는 않은지 확인하게 해야 합니다.
+
+가볍게 말하면 이렇습니다.
+
+&gt; &quot;AI가 10초 만에 자료를 만들어 줬다고 해서 10초 만에 수업에 넣으면 안 됩니다. 즉석밥도 데우고 나서 한 번은 뜨거운지 확인하잖아요.&quot;
+
+최근 K-12 AI 연구에서도 비슷한 메시지가 나옵니다. AI 도구는 학생이 도구에 접근해 있는 순간에는 수행을 돕지만, 혼자 해 보는 평가에서는 전이가 불확실하고, 일반 목적 챗봇보다 단계적 사고를 유도하는 가드레일이 있는 도구가 더 유망하다고 정리됩니다. 그래서 Brisk Boost나 챗봇 활동도 &quot;학생이 AI와 대화했다&quot;가 아니라 &quot;어떤 가드레일 안에서 어떤 사고를 하게 했는가&quot;로 봐야 합니다.
+
+마지막 527쪽은 과정 전체를 다시 묶는 문장입니다.
+
+&gt; 과정중심평가는 데이터 수집이 아니라 피드백 루프.
+
+이 문장으로 10번 과정을 닫으면 좋습니다. 참여 응답, 협업 보드, 게임 결과, AI 피드백 산출물은 모두 데이터입니다. 하지만 데이터가 수업을 바꾸지 않으면 그냥 파일입니다. 수업을 바꾸는 순간 비로소 교수학습 실행이 됩니다.
+
+### 25:00-28:00 4시간 운영 방안
+
+실제 운영은 4시간 전체를 도구 설명으로 채우지 않는 것이 중요합니다. 교안의 의도대로라면 설명 20%, 실습 50%, 토의 30%입니다(397쪽).
+
+4시간을 실제 240분으로 운영한다면 저는 이렇게 권합니다.
+
+| 시간 | 내용 | 운영 포인트 |
+|---:|---|---|
+| 0-20분 | 과정 취지와 전체 루프 소개 | 참여-협력-형성평가-피드백을 하나의 환류 흐름으로 안내 |
+| 20-65분 | 16차시 도입 응답 실습 | 질문을 바꾸고, 응답을 다음 발문으로 연결 |
+| 65-75분 | 휴식 | 접속 문제 정리 |
+| 75-120분 | 17차시 협력 학습 설계 | 개인 활동을 협력 활동으로 재설계 |
+| 120-130분 | 휴식 | 산출물 공유 준비 |
+| 130-175분 | 18차시 형성평가와 Gimkit | 문항 질 점검 후 결과를 약점 지도로 읽기 |
+| 175-185분 | 휴식 | Brisk 로그인 상태 확인 |
+| 185-230분 | 19차시 Brisk Teaching/Boost | 생성보다 검토, 챗봇보다 피드백 루프 강조 |
+| 230-240분 | 정리 | 내 수업에 적용할 10분짜리 한 가지 행동 적기 |
+
+만약 연수가 4차시, 즉 50분 단위 4개 차시로 운영된다면 전체 200분 기준으로 줄여야 합니다.
+
+| 차시 | 50분 운영 |
+|---|---|
+| 1차시 | 도입 질문 설계와 실시간 응답 |
+| 2차시 | 협력 학습 구조와 클래스보드 |
+| 3차시 | 형성평가 문항, Gimkit, 결과 해석 |
+| 4차시 | Brisk Teaching, Brisk Boost, 피드백 환류 |
+
+어느 방식이든 강사는 모든 버튼을 완벽히 설명하려고 하지 말고, 각 차시마다 하나의 산출물을 남기게 하면 됩니다.
+
+- 16차시 산출물: 학생 사고가 드러나는 도입 질문 1개
+- 17차시 산출물: 협력 활동 실행안 1개
+- 18차시 산출물: 형성평가 문항 세트와 결과 해석 기준
+- 19차시 산출물: AI가 만든 자료를 교사가 검토한 수정본 또는 챗봇 설계안
+
+### 28:00-30:00 마무리
+
+정리하겠습니다.
+
+10번 과정은 네 가지 도구 블록처럼 보이지만, 사실 하나의 흐름입니다.
+
+1. 학생 생각을 드러냅니다.
+2. 그 생각을 함께 연결합니다.
+3. 배움의 흔들리는 지점을 확인합니다.
+4. 피드백으로 다시 수업에 돌려보냅니다.
+
+그래서 강사 선생님들께 부탁드리고 싶은 운영 원칙은 세 가지입니다.
+
+첫째, 도구보다 수업 목적을 먼저 말해 주세요.  
+둘째, 산출물보다 판단 과정을 보게 해 주세요.  
+셋째, AI 결과를 그대로 쓰는 것이 아니라 교사가 검토하고 수정하는 경험을 반드시 넣어 주세요.
+
+이 연수가 잘 운영되었다는 기준은 도구 이름을 몇 개 외웠는지가 아닙니다. 연수 뒤에 수강생이 이런 말을 하면 성공입니다.
+
+&gt; &quot;오늘 학생들 응답을 보니까, 이 개념은 내일 다시 짚어야겠어요.&quot;
+
+또는 이렇게 말해도 좋습니다.
+
+&gt; &quot;이 활동은 우리 반에서 질문을 조금 바꿔서 써 볼 수 있겠어요.&quot;
+
+데이터를 보고 다음 수업을 바꾸겠다는 생각이 생겼다면, 10번 과정의 핵심은 전달된 것입니다.
+
+마지막으로 이런 문장으로 마무리하셔도 좋겠습니다.
+
+&gt; &quot;AI와 디지털 도구가 수업을 대신하게 하는 과정이 아닙니다. 선생님이 학생을 더 잘 보게 하는 과정입니다. 도구는 빠르게, 판단은 천천히, 환류는 구체적으로 가면 됩니다.&quot;
+
+## 강사용 운영 메모
+
+### 꼭 살릴 메시지
+
+- &quot;AI 디지털 기반 교수학습 실행&quot;은 도구 활용 능력보다 수업 판단 루프가 핵심입니다.
+- 참여는 클릭이 아니라 사고의 가시화입니다(408쪽).
+- 협력은 모둠 배치가 아니라 역할, 책무성, 상호의존, 상호작용의 구조입니다(436쪽).
+- 게임형 평가는 흥미 유발에서 끝나지 않고 보충 지도 자료가 되어야 합니다(479, 487-490쪽).
+- AI 피드백은 초안이며, 최종 판단은 교사입니다(497쪽).
+- 과정중심평가는 데이터 수집이 아니라 피드백 루프입니다(527쪽).
+
+### 강사가 조심할 점
+
+1. 도구 가입과 접속이 시간을 잡아먹습니다.  
+   Brisk Teaching과 Gimkit은 로그인, 확장 프로그램, 링크 공유 단계가 있어 사전 준비가 필요합니다.
+
+2. 실습이 &quot;따라 누르기&quot;로만 흘러가면 안 됩니다.  
+   각 실습 뒤에는 반드시 &quot;그래서 다음 수업 행동은 무엇인가?&quot;를 물어야 합니다.
+
+3. 게임형 평가는 분위기 조절이 필요합니다.  
+   경쟁은 동기가 될 수 있지만, 학습 목표보다 앞서면 안 됩니다.
+
+4. AI 산출물은 검토 대상으로 다루어야 합니다.  
+   맞춤형 피드백 차시의 핵심은 생성 속도가 아니라 교사의 수정 판단입니다.
+
+5. 초등 연수에서는 &quot;학생에게 바로 쓰기&quot;보다 &quot;교사가 먼저 검토하고 조절하기&quot;를 강조하는 편이 안전합니다.  
+   특히 개인정보, 학년 적합성, 자료 출처, 편향 가능성을 짧게라도 확인하게 하세요.
+
+6. AI 유행을 너무 무겁게만 다루지 말되, 안전 이슈는 빠뜨리지 않습니다.  
+   AI 이미지 유행, AI slop, 딥페이크, 학생의 무비판적 복붙은 모두 &quot;요즘 아이들이 이미 만나는 장면&quot;입니다. 겁주기보다 확인 루틴을 가르치는 쪽으로 연결하세요.
+
+7. &quot;하이테크&quot;가 &quot;하이 레이버&quot;가 되지 않게 합니다.  
+   AI 디지털 자료가 단순 정답률만 보여 주고, 교사는 접속 문제와 감시 업무만 떠안으면 연수 설득력이 떨어집니다. 그래서 각 활동은 반드시 &quot;교사의 다음 행동&quot;으로 끝나야 합니다.
+
+### 강사의 마음을 편하게 하는 해석
+
+강사 선생님들에게는 아래처럼 말해 주면 좋습니다.
+
+&gt; &quot;이 교안은 모든 버튼을 완벽하게 설명하는 교안이 아닙니다. 선생님들이 AI와 디지털 자료를 보고 수업 판단을 어떻게 할지 연습시키는 교안입니다.&quot;
+
+운영 중 문제가 생겼을 때도 기준은 간단합니다.
+
+| 상황 | 강사의 대응 방향 |
+|---|---|
+| 참가자가 도구 접속에 실패함 | 전체 흐름을 멈추지 말고 짝 활동 또는 강사 화면 관찰로 전환 |
+| 시간이 부족함 | 기능 설명을 줄이고 `산출물 - 판단 - 다음 행동`만 남김 |
+| 참가자가 &quot;이 도구 꼭 써야 하나요?&quot;라고 물음 | 도구명이 아니라 같은 목적을 수행하는 대체 도구도 가능하다고 안내 |
+| AI 결과가 이상하게 나옴 | 실패 사례로 삼아 &quot;그래서 검토가 필요하다&quot;로 연결 |
+| 분위기가 기술 연수처럼 굳어짐 | 교실 사례나 학생 발언 예시를 넣어 수업 이야기로 되돌림 |
+
+강사가 가져야 할 포지션은 &quot;도구 전문가&quot;보다 &quot;수업 설계 안내자&quot;입니다. 모든 메뉴를 아는 사람이 아니라, 참가자가 자기 수업에 적용할 질문 하나, 협력 구조 하나, 평가 해석 하나, 피드백 검토 루틴 하나를 가져가게 하는 사람입니다.
+
+### 현장 반응별 응답
+
+수강생을 유형으로 나누어 판단하기보다, 연수장에서 실제로 나올 수 있는 반응에 짧게 답할 준비를 해 두면 좋습니다. 핵심은 반박보다 인정, 그다음 수업 판단으로 되돌리는 것입니다.
+
+| 현장 반응 | 강사의 좋은 응답 |
+|---|---|
+| &quot;도구가 너무 많아요.&quot; | &quot;맞습니다. 오늘은 도구 이름을 외우기보다, 어떤 장면에서 학생 생각을 볼지에 집중하겠습니다.&quot; |
+| &quot;준비 시간이 더 걸릴 것 같아요.&quot; | &quot;처음에는 그럴 수 있습니다. 그래서 오늘은 모든 것을 바꾸기보다, 내 수업에 바로 넣을 작은 장면 하나만 가져가는 것을 목표로 하겠습니다.&quot; |
+| &quot;이미 써 본 도구예요.&quot; | &quot;좋습니다. 그러면 오늘은 사용법보다, 결과 데이터를 어떻게 읽고 다음 수업을 어떻게 바꿀지에 초점을 맞춰 보겠습니다.&quot; |
+| &quot;학생들이 대충 누르면 어떡하죠?&quot; | &quot;그것도 정보입니다. 질문이 사고를 부르는지, 클릭만 부르는지 확인하는 계기가 됩니다.&quot; |
+| &quot;이 도구를 꼭 써야 하나요?&quot; | &quot;꼭 이 도구일 필요는 없습니다. 같은 목적, 즉 학생 생각을 드러내고 다음 수업 판단으로 연결할 수 있으면 됩니다.&quot; |
+| &quot;AI가 다 해 주면 교사는 뭘 하나요?&quot; | &quot;AI는 초안을 빨리 만들고, 교사는 우리 반에 맞는지 판단합니다. 빠른 것과 정확한 것은 역할이 다릅니다.&quot; |
+
+### 요즘 교사들이 공감하는 말
+
+아래 문장은 발표 중간중간 분위기가 딱딱해질 때 넣기 좋습니다.
+
+- &quot;AI가 시간을 아껴 준다고 했는데, 계정 만들다가 시간이 사라지는 날도 있습니다. 그래서 오늘은 계정이 아니라 수업 루프를 남기겠습니다.&quot;
+- &quot;AI가 만든 자료가 너무 그럴듯하면 오히려 위험합니다. 틀린 자료는 티가 나지만, 그럴듯하게 틀린 자료는 교사가 꼭 봐야 합니다.&quot;
+- &quot;학생이 AI 답을 가져왔을 때 혼내는 것만으로는 수업이 끝나지 않습니다. 이제는 &#x27;그 답의 근거가 뭐니?&#x27;를 가르쳐야 합니다.&quot;
+- &quot;형성평가 결과가 예쁜 그래프로 나와도, 다음 발문이 바뀌지 않으면 그냥 예쁜 그래프입니다.&quot;
+- &quot;협업 보드에 포스트잇이 많다고 협력이 많은 것은 아닙니다. 친구 생각 때문에 내 생각이 바뀐 흔적이 있어야 협력입니다.&quot;
+
+## 4시간 연수 운영안 상세
+
+### 운영 원칙
+
+- 설명은 짧게: 각 도구 설명은 5분을 넘기지 않습니다.
+- 실습은 산출물 중심으로: 버튼을 누른 흔적보다 수업에 가져갈 결과물이 남아야 합니다.
+- 토의는 판단 중심으로: &quot;잘 만들었나요?&quot;보다 &quot;이 결과를 보고 다음 수업을 어떻게 바꾸나요?&quot;를 묻습니다.
+- 강사는 보험을 준비합니다: 예비 계정, 예비 링크, 예시 자료, 캡처 화면, 오프라인 대체 활동을 준비합니다.
+- 사례는 작게, 자주 넣습니다: 10분마다 한 번씩 &quot;실제 교실에서는 이렇게 보입니다&quot;를 끼워 넣으면 추상도가 확 내려갑니다.
+
+### 240분 운영 시나리오
+
+#### 0-20분: 전체 프레임
+
+목표: 강사와 참여자가 10번 과정을 하나의 환류 루프로 이해하게 합니다.
+
+진행:
+
+- 오늘의 핵심 문장 제시: &quot;도구 사용법이 아니라 수업 판단 루프&quot;
+- 네 차시 흐름 소개
+- 연수 산출물 안내
+- 개인정보와 AI 결과 검토 원칙 확인
+
+강사 멘트:
+
+&gt; &quot;오늘은 버튼을 많이 누르는 연수가 아닙니다. 버튼을 누른 뒤 무엇을 볼 것인가를 연습하는 시간입니다.&quot;
+
+추가 오프닝 사례:
+
+&gt; &quot;요즘 AI 자료는 너무 빨리 나와서, 교사가 자료를 만드는 사람에서 자료를 감별하는 사람으로도 바뀌고 있습니다. 오늘은 감별 눈을 같이 연습합니다.&quot;
+
+#### 20-65분: 16차시 학생 참여와 도입 질문
+
+목표: 참가자가 학생 사고가 드러나는 도입 질문을 1개 만들고, 응답 결과를 다음 발문으로 바꿉니다.
+
+진행:
+
+1. 실시간 응답 도구 접속
+2. 기본 질문 입력
+3. 질문 개선
+4. 학생 입장 응답
+5. 교사 입장 결과 확인
+6. 다음 발문 작성
+
+질문 예시:
+
+- &quot;오늘 배울 주제에서 이미 알고 있다고 생각하는 것과 헷갈리는 것은 무엇인가요?&quot;
+- &quot;이 문제를 풀 때 가장 먼저 확인해야 할 단서는 무엇이라고 생각하나요?&quot;
+- &quot;친구가 이 개념을 오해한다면 어떤 부분에서 오해할 것 같나요?&quot;
+- &quot;AI가 알려 준 답을 확인하려면 어떤 증거가 하나 더 필요할까요?&quot;
+
+정리 질문:
+
+- 이 응답에서 보이는 오개념은 무엇인가요?
+- 다음 발문은 전체 질문, 모둠 질문, 개별 피드백 중 무엇이 적절한가요?
+
+#### 65-75분: 휴식 및 접속 정리
+
+목표: 다음 실습을 위해 계정, 네트워크, 링크 문제를 조용히 정리합니다.
+
+팁:
+
+- 문제가 생긴 참가자는 쉬는 시간에 1:1로 돕습니다.
+- 전체 시간을 멈추고 계정 문제를 해결하지 않습니다.
+
+#### 75-120분: 17차시 협력 학습 설계
+
+목표: 개인 활동 하나를 협력 활동으로 바꾸고, 협업 보드 운영 구조를 설계합니다.
+
+진행:
+
+1. 협업 실패 장면 공유
+2. 네 가지 약속 확인: 역할, 책무성, 상호의존, 상호작용
+3. 개인 활동 하나 선택
+4. T셀파 클래스보드 또는 협업 보드 예시 확인
+5. 마인드맵형 또는 화이트보드형 구조 선택
+6. 공간, 역할, 시간, 발문 설계
+
+활동 변환 예시:
+
+| 개인 활동 | 협력 활동으로 변환 |
+|---|---|
+| 환경 보호 방법 3가지 쓰기 | 모둠 마인드맵으로 아이디어 연결, 친구 생각에 보완 질문 남기기 |
+| 인물의 마음 추측하기 | 역할별 관점 카드로 근거를 붙이고 비교하기 |
+| 단원 핵심 낱말 정리 | 개념 관계망을 만들고 오개념 가능성 표시하기 |
+
+강사 멘트:
+
+&gt; &quot;협력 활동은 네 명이 같은 파일을 열었다고 완성되지 않습니다. 서로 때문에 생각이 바뀌어야 협력입니다.&quot;
+
+실제감 있는 추가 사례:
+
+&gt; &quot;학생 네 명이 AI 이미지 네 장을 각각 뽑아 붙이면 협업이 아닙니다. 그런데 한 친구가 만든 이미지를 보고 다른 친구가 &#x27;이 표현은 우리 주제와 안 맞아&#x27;라고 근거를 붙여 수정하면 그때부터 협업입니다.&quot;
+
+#### 120-130분: 휴식
+
+목표: 산출물 공유 링크를 정리하고, Gimkit 실습 준비 상태를 확인합니다.
+
+#### 130-175분: 18차시 형성평가와 결과 활용
+
+목표: 참가자가 형성평가 문항을 만들고, 게임형 결과를 약점 지도로 읽습니다.
+
+진행:
+
+1. 형성평가 목적 확인
+2. 문항 유형 선택
+3. 문항 작성
+4. 오답 보기 점검
+5. 게임형 활동으로 구성
+6. 결과를 문항별, 학생별로 읽기
+7. 보충 지도 아이디어 작성
+
+문항 점검 질문:
+
+- 이 문항은 무엇을 확인하려는가?
+- 오답 보기는 실제 학생 오개념을 반영하는가?
+- 맞힌 학생과 틀린 학생에게 줄 다음 피드백은 다른가?
+- AI가 만든 문항이라면 정답, 해설, 보기 순서, 학년 수준을 교사가 다시 확인했는가?
+
+강사 멘트:
+
+&gt; &quot;점수는 아이들의 오늘 기분도 반영합니다. 문항별 결과가 수업을 바꾸는 자료입니다.&quot;
+
+짧은 농담:
+
+&gt; &quot;AI가 만든 객관식 문항의 정답이 계속 3번이면, 그건 인공지능이 아니라 삼지선다의 영혼입니다. 반드시 섞고, 반드시 검토해야 합니다.&quot;
+
+#### 175-185분: 휴식
+
+목표: Brisk Teaching 설치, 로그인, 확장 프로그램 접근 문제를 해결합니다.
+
+대체 준비:
+
+- 로그인 실패자를 위한 강사용 시연 화면
+- 짧은 기사 텍스트 원문
+- AI가 변환한 예시 결과물
+- 오프라인 검토 체크리스트
+
+#### 185-230분: 19차시 AI 맞춤형 피드백과 환류
+
+목표: 참가자가 AI가 변환한 자료를 검토하고, 피드백 활동 또는 챗봇 설계를 수업 단계와 연결합니다.
+
+진행:
+
+1. Brisk Teaching 시연
+2. 읽기 수준 변경 실습
+3. 원문과 변환본 비교
+4. 수정 또는 재작성
+5. Brisk Boost 활동 유형 확인
+6. 튜터형과 역할형 챗봇의 차이 토의
+7. 수업 전, 중, 후 중 어디에 넣을지 결정
+
+AI 산출물 검토 기준:
+
+- 내용이 정확한가?
+- 학년 수준에 맞는가?
+- 너무 많이 단순화되어 핵심 개념이 빠지지 않았는가?
+- 학생에게 직접 제시해도 되는 표현인가?
+- 교사의 피드백 의도와 맞는가?
+- 학생 개인정보나 민감한 맥락이 들어가 있지는 않은가?
+- 학생이 AI 답을 그대로 받아쓰기보다 한 번 더 생각하게 하는 질문이 포함되어 있는가?
+
+강사 멘트:
+
+&gt; &quot;AI가 만든 자료는 완성본이 아니라 첫 번째 초안입니다. 초안을 잘 고치는 것이 교사의 전문성입니다.&quot;
+
+#### 230-240분: 정리와 적용 약속
+
+목표: 각 참가자가 다음 주 수업에서 시도할 작은 행동 하나를 정합니다.
+
+마무리 질문:
+
+- 내 수업에서 가장 먼저 바꿀 질문 하나는 무엇인가요?
+- 오늘 만든 산출물 중 바로 쓸 수 있는 것은 무엇인가요?
+- AI나 디지털 도구가 아니라, 내가 더 잘 보게 된 학생의 학습 증거는 무엇인가요?
+
+마무리 멘트:
+
+&gt; &quot;오늘의 목표는 멋진 도구 하나를 외우는 것이 아니라, 학생을 더 잘 보기 위한 루프 하나를 가져가는 것입니다.&quot;
+
+## 강사에게 주면 좋은 5분 브리핑 요약
+
+시간이 아주 짧다면 아래만 말해도 됩니다.
+
+1. 10번 과정은 `참여 - 협력 - 형성평가 - 맞춤형 피드백`의 4단계 환류 과정입니다.
+2. 도구는 클래스툴 AI 등 실시간 응답 도구, T셀파 클래스보드, Gimkit, Brisk Teaching/Boost가 나오지만, 핵심은 도구명이 아닙니다.
+3. 각 차시는 &quot;실행 - 결과 확인 - 교사 판단 - 다음 수업 행동&quot;으로 닫아야 합니다.
+4. 강의 20%, 실습 50%, 토의 30%이므로 강사는 설명자보다 운영자 역할을 해야 합니다.
+5. 요즘 흐름은 &quot;AI를 쓸까 말까&quot;보다 &quot;이미 들어온 AI를 수업 원리와 안전 기준 안에서 어떻게 쓸까&quot;로 바뀌고 있습니다.
+6. 성공 기준은 수강생이 &quot;이 결과를 보고 내일 수업을 이렇게 바꿔야겠다&quot;라고 말하게 되는 것입니다.
+7. 마지막 메시지는 &quot;AI가 판단하는 수업&quot;이 아니라 &quot;교사가 더 잘 판단하도록 돕는 수업&quot;입니다.
+
+## 자료 근거
+
+### PDF 근거
+
+- 394쪽: 과정명 `AI 디지털 기반 교수학습 실행`
+- 395쪽: 교원 AI·디지털 교육 역량체계
+- 396-397쪽: 학습 안내, 학습 형태 20% 강의형, 50% 실습형, 30% 토의·토론형
+- 398-432쪽: 16차시 학생 참여 수업과 도입 활동 설계
+- 433-460쪽: 17차시 협력 학습 활동 설계와 실행
+- 461-495쪽: 18차시 형성평가 실행과 학습 결과 활용
+- 496-527쪽: 19차시 맞춤형 피드백 설계와 교수학습 환류
+- 528-529쪽: 정리 및 마무리
+
+### 외부 참고 자료
+
+- UNESCO, `AI competency framework for teachers`  
+  https://www.unesco.org/en/articles/ai-competency-framework-teachers  
+  교사 AI 역량을 인간 중심 사고, AI 윤리, AI 기초와 활용, AI 교수법, 전문적 학습으로 제시합니다.
+
+- UNESCO, `Artificial intelligence in education`  
+  https://www.unesco.org/en/digital-education/artificial-intelligence  
+  AI가 교수학습 혁신 가능성을 갖지만 윤리, 정책, 규제, 위험 대응이 함께 필요하다는 균형 잡힌 프레임을 제공합니다.
+
+- OECD, `Teaching for today&#x27;s world: Results from TALIS 2024`  
+  https://www.oecd.org/en/publications/2025/10/results-from-talis-2024_28fbde1d/full-report/teaching-for-today-s-world_eefb146b.html  
+  교사의 AI 활용이 이미 수업 준비, 주제 요약, 활동 생성 등으로 확산되고 있음을 보여줍니다.
+
+- OECD, `AI adoption in the education system`  
+  https://www.oecd.org/en/publications/ai-adoption-in-the-education-system_69bd0a4a-en.html  
+  AI 도입을 학교 시스템의 역량, 형평성, 실행 조건과 연결해 봐야 함을 시사합니다.
+
+- OECD Digital Education Outlook 2026 소개, `How generative AI can support learning when used effectively`  
+  https://digital-skills-jobs.europa.eu/en/latest/news/oecd-digital-education-outlook-2026-how-generative-ai-can-support-learning-when-used  
+  생성형 AI는 명확한 교수학습 원리 안에서 쓰일 때 학습을 지원하며, 그렇지 않으면 과제 수행만 빨라지고 실제 학습으로 이어지지 않을 수 있다는 관점을 제공합니다.
+
+- Gallup, `Most Teachers Receive No Formal Guidance on AI Use`  
+  https://news.gallup.com/poll/710534/teachers-receive-no-formal-guidance.aspx  
+  미국 K-12 교사 중 AI를 업무에 쓰는 교사는 늘고 있지만 공식 안내는 부족하다는 조사 결과로, 강사 연수에서 &quot;도구 사용&quot;보다 &quot;판단 기준&quot;이 필요하다는 맥락을 설명할 수 있습니다.
+
+- Walton Family Foundation, `Six Weeks: Giving Teachers Time Back with AI`  
+  https://www.waltonfamilyfoundation.org/six-weeks-giving-teachers-time-back-with-ai  
+  교사들이 AI 활용으로 주당 시간을 절약할 수 있다는 긍정적 가능성을 보여 주며, 절약된 시간이 학생 이해와 피드백으로 이어져야 한다는 메시지와 연결할 수 있습니다.
+
+- Walton Family Foundation, `Unclear and Unrealistic Expectations Threaten Teacher Retention and Wellbeing`  
+  https://www.waltonfamilyfoundation.org/about-us/newsroom/unclear-and-unrealistic-expectations-threaten-teacher-retention-and-wellbeing  
+  명확하지 않은 기대와 업무 부담이 교사 웰빙에 영향을 준다는 자료로, AI 연수를 &quot;일을 더하는 연수&quot;가 아니라 &quot;판단을 정리하는 연수&quot;로 소개할 때 활용할 수 있습니다.
+
+- 교육부, `2025년, 교실에서 마주할 인공지능(AI) 디지털교과서, 모두를 위한 맞춤 교육을 실현`  
+  https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=101774&amp;lev=0&amp;m=020402  
+  2025년 초3·4, 중1, 고1 대상 영어, 수학, 정보 교과 AI 디지털교과서 활용 및 교원 역량 강화 준비를 밝힙니다.
+
+- 교육부, `2026년 교육부 업무계획`  
+  https://www.moe.go.kr/upload/filedown/2026_business_plan_data.pdf  
+  2026년 AI 교육자료의 자율 선택·활용 지원, 선도학교 운영, AI 윤리 콘텐츠, 교수·학습·평가 AI 활용 가이드라인 마련 등을 제시합니다.
+
+- KERIS, `2026년 인공지능 활용 선도교사 연수 수행기관 공모 안내`  
+  https://www.keris.or.kr/main/na/ntt/selectNttInfo.do?mi=1051&amp;nttSn=43481  
+  2026년 인공지능 활용 선도교사 연수 프로그램 개발 및 운영 맥락을 확인할 수 있습니다.
+
+- KERIS, `교육혁신 선도교사 누리집`  
+  https://educator.keris.or.kr/hp/hm/htmlConvert.do?menuId=3000001728  
+  `쉽게 이해하는 초등 AI 디지털교과서 활용 수업` 등 초등 대상 AI·디지털 교수학습 연수 과정이 확인됩니다.
+
+- Brisk Teaching, `Brisk Boost`  
+  https://www.briskteaching.com/briskboost  
+  교사가 목표와 가드레일을 설정하고 학생 활동을 공유·모니터링한다는 관점에서 19차시 Brisk Boost 활동 설명에 참고할 수 있습니다.
+
+- Merriam-Webster, `Word of the Year 2025: Slop`  
+  https://www.merriam-webster.com/wordplay/word-of-the-year  
+  AI가 대량 생산한 저품질 디지털 콘텐츠를 가리키는 `slop`이 2025년 올해의 단어로 선정되어, AI 산출물 검토의 필요성을 설명하는 사례로 활용할 수 있습니다.
+
+- Tech &amp; Learning, `AI Slop: What Educators Need To Know`  
+  https://www.techlearning.com/news/you-probably-already-saw-ai-slop-today-what-educators-need-to-know-about-this-fast-growing-and-harmful-trend  
+  학교와 교실에서 AI slop을 비판적으로 읽어야 하는 이유를 설명하는 교육 맥락 자료입니다.
+
+- Stanford SCALE Initiative, `The Evidence Base on AI in K-12: A 2026 Review`  
+  https://scale.stanford.edu/sites/default/files/The%20Evidence%20Base%20on%20AI%20in%20K-12%20Report.pdf  
+  K-12 AI 연구에서 도구 접근 중 성과 향상, 독립 수행 전이의 불확실성, 가드레일이 있는 AI 튜터의 가능성 등을 정리합니다.
+
+- Edutopia, `How Forward-Thinking Schools Are Shaping the Future of AI in Education`  
+  https://www.edutopia.org/article/how-forward-thinking-schools-are-shaping-the-future-of-ai-in-education/  
+  학교 기준과 교육과정에 맞춘 교사용 챗봇 사례 등, AI를 학교 맥락에 맞게 조정하는 사례를 제공합니다.
+
+- 더에이아이, `[AI BUS 2025] 수업에 AI를 녹여라`  
+  https://www.newstheai.com/news/articleView.html?idxno=8376  
+  국내 현직 교사의 초등 영어 발음 피드백, 퀴즈 생성, 가상 실험 등 AI 활용 수업 사례를 소개합니다.
+
+- 사이언스타임즈, `생성형AI, 교사들은 학교에서 어떻게 활용하고 있나`  
+  https://www.sciencetimes.co.kr/nscvrg/view/menu/249?searchCategory=221&amp;nscvrgSn=261884  
+  AI 출력물을 그대로 실행하지 않고 교사가 수정·검토한다는 현장 교사들의 활용 원칙을 보여 줍니다.
+
+- 한국컴퓨터교육학회, `초등 교육을 위한 안전한 생성형 인공지능 수업 도구 개발 및 적용`  
+  https://journal.kace.re.kr/xml/45416/45416.pdf  
+  초등 AI 활용에서 활동 코드, 교사 모니터링, 학년 수준과 개인정보 보호 같은 안전 장치를 설명합니다.
+
+- 교육을 비추다, `교과서 떼고 자료 된 AIDT... 2026년 확대 정책 유명무실 우려`  
+  https://www.kyobit.com/news/articleView.html?idxno=3879  
+  AI 디지털 자료가 단순 정답률 확인, 접속 문제, 감시 업무로 흐를 때 교사 업무가 오히려 늘 수 있다는 현장 우려를 보여 줍니다.
+
+- Reddit r/Teachers, `Teachers that use AI: Why?`  
+  https://www.reddit.com/r/Teachers/comments/1tsttjv/teachers_that_use_ai_why/  
+  교사들이 AI를 학습자료 틀, 수준별 자료, 문항 생성에 쓰되 정답·보기·학년 수준을 다시 검토해야 한다고 말하는 커뮤니티 사례입니다.
+
+- Reddit r/TeachingUK, `School I work in is plastered with AI slop artwork...`  
+  https://www.reddit.com/r/TeachingUK/comments/1qj80u1/school_i_work_in_is_plastered_with_ai_slop/  
+  AI 이미지와 AI slop이 학교 게시물·학생 창작·연수 자료에 들어오는 현상을 보여 주는 교사 커뮤니티 사례입니다.
+
+## 발표자가 기억할 마지막 문장
+
+&gt; &quot;10번 과정은 선생님들이 새로운 도구를 많이 알게 하는 과정이 아닙니다. 이미 하고 있는 좋은 수업 판단을 AI·디지털 자료로 더 선명하게 만드는 과정입니다.&quot;
+
+더 짧게 닫고 싶다면 이렇게 말하면 됩니다.
+
+&gt; &quot;AI를 수업에 더 얹는 과정이 아니라, AI가 들어온 수업을 교사답게 운영하는 과정입니다.&quot;
+
+연수 성공 기준까지 붙여 말하면 이렇게 닫을 수 있습니다.
+
+&gt; &quot;오늘의 목표는 도구 이름을 하나 더 외우는 것이 아니라, 학생 응답을 보고 내일 수업을 바꾸겠다는 생각 하나가 생기게 하는 것입니다.&quot;
+</pre>
+    </details>
   </main>
-  <footer>
-    <div class="wrap">Source condensed for 30-minute presenter cue-card use only. No external dependencies.</div>
-  </footer>
+  <footer class="footer">원본 스크립트를 HTML로 변환한 표시본입니다. 내용 수정 없이 읽기용 레이아웃만 적용했습니다.</footer>
 </body>
 </html>

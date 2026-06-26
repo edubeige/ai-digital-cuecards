@@ -3,337 +3,1724 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>12번 과정 30분 발표 큐카드</title>
-  <meta name="description" content="12번 과정 평가 결과 기반 교수학습 환류 30분 발표 큐카드">
+  <title>12번 과정 강사 대상 소개 스크립트</title>
+  <meta name="source-sha256" content="4f9ddc705e0b">
   <style>
-    :root {
-      --accent: #15803d;
-      --accent-dark: #166534;
-      --bg: #f7fbf8;
-      --ink: #15251c;
-      --muted: #5d6b61;
-      --line: #dce9df;
-      --surface: #ffffff;
-      --soft: #edf8f0;
-      --shadow: 0 16px 42px rgba(21, 128, 61, 0.09);
-      --radius: 8px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
-      font-size: 21px;
-      line-height: 1.62;
-    }
-    a { color: inherit; }
-    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(247, 251, 248, 0.96);
-      border-bottom: 1px solid var(--line);
-    }
-    .topbar {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 10px 0;
-    }
-    .brand {
-      display: flex;
-      min-width: 0;
-      flex-direction: column;
-      gap: 2px;
-      font-weight: 900;
-    }
-    .brand small { color: var(--muted); font-size: 16px; font-weight: 800; }
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-    .nav a {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 17px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .hero { padding: 36px 0 24px; }
-    .eyebrow {
-      margin: 0 0 10px;
-      color: var(--accent-dark);
-      font-size: 18px;
-      font-weight: 900;
-    }
-    h1 {
-      margin: 0;
-      max-width: 980px;
-      font-size: clamp(42px, 5.2vw, 72px);
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-    .lead {
-      max-width: 920px;
-      margin: 18px 0 0;
-      color: var(--muted);
-      font-size: clamp(22px, 2.4vw, 30px);
-    }
-    .rule {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 16px;
-      align-items: center;
-      margin-top: 26px;
-      padding: 18px 20px;
-      background: var(--soft);
-      border-left: 8px solid var(--accent);
-      border-radius: var(--radius);
-    }
-    .rule strong { color: var(--accent-dark); font-size: 20px; }
-    .rule p { margin: 0; font-size: 25px; font-weight: 900; line-height: 1.42; }
-    main { padding: 8px 0 52px; }
-    .timeline {
-      display: grid;
-      gap: 16px;
-      margin-top: 18px;
-    }
-    .card {
-      display: grid;
-      grid-template-columns: 178px 1fr;
-      gap: 22px;
-      padding: 24px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      scroll-margin-top: 96px;
-    }
-    .time {
-      color: var(--accent-dark);
-      font-size: clamp(30px, 3.4vw, 42px);
-      font-weight: 950;
-      line-height: 1.05;
-    }
-    .label {
-      display: block;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 17px;
-      font-weight: 800;
-    }
-    h2 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 3vw, 40px);
-      line-height: 1.18;
-      letter-spacing: 0;
-    }
-    h3 {
-      margin: 20px 0 8px;
-      color: var(--accent-dark);
-      font-size: 22px;
-      line-height: 1.25;
-    }
-    p { margin: 0 0 12px; }
-    ul, ol { margin: 8px 0 0; padding-left: 1.25em; }
-    li + li { margin-top: 6px; }
-    .cue {
-      margin-top: 14px;
-      padding: 16px 18px;
-      border-left: 6px solid var(--accent);
-      background: var(--soft);
-      border-radius: var(--radius);
-      font-size: 23px;
-      font-weight: 800;
-      line-height: 1.48;
-    }
-    .two {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .mini {
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fbfffc;
-    }
-    .mini strong { color: var(--accent-dark); }
-    footer {
-      padding: 24px 0 48px;
-      color: var(--muted);
-      font-size: 17px;
-      border-top: 1px solid var(--line);
-    }
-    @media (max-width: 820px) {
-      body { font-size: 19px; }
-      .wrap { width: min(100% - 28px, 1180px); }
-      .topbar { align-items: flex-start; flex-direction: column; }
-      .nav { justify-content: flex-start; }
-      .rule, .card { grid-template-columns: 1fr; }
-      .two { grid-template-columns: 1fr; }
-      .hero { padding-top: 26px; }
-      .card { padding: 20px; }
-    }
-  </style>
+:root {
+  color-scheme: light;
+  --ink: #18202a;
+  --muted: #657284;
+  --paper: #ffffff;
+  --soft: #f5f7fb;
+  --line: #dfe5ee;
+  --accent: #2563eb;
+  --accent-soft: #eaf1ff;
+  --quote: #f8fafc;
+  --shadow: 0 18px 48px rgba(21, 31, 48, 0.10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--soft);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  line-height: 1.72;
+  letter-spacing: 0;
+}
+a { color: inherit; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(223, 229, 238, 0.9);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+}
+.header-inner {
+  width: min(1120px, calc(100vw - 32px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+.brand strong { font-size: 0.98rem; line-height: 1.3; }
+.brand span { color: var(--muted); font-size: 0.82rem; line-height: 1.3; }
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.nav a, .top-link {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav a[aria-current="page"] {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.page {
+  width: min(1120px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 28px 0 56px;
+}
+.hero {
+  display: grid;
+  gap: 14px;
+  padding: 24px 0 20px;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.meta span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  padding: 4px 10px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 28px;
+  align-items: start;
+}
+.article {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  padding: clamp(20px, 4vw, 42px);
+}
+.article > *:first-child { margin-top: 0; }
+.article h1 { display: none; }
+.article h2 {
+  margin: 2.2em 0 0.75em;
+  padding-top: 0.3em;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  line-height: 1.35;
+}
+.article h2:first-of-type { border-top: 0; margin-top: 0.4em; }
+.article h3 {
+  margin: 1.8em 0 0.65em;
+  font-size: 1.18rem;
+  line-height: 1.45;
+}
+.article h4 { margin: 1.5em 0 0.5em; font-size: 1.04rem; }
+.article p { margin: 0.85em 0; }
+.article p, .article li, .article td, .article th, .meta span {
+  overflow-wrap: anywhere;
+}
+.article ul, .article ol { padding-left: 1.35em; margin: 0.8em 0; }
+.article li { margin: 0.32em 0; }
+.article blockquote {
+  margin: 1.2em 0;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--quote);
+  padding: 12px 16px;
+  color: #263142;
+}
+.article blockquote p { margin: 0.35em 0; }
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.15em 0;
+  font-size: 0.94rem;
+}
+.article th, .article td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  vertical-align: top;
+}
+.article th { background: var(--accent-soft); text-align: left; }
+.article pre {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #101827;
+  color: #edf4ff;
+  padding: 16px;
+  line-height: 1.55;
+}
+.article code {
+  border-radius: 6px;
+  background: #eef2f7;
+  padding: 0.08em 0.32em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
+}
+.article pre code { background: transparent; padding: 0; color: inherit; }
+.toc {
+  position: sticky;
+  top: 82px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 28px rgba(21, 31, 48, 0.08);
+  padding: 16px;
+}
+.toc h2 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+.toc a {
+  display: block;
+  border-radius: 8px;
+  padding: 6px 8px;
+  color: #425064;
+  font-size: 0.88rem;
+  line-height: 1.42;
+  text-decoration: none;
+}
+.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+.raw {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  padding: 0;
+  overflow: hidden;
+}
+.raw summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  color: var(--muted);
+  font-weight: 800;
+}
+.raw pre {
+  margin: 0;
+  max-height: 70vh;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  background: #fbfcfe;
+  padding: 18px;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Apple SD Gothic Neo", monospace;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.course-card {
+  display: grid;
+  gap: 12px;
+  min-height: 250px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  text-decoration: none;
+}
+.course-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.course-card h2 { margin: 0; font-size: 1.35rem; line-height: 1.38; }
+.course-card p { margin: 0; color: var(--muted); }
+.course-card .open { align-self: end; color: var(--accent); font-weight: 800; }
+.footer {
+  width: min(1120px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 0 0 36px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+body.course-12 { --accent: #047857; --accent-soft: #e8f7f1; }
+@media (max-width: 860px) {
+  .header-inner { align-items: flex-start; flex-direction: column; }
+  .nav { justify-content: flex-start; }
+  .layout { grid-template-columns: 1fr; }
+  .article, .toc { min-width: 0; width: 100%; }
+  .article table { display: block; overflow-x: auto; }
+  .toc { position: static; order: -1; }
+  .index-grid { grid-template-columns: 1fr; }
+  .article { border-radius: 14px; }
+}
+@media print {
+  .site-header, .toc, .raw, .footer { display: none; }
+  body { background: #fff; }
+  .page { width: auto; padding: 0; }
+  .layout { display: block; }
+  .article { border: 0; box-shadow: none; padding: 0; }
+  .article h1 { display: block; }
+}
+</style>
 </head>
-<body>
-  <header>
-    <div class="wrap topbar">
-      <div class="brand">
-        <small>30분 발표 큐카드</small>
-        <span>12번 과정</span>
-      </div>
-      <nav class="nav" aria-label="페이지 이동">
+<body class="course-12">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="목록으로 이동">
+        <strong>강사 연수 발표 참고본</strong>
+        <span>원본 스크립트 표시</span>
+      </a>
+      <nav class="nav" aria-label="문서 이동">
         <a href="index.html">목록</a>
-        <a href="#open">오프닝</a>
-        <a href="#c22">22차시</a>
-        <a href="#c24">24차시</a>
-        <a href="#qa">예비 Q&A</a>
-        <a href="#close">마무리</a>
+        <a href="10.html">10번</a>
+        <a href="12.html" aria-current="page">12번</a>
       </nav>
     </div>
   </header>
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">평가 결과 기반 교수학습 환류</p>
-      <h1>평가 결과를 다음 수업 행동으로 바꾸는 30분</h1>
-      <p class="lead">발표 중에는 “사고 증거-패턴-AI 초안 검토-환류 결정”을 하나의 흐름으로 계속 되돌려 주세요.</p>
-      <div class="rule">
-        <strong>핵심 문장</strong>
-        <p>평가 결과는 끝이 아니라 학생을 다시 보고 다음 수업을 바꾸는 출발점입니다.</p>
+  <main class="page" id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">12번 과정</p>
+      <h1 id="page-title">12번 과정 강사 대상 소개 스크립트</h1>
+      <div class="meta">
+        <span>723줄</span>
+        <span>23,529자</span>
+        <span>출처: 12과정_평가결과기반_교수학습환류_강사소개_스크립트.md</span>
       </div>
-    </div>
-  </section>
-  <main class="wrap">
-    <section class="timeline" aria-label="발표 시간표">
-      <article class="card" id="open">
-        <div class="time">0:00-2:00<span class="label">오프닝</span></div>
-        <div>
-          <h2>12번 과정의 방향을 먼저 고정</h2>
-          <p>“평가를 빨리 처리하는 과정”이 아니라 “평가 결과를 다음 수업 행동으로 바꾸는 과정”이라고 시작합니다.</p>
-          <ul>
-            <li>Snorkl, Gemini, Sheets, Brisk를 도구 목록이 아니라 환류 장면으로 묶기.</li>
-            <li>AI가 피드백을 만들었다는 것과 학생이 다음 행동을 알게 되었다는 것은 다르다고 말하기.</li>
-            <li>학생의 사고 증거, 패턴, AI 피드백 초안, 다음 수업 결정의 흐름을 반복하기.</li>
-          </ul>
-          <div class="cue">말문: “평가 결과는 끝이 아닙니다. 다음 수업을 바꾸는 출발점입니다.”</div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="time">2:00-5:00<span class="label">필요성</span></div>
-        <div>
-          <h2>평가 결과는 많아졌지만 환류는 자동으로 일어나지 않는다</h2>
-          <p>디지털 도구는 점수, 문항, 학생군을 보여 줄 수 있지만 다음 수업 도입, 미니레슨, 개별 피드백을 결정하는 사람은 교사입니다.</p>
-          <ul>
-            <li>좋은 피드백은 방법보다 학생의 다음 학습 행동이 보이느냐로 판단.</li>
-            <li>AI 피드백의 품질은 자연스러운 문장이 아니라 근거성, 실행성, 안전성, 환류성으로 확인.</li>
-            <li>발표 전체에서 “다음 수업에서 무엇을 바꿀까?”를 마지막 질문으로 유지.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="card" id="c22">
-        <div class="time">5:00-12:00<span class="label">22차시</span></div>
-        <div>
-          <h2>정답만 보지 말고 학생 사고 과정을 본다</h2>
-          <p>22차시는 Snorkl 기능 소개보다 “같은 정답, 다른 사고”를 보게 하는 시간이 핵심입니다.</p>
-          <ul>
-            <li>음성 설명, 식, 표, 그림, AI 즉각 피드백, 재시도 여부, 교사용 결과 화면을 학습 증거로 보기.</li>
-            <li>정답은 맞았지만 개념이 흔들리는 학생, 오답이지만 전략은 좋은 학생을 구분하기.</li>
-            <li>Snorkl은 피드백 완료가 아니라 환류의 출발점이라고 정리하기.</li>
-          </ul>
-          <div class="cue">강조: “정답만 보면 학생의 생각이 사라집니다.”</div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="time">12:00-18:00<span class="label">23차시</span></div>
-        <div>
-          <h2>시트에 모이면 학생군이 보인다</h2>
-          <p>23차시는 학생 응답을 모아 개별 피드백과 학생군별 지원 단서를 함께 찾는 구간입니다.</p>
-          <ul>
-            <li>한 명씩 보면 개별 단서, 표로 모으면 공통 보완점과 학생군별 지원 단서가 보임.</li>
-            <li>AI 분석 초안과 교사 판단을 구분하기.</li>
-            <li>학생 정보는 익명화하고 불필요한 식별 정보와 민감 정보를 넣지 않기.</li>
-          </ul>
-          <div class="cue">네 질문: 근거성, 실행성, 안전성, 환류성으로 AI 피드백 초안을 검토합니다.</div>
-        </div>
-      </article>
-
-      <article class="card" id="c24">
-        <div class="time">18:00-25:00<span class="label">24차시</span></div>
-        <div>
-          <h2>AI 피드백 초안을 환류 결정으로 완성한다</h2>
-          <p>24차시는 Brisk가 피드백을 달아 주는 장면보다 교사가 루브릭으로 검토하고 승인하는 장면을 앞세웁니다.</p>
-          <ul>
-            <li>루브릭이 선명해야 AI 피드백도 평가 목표를 향함.</li>
-            <li>학생 글의 실제 내용, 루브릭 기준, 바로 고칠 다음 행동, 안전한 표현을 확인.</li>
-            <li>같은 주제라도 학생마다 피드백 지점이 다르다는 점을 사례로 보여 주기.</li>
-            <li>마지막에는 학생 피드백, 학생군 지원, 다음 수업 개선 중 무엇으로 이어질지 결정하기.</li>
-          </ul>
-          <div class="cue">말문: “Brisk가 피드백을 단 순간이 끝이 아닙니다. 내일 무엇을 다시 가르칠지 정하는 순간이 환류입니다.”</div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="time">25:00-28:00<span class="label">운영 감각</span></div>
-        <div>
-          <h2>4시간 전체도 환류 행동 하나를 남기는 방향으로 운영</h2>
-          <p>긴 운영표를 설명하기보다, 강사가 현장에서 붙잡을 기준만 짧게 전달합니다.</p>
-          <ul>
-            <li>도구 가입과 화면 따라 하기로 채우지 않기.</li>
-            <li>각 차시마다 산출물 하나: 22차시 지원 단서, 23차시 학생군 피드백 초안, 24차시 교사 피드백 수정본과 다음 수업 개선안.</li>
-            <li>수업 전체를 다시 설계하자는 것이 아니라 다음 수업에서 바꿀 장면 하나를 정하게 하기.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="card" id="qa">
-        <div class="time">현장 반응<span class="label">예비 Q&A</span></div>
-        <div>
-          <h2>질문은 단정하지 말고 대체 활동까지 제시</h2>
-          <div class="two">
-            <div class="mini"><strong>“AI 피드백을 믿어도 되나요?”</strong><br>믿자는 과정이 아니라 근거성, 실행성, 안전성, 환류성으로 의심하고 검토하는 과정입니다.</div>
-            <div class="mini"><strong>“데이터가 다음 수업이랑 어떻게 연결되죠?”</strong><br>다음 수업 도입, 소그룹 미니레슨, 개별 피드백 중 하나로 연결해 보겠습니다.</div>
-            <div class="mini"><strong>“Snorkl이 바로 되나요?”</strong><br>계정, 학생 참여 방식, 마이크 권한을 사전 확인하고 예시 응답을 준비합니다.</div>
-            <div class="mini"><strong>“Brisk 설치가 어려우면요?”</strong><br>설치에 매달리지 말고 생성된 피드백 예시를 루브릭으로 검토하는 활동으로 전환합니다.</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" id="close">
-        <div class="time">28:00-30:00<span class="label">마무리</span></div>
-        <div>
-          <h2>피드백보다 환류 결정이 남으면 성공</h2>
-          <ol>
-            <li>학생의 사고 과정을 본다.</li>
-            <li>여러 학생의 응답을 모아 패턴을 본다.</li>
-            <li>AI 피드백 초안을 루브릭과 교사 판단으로 검토한다.</li>
-            <li>다음 수업에서 무엇을 바꿀지 정한다.</li>
-          </ol>
-          <div class="cue">마무리: “AI는 출발점을 조금 더 빨리 보여 줄 수 있지만, 방향을 정하는 사람은 여전히 교사입니다.”</div>
-        </div>
-      </article>
     </section>
+    <div class="layout">
+      <article class="article">
+<h1 id="12번-과정-강사-대상-소개-스크립트">12번 과정 강사 대상 소개 스크립트</h1>
+<p>작성일: 2026-06-26  <br>
+대상: 인공지능 활용 선도교사 연수 강사  <br>
+원자료: <code>★초등_공통_F.pdf</code> 567-669쪽, 12번 과정 <code>평가 결과 기반 교수학습 환류</code>  <br>
+발표 목적: 내가 집필한 12번 과정의 의도, 흐름, 운영 방안을 강사들에게 30분 안에 소개</p>
+<h2 id="한-문장-소개">한 문장 소개</h2>
+<p>12번 과정은 평가 결과를 점수나 기록으로 끝내지 않고, 학생의 사고 증거를 읽고, AI 피드백 초안을 교사가 검토한 뒤, 다음 수업을 바꾸는 환류 과정으로 연결하는 연수입니다.</p>
+<p>조금 더 강사용으로 말하면 이렇게 정리할 수 있습니다.</p>
+<blockquote>
+<p>이 과정의 핵심은 "평가를 빨리 처리하는 법"이 아니라 "평가 결과를 다음 수업 행동으로 번역하는 법"입니다.</p>
+<p>Snorkl로 학생의 사고 과정을 보고, Gemini/Sheets로 학생군과 피드백 단서를 찾고, Brisk와 루브릭으로 피드백 초안을 검토한 뒤, 마지막에는 교사가 환류 결정을 내리는 과정입니다.</p>
+</blockquote>
+<h2 id="강사들이-먼저-공감할-요즘-흐름">강사들이 먼저 공감할 요즘 흐름</h2>
+<p>10번 과정이 "수업 중 학생 생각을 어떻게 보이게 할 것인가"였다면, 12번 과정은 "수업 뒤에 남은 증거를 보고 내일 수업을 어떻게 바꿀 것인가"입니다.</p>
+<p>요즘 교실에는 데이터가 많습니다. 퀴즈 점수도 있고, 패들렛 댓글도 있고, 구글 폼 응답도 있고, AI가 써 준 피드백도 있습니다. 그런데 교사들이 정말 힘들어하는 지점은 데이터가 없는 것이 아닙니다.</p>
+<blockquote>
+<p>"자료는 많은데, 그래서 내일 2교시 수업을 어떻게 바꾸라는 건지가 안 보입니다."</p>
+</blockquote>
+<p>그래서 이 과정의 출발점은 "AI가 피드백을 대신 해 줍니다"가 아니라 이렇게 잡는 편이 좋습니다.</p>
+<blockquote>
+<p>"AI는 피드백을 빨리 만들 수 있습니다. 하지만 어떤 피드백을 학생에게 줄지, 어떤 학생군을 다시 볼지, 다음 수업을 어디서 바꿀지는 교사가 결정합니다."</p>
+</blockquote>
+<p>최근 흐름을 세 가지로 정리하면 강사들이 교안의 필요성을 쉽게 잡습니다.</p>
+<table><thead><tr><th>흐름</th><th>강사용 해석</th><th>12번 과정에서 받는 답</th></tr></thead><tbody>
+<tr><td>정답보다 사고 과정이 중요해짐</td><td>맞힌 학생도 설명이 흔들릴 수 있고, 틀린 학생도 좋은 전략을 갖고 있을 수 있음</td><td>Snorkl로 말, 식, 그림, 재시도 여부를 함께 봄</td></tr>
+<tr><td>AI가 피드백 초안을 빠르게 만들 수 있음</td><td>빠른 피드백은 장점이지만, 근거 없는 칭찬이나 모호한 조언은 오히려 혼란을 줌</td><td>근거성, 실행성, 안전성, 환류성으로 AI 초안을 검토</td></tr>
+<tr><td>교사의 업무 부담과 데이터 안전이 함께 중요해짐</td><td>피드백이 좋아도 시간이 과도하게 들거나 개인정보 위험이 생기면 현장 적용이 어려움</td><td>학생 응답을 AI에 넣기 전 최소화, 익명화, 민감정보 제거를 확인</td></tr>
+</tbody></table>
+<p>발표 중에는 이렇게 풀어 말하면 좋습니다.</p>
+<blockquote>
+<p>"이 과정은 점수를 예쁜 그래프로 만드는 연수가 아닙니다. 그래프를 보고 선생님이 내일 칠판 앞에서 어떤 질문을 다시 할지 정하는 연수입니다."</p>
+</blockquote>
+<h2 id="강사가-이-교안을-쉽게-이해하는-법">강사가 이 교안을 쉽게 이해하는 법</h2>
+<p>PDF 567-669쪽을 보면 도구 화면이 많아서 처음에는 "Snorkl, Gemini, Sheets, Brisk를 다 설명해야 하나?"라는 생각이 들 수 있습니다. 하지만 강사에게는 이렇게 설명하면 됩니다.</p>
+<blockquote>
+<p>"103쪽을 다 설명하는 교안이 아니라, 평가 결과를 환류로 바꾸는 3개의 루틴을 경험시키는 교안입니다."</p>
+</blockquote>
+<p>세 차시는 도구별 묶음이 아니라 학습 증거별 묶음입니다.</p>
+<table><thead><tr><th>차시</th><th>강사가 기억할 한 문장</th><th>참가자가 가져갈 산출물</th><th>피해야 할 함정</th></tr></thead><tbody>
+<tr><td>22차시</td><td>정답만 보지 말고 학생의 사고 과정을 본다</td><td>Snorkl 응답에서 찾은 학생별 지원 단서</td><td>Snorkl AI 피드백을 피드백 완료로 착각하기</td></tr>
+<tr><td>23차시</td><td>시트에 모이면 학생군이 보인다</td><td>학생군별 피드백 초안과 후속 활동 아이디어</td><td>AI 분류 결과를 교사 판단 없이 그대로 믿기</td></tr>
+<tr><td>24차시</td><td>루브릭이 선명해야 AI 피드백도 목표를 향한다</td><td>루브릭 기반 교사 피드백 수정본과 환류 계획</td><td>문장 좋은 피드백을 수업에 연결하지 않고 끝내기</td></tr>
+</tbody></table>
+<p>강사 입장에서는 모든 메뉴를 다 시연하지 않아도 됩니다. 참가자가 연수장을 나갈 때 아래 네 문장을 말할 수 있으면 성공입니다.</p>
+<ol>
+<li>"평가 결과는 점수가 아니라 학생 지원 단서다."</li>
+<li>"AI 피드백은 초안이고, 교사 피드백은 판단이다."</li>
+<li>"개별 피드백과 학생군 지원은 다르게 설계해야 한다."</li>
+<li>"환류는 좋은 말 한 줄이 아니라 다음 수업의 변화다."</li>
+</ol>
+<h2 id="강사가-잡고-들어갈-환류-루프">강사가 잡고 들어갈 환류 루프</h2>
+<p>12번 과정은 Snorkl, Gemini/Sheets, Brisk Teaching을 순서대로 소개하는 과정처럼 보일 수 있습니다. 하지만 강사가 잡고 들어가야 할 실제 뼈대는 도구 순서가 아니라 환류 루프입니다.</p>
+<pre><code>학생의 사고 증거가 남는가?
+        ↓
+그 증거에서 개인별·학생군별 패턴이 보이는가?
+        ↓
+AI 피드백 초안을 교사가 검토했는가?
+        ↓
+다음 수업에서 바꿀 장면 하나가 정해졌는가?</code></pre>
+<p>이 루프로 보면 세 차시의 연결이 선명해집니다.</p>
+<table><thead><tr><th>차시</th><th>루프에서의 역할</th><th>수강생에게 일어나야 할 변화</th></tr></thead><tbody>
+<tr><td>22차시</td><td>학생 사고 과정이 남도록 한다</td><td>정답 뒤의 설명, 식, 그림, 재시도 여부를 보게 된다</td></tr>
+<tr><td>23차시</td><td>여러 응답을 모아 패턴을 본다</td><td>한 명씩 읽을 때와 표로 모아 볼 때 보이는 것이 다름을 안다</td></tr>
+<tr><td>24차시</td><td>피드백 초안을 수업 변화로 완성한다</td><td>좋은 피드백은 다음 수업에서 바꿀 장면으로 이어져야 함을 안다</td></tr>
+</tbody></table>
+<p>여기서 강사가 꼭 기억할 말이 있습니다.</p>
+<blockquote>
+<p>22차시 없이 23·24차시는 허공에 뜹니다. 학생 사고 증거가 남아야 분석할 데이터가 생기고, 분석할 데이터가 있어야 다음 수업을 바꿀 수 있습니다.</p>
+</blockquote>
+<p>그래서 12번 과정의 마지막 질문은 늘 이쪽으로 돌아와야 합니다.</p>
+<ol>
+<li>이번 수업에서 학생 응답이 어딘가에 남는가?</li>
+<li>그 응답에서 패턴을 볼 수 있는가?</li>
+<li>패턴을 보고 다음 수업에서 바꿀 장면 하나가 있는가?</li>
+</ol>
+<h2 id="바로-써먹는-공감-오프닝-5개">바로 써먹는 공감 오프닝 5개</h2>
+<p>강사들이 자기 말투에 맞게 골라 쓸 수 있는 20초짜리 오프닝입니다.</p>
+<ol>
+<li>"오늘은 평가 결과를 더 많이 모으자는 시간이 아닙니다. 이미 남아 있는 평가 결과를 보고, 내일 수업을 어디서 바꿀지 정하는 시간입니다."</li>
+</ol>
+<ol>
+<li>"AI가 피드백을 써 준다고 하면 반가운데, 막상 열어 보면 학생 문서가 댓글 축제가 될 때가 있습니다. 오늘은 댓글을 많이 다는 법이 아니라 쓸모 있는 피드백을 고르는 법을 보겠습니다."</li>
+</ol>
+<ol>
+<li>"대시보드가 예쁘다고 수업이 바뀌지는 않습니다. 예쁜 그래프보다 중요한 건 '그래서 내일 누구를 어떻게 도울 것인가'입니다."</li>
+</ol>
+<ol>
+<li>"정답을 맞힌 학생도 설명은 흔들릴 수 있고, 틀린 학생도 생각의 방향은 좋을 수 있습니다. 12번 과정은 그 차이를 보자는 연수입니다."</li>
+</ol>
+<ol>
+<li>"평가가 끝난 뒤 교사가 제일 많이 하는 말이 '채점 끝났다'라면, 오늘은 그 다음 문장을 만들어 보겠습니다. '그러면 다음 수업은 이렇게 바꾸자'입니다."</li>
+</ol>
+<h2 id="12번-과정의-전체-구조">12번 과정의 전체 구조</h2>
+<p>PDF 567-669쪽은 12번 과정 전체이며, 실제 흐름은 세 차시로 나뉩니다.</p>
+<table><thead><tr><th>차시</th><th>PDF 쪽</th><th>주제</th><th>핵심 메시지</th></tr></thead><tbody>
+<tr><td>22차시</td><td>571-620쪽</td><td>평가 결과 기반 교수학습 환류 이해</td><td>정답만 보면 놓치는 학생 사고 과정을 Snorkl로 본다</td></tr>
+<tr><td>23차시</td><td>621-639쪽</td><td>학습 데이터 분석과 맞춤형 피드백 설계</td><td>흩어진 응답을 시트로 모으면 학생군과 지원 단서가 보인다</td></tr>
+<tr><td>24차시</td><td>640-667쪽</td><td>피드백 검토와 후속 교수학습 개선 방안 수립</td><td>AI 피드백 초안은 루브릭과 교사 판단으로 환류 결정이 된다</td></tr>
+<tr><td>정리</td><td>668-669쪽</td><td>평가 결과 기반 교수학습 환류 정리</td><td>평가 결과는 끝이 아니라 다음 수업을 바꾸는 출발점</td></tr>
+</tbody></table>
+<p>교안 앞부분에는 학습 형태가 강의형 20%, 실습형 50%, 토의·토론형 30%로 제시되어 있습니다(570쪽). 따라서 강사는 도구 설명자라기보다, 평가 증거를 해석하고 다음 수업 행동으로 바꾸게 돕는 운영자에 가깝습니다.</p>
+<h2 id="요즘-넣으면-좋은-사례-카드">요즘 넣으면 좋은 사례 카드</h2>
+<p>아래 사례는 발표 중간에 20-40초짜리로 끼워 넣기 좋습니다. 너무 길게 설명하지 말고, "그래서 12번 과정과 어떻게 연결되는가"로 바로 넘기면 좋습니다.</p>
+<table><thead><tr><th>사례</th><th>짧은 멘트</th><th>12번 과정 연결</th></tr></thead><tbody>
+<tr><td>정답은 맞았는데 설명은 틀린 학생</td><td>객관식으로는 맞았는데 말로 설명하게 하면 "그냥 나눴어요"에서 멈추는 학생이 있습니다. 맞았다고 넘어가면 다음 단원에서 무너집니다.</td><td>22차시: Snorkl로 사고 과정 확인</td></tr>
+<tr><td>오답이지만 전략은 좋은 학생</td><td>답은 틀렸지만 기준량을 잡고 비교하려는 방향은 맞는 학생도 있습니다. 점수만 보면 이 학생의 좋은 출발점을 놓칩니다.</td><td>22차시: 음성, 식, 그림을 함께 보기</td></tr>
+<tr><td>댓글 축제가 된 AI 피드백</td><td>AI가 친절하게 피드백을 많이 달아 주면 문서가 순식간에 댓글 밭이 됩니다. 학생은 그중 무엇부터 고쳐야 할지 모릅니다.</td><td>24차시: 루브릭 기준과 우선순위</td></tr>
+<tr><td>대시보드 묘지</td><td>퀴즈, 폼, 시트 대시보드가 많지만 다음 수업에 쓰이지 않으면 자료는 쌓이고 수업은 그대로입니다.</td><td>23차시: 학생군별 지원 단서 찾기</td></tr>
+<tr><td>"좋아요, 더 구체적으로 써 보세요" 피드백</td><td>틀린 말은 아니지만 학생 입장에서는 무엇을 어떻게 고쳐야 할지 모호합니다.</td><td>23-24차시: 실행 가능한 피드백으로 수정</td></tr>
+<tr><td>개인정보가 섞인 응답</td><td>학생 성명, 가정 상황, 민감한 상담 내용이 있는 응답을 그대로 AI에 넣으면 수업 효율보다 위험이 커집니다.</td><td>23차시: AI 입력 전 안전 점검</td></tr>
+<tr><td>루브릭 없는 AI 피드백</td><td>기준 없이 AI에게 "피드백해 줘"라고 하면 친절한 문장은 나오지만 평가 목표와 멀어질 수 있습니다.</td><td>24차시: 루브릭 기반 피드백 기준 설정</td></tr>
+<tr><td>환류 없는 피드백</td><td>학생에게 좋은 말을 남겼지만 다음 수업에서 다시 보지 않으면 피드백이 공중에 떠 버립니다.</td><td>24차시: 피드백을 후속 수업으로 연결</td></tr>
+</tbody></table>
+<p>짧은 농담으로 바꾸면 이렇게 말할 수 있습니다.</p>
+<blockquote>
+<p>"평가 결과가 대시보드에만 남으면 그것은 수업 자료가 아니라 예쁜 벽지입니다. 벽지는 예쁘지만 아이를 도와주지는 않습니다."</p>
+</blockquote>
+<blockquote>
+<p>"AI 피드백이 너무 길면 학생은 읽다가 '선생님, 이거 숙제인가요?'라고 할 수 있습니다. 좋은 피드백은 친절한 장문보다 다음 행동이 보이는 한 문장일 때가 많습니다."</p>
+</blockquote>
+<blockquote>
+<p>"정답률 80%를 보면 마음이 편해집니다. 그런데 나머지 20%가 아니라, 맞힌 80% 중에서도 설명이 흔들리는 아이가 있을 수 있습니다. 교실은 늘 평균 뒤에 사연이 있습니다."</p>
+</blockquote>
+<h2 id="30분-발표-스크립트">30분 발표 스크립트</h2>
+<h3 id="0-00-2-00-오프닝">0:00-2:00 오프닝</h3>
+<p>안녕하세요. 내일 12번 과정, <code>평가 결과 기반 교수학습 환류</code>를 운영하실 강사 선생님들께 제가 집필한 교안의 의도와 운영 포인트를 간단히 소개드리겠습니다.</p>
+<p>먼저 이 과정을 한 문장으로 말씀드리면, "평가를 빨리 처리하는 과정"이 아니라 "평가 결과를 다음 수업 행동으로 바꾸는 과정"입니다.</p>
+<p>강사 입장에서 이 교안은 Snorkl, Gemini, Google Sheets, Brisk가 이어져서 도구가 많아 보일 수 있습니다. 그런데 이 과정은 도구 세 개를 모두 능숙하게 설명하라는 교안이 아닙니다. 평가 결과를 환류로 바꾸는 세 가지 장면을 경험시키는 교안입니다.</p>
+<p>이 과정을 설명할 때 강사 선생님들이 가장 먼저 잡아야 할 흐름은 이것입니다.</p>
+<blockquote>
+<p>학생의 사고 증거가 남고, 그 증거에서 패턴을 보고, AI 피드백 초안을 검토하고, 다음 수업에서 바꿀 장면 하나를 정한다.</p>
+</blockquote>
+<p>이 흐름이 끊기면 12번 과정은 도구 체험으로 흩어집니다. 반대로 이 흐름만 붙잡으면 Snorkl, Sheets, Brisk가 각각 왜 필요한지 자연스럽게 설명됩니다.</p>
+<p>오늘 강사 선생님들께 제가 부탁드리고 싶은 첫 문장은 이것입니다.</p>
+<blockquote>
+<p>"평가 결과는 끝이 아닙니다. 다음 수업을 바꾸는 출발점입니다."</p>
+</blockquote>
+<p>요즘 AI 연수를 하면 피드백 자동 생성이 굉장히 매력적으로 보입니다. 버튼을 누르면 학생 글에 피드백이 달리고, 시트에서는 분류가 되고, 대시보드는 패턴을 보여 줍니다. 그런데 여기서 조심해야 할 것이 있습니다.</p>
+<blockquote>
+<p>"AI가 피드백을 만들었다"와 "학생이 다음 행동을 알게 되었다"는 같은 말이 아닙니다.</p>
+</blockquote>
+<p>이 과정은 그 차이를 강사 선생님들이 잡아 주셔야 합니다. AI는 초안을 빠르게 만들 수 있지만, 학생에게 무엇을 줄지, 어떤 학생군을 다시 모을지, 다음 수업에서 무엇을 바꿀지는 교사의 전문성으로 결정됩니다.</p>
+<p>가볍게 말하면 이렇습니다.</p>
+<blockquote>
+<p>"AI가 댓글을 많이 달아 준다고 좋은 피드백은 아닙니다. 학생 문서가 댓글 축제가 되면 아이는 공부보다 스크롤을 먼저 배웁니다."</p>
+</blockquote>
+<h3 id="2-00-5-00-왜-이-과정이-필요한가">2:00-5:00 왜 이 과정이 필요한가</h3>
+<p>교안의 초반부는 2022 개정 교육과정의 성장 지원 평가와 AI·디지털 기반 교수학습 환류의 연결을 다룹니다(569쪽). 학습 목표도 세 가지로 정리됩니다.</p>
+<ol>
+<li>성장 지원 평가와 AI·디지털 기반 교수학습 환류의 연계성을 설명한다.</li>
+<li>AI·디지털 도구로 학습 과정 자료와 평가 결과를 수집·해석하고, 교사 관찰과 종합해 학생의 학습 상태와 지원 요구를 파악한다.</li>
+<li>평가 결과와 피드백 자료를 바탕으로 맞춤형 피드백 계획과 후속 교수학습 개선 방안을 수립한다.</li>
+</ol>
+<p>핵심 문제의식은 간단합니다.</p>
+<blockquote>
+<p>평가 결과는 많아졌지만, 환류는 자동으로 일어나지 않는다.</p>
+</blockquote>
+<p>학생이 몇 점인지, 몇 명이 틀렸는지, 어떤 문항이 어려웠는지는 디지털 도구가 보여 줄 수 있습니다. 하지만 그 결과를 보고 "다음 시간에 어떤 예시를 다시 들까", "어떤 학생을 짧게 모아 볼까", "전체 재설명이 필요한가, 개별 피드백이면 되는가"를 결정하는 것은 교사의 일입니다.</p>
+<p>EEF의 피드백 가이드도 좋은 피드백의 핵심을 방법 자체보다 원리에 둡니다. written이냐 verbal이냐보다, 학생이 그 피드백을 받고 다음 학습 행동을 할 수 있어야 한다는 점이 중요합니다. OECD의 2026 디지털 교육 전망 역시 생성형 AI가 명확한 교수학습 원리 안에서 쓰일 때 학습을 지원할 수 있다고 봅니다. 이 흐름을 12번 과정에 연결하면 이렇게 됩니다.</p>
+<blockquote>
+<p>"AI 피드백의 품질은 문장이 얼마나 자연스러운지가 아니라, 학생의 다음 행동과 교사의 다음 수업을 얼마나 분명하게 만드는가로 판단합니다."</p>
+</blockquote>
+<h3 id="5-00-12-00-22차시-정답만-보지-말고-학생-사고-과정을-본다">5:00-12:00 22차시: 정답만 보지 말고 학생 사고 과정을 본다</h3>
+<p>첫 번째 차시는 <code>평가 결과 기반 교수학습 환류 이해</code>입니다(571-620쪽).</p>
+<p>이 차시에서 강사 선생님들이 강조하실 문장은 이것입니다.</p>
+<blockquote>
+<p>정답만 보면 학생의 생각이 사라집니다.</p>
+</blockquote>
+<p>교안은 "점수만 남은 수업과 환류가 가능한 수업"의 차이에서 시작합니다(572쪽). 이어서 수학 6-1-4 <code>비와 비율</code>의 불량률 비교 문제를 다룹니다(574쪽). 이 문제는 겉으로는 정답과 오답이 보이지만, 실제로는 학생이 기준량과 비교하는 양을 어떻게 잡았는지, 불량품 수와 불량률을 혼동했는지, 계산은 했지만 질문 해석이 흔들렸는지가 더 중요합니다.</p>
+<p>여기서 Snorkl이 등장합니다. Snorkl은 학생이 말하고, 쓰고, 그리면서 자신의 풀이 과정을 설명하게 하고, AI가 즉각 피드백을 제공합니다(577-603쪽). 공식 도움말에서도 Snorkl은 학생의 답만이 아니라 어떻게 생각하는지를 보게 하는 형성평가 플랫폼으로 설명됩니다.</p>
+<p>하지만 이 차시에서 강사가 꼭 잡아야 할 메시지는 "Snorkl이 피드백을 끝내 준다"가 아닙니다.</p>
+<blockquote>
+<p>Snorkl은 피드백을 대신 끝내는 도구가 아니라, 교사가 학생 사고를 더 자세히 보게 하는 도구입니다.</p>
+</blockquote>
+<p>617쪽은 이 메시지를 아주 잘 보여 줍니다. Snorkl이 남기는 학습 증거는 다섯 가지입니다.</p>
+<ul>
+<li>음성 설명: 학생이 어떤 기준으로 비교했는가</li>
+<li>식, 표, 그림: 기준량과 비교하는 양을 어떻게 표현했는가</li>
+<li>AI 즉각 피드백: AI가 어떤 지원 방향을 제안했는가</li>
+<li>재시도 여부: 피드백 후 생각을 수정했는가</li>
+<li>교사용 결과 화면: 공통 오류와 학생별 지원 필요가 보이는가</li>
+</ul>
+<p>운영 팁은 기능 설명을 줄이고 "같은 정답, 다른 사고"를 보게 하는 것입니다. 예를 들어 두 학생이 모두 150%라고 답해도 한 학생은 비율 개념으로 설명했고, 다른 학생은 수를 나누다 보니 우연히 맞았을 수 있습니다. 반대로 답은 틀렸지만 기준량을 찾으려는 방향이 좋은 학생도 있습니다.</p>
+<p>강사 멘트로는 이렇게 말할 수 있습니다.</p>
+<blockquote>
+<p>"Snorkl에서 우리가 보려는 것은 말 잘하는 학생이 아닙니다. 설명하다가 막히는 지점입니다. 막히는 지점이 보이면, 그곳이 다음 수업의 입구가 됩니다."</p>
+</blockquote>
+<p>그리고 619쪽의 메시지를 꼭 살려 주세요.</p>
+<blockquote>
+<p>Snorkl은 <code>피드백 완료</code>가 아니라 <code>환류의 출발점</code>입니다.</p>
+</blockquote>
+<p>학생이 AI 피드백을 확인하고 다시 답변하는 장면(604-606쪽)은 좋습니다. 하지만 거기서 끝나면 학생 개인의 수정 경험입니다. 교사가 오답 응답과 정답 응답을 모아 보고(609-610쪽), 학생별 피드백과 성장 여부를 확인하고(612-613쪽), 공통 오류를 다음 수업으로 가져갈 때 환류가 됩니다.</p>
+<p>짧은 농담은 이렇게 넣을 수 있습니다.</p>
+<blockquote>
+<p>"정답만 보는 평가는 사진 한 장 보고 영화 줄거리를 맞히는 것과 비슷합니다. Snorkl은 그 중간 장면을 조금 더 보여 주는 도구입니다."</p>
+</blockquote>
+<h3 id="12-00-18-00-23차시-시트에-모이면-학생군이-보인다">12:00-18:00 23차시: 시트에 모이면 학생군이 보인다</h3>
+<p>두 번째 차시는 <code>학습 데이터 분석과 맞춤형 피드백 설계</code>입니다(621-639쪽).</p>
+<p>이 차시의 핵심은 학생 응답을 모아 "학생군별 지원 단서"를 찾는 것입니다. 교안에서는 동물 보호소 안락사 토론 Padlet 사례를 사용합니다(622쪽). 학생들은 입장, 근거, 상대측 반론, 답변, 보완하고 싶은 점을 남깁니다. 한 명씩 읽으면 개별 피드백 단서가 보이고, 시트로 모아 보면 공통 보완점과 학생군별 지원 단서가 보입니다(625쪽).</p>
+<p>이 차시의 핵심 문장은 이것입니다.</p>
+<blockquote>
+<p>한 명씩 보면 개별 피드백이 보이고, 표로 모아 보면 학생군별 지원 단서가 보입니다.</p>
+</blockquote>
+<p>Google Sheets의 AI function은 텍스트 생성, 요약, 범주화, 감정 분석 같은 작업을 셀 안에서 수행할 수 있도록 공개되었습니다. 교안에서는 이 흐름을 활용해 학생 응답을 분류하고 피드백 초안을 생성하는 방식으로 연결합니다(627-632쪽).</p>
+<p>하지만 강사는 여기서 "AI가 분석해 주니 끝"으로 가지 않게 해야 합니다. 626쪽이 중요한 이유가 여기에 있습니다.</p>
+<blockquote>
+<p>AI 분석 초안과 교사 판단을 구분해야 합니다.</p>
+</blockquote>
+<p>633쪽은 AI 피드백 초안을 네 개의 질문으로 검토하게 합니다.</p>
+<table><thead><tr><th>기준</th><th>확인 질문</th></tr></thead><tbody>
+<tr><td>근거성</td><td>이 피드백은 학생의 실제 응답에 근거하는가?</td></tr>
+<tr><td>실행성</td><td>학생이 다음에 무엇을 해야 하는지 보이는가?</td></tr>
+<tr><td>안전성</td><td>단정, 낙인, 비교, 성격 추정이 없는가?</td></tr>
+<tr><td>환류성</td><td>다음 수업에서 교사가 바꿀 장면으로 이어지는가?</td></tr>
+</tbody></table>
+<p>이 네 질문은 12번 과정 전체에서 강사가 반복해도 좋습니다. AI가 만든 문장이 자연스러워도, 학생 응답에 근거하지 않거나 "더 열심히 해 보세요"처럼 실행이 안 보이면 좋은 피드백이 아닙니다.</p>
+<p>그리고 637쪽은 안전 기준을 다룹니다. 학생 응답을 AI에 넣기 전에는 이름, 개인정보, 민감한 가정 상황, 상담 맥락, 불필요한 식별 정보를 제거해야 합니다. 이 부분은 짧게라도 반드시 짚어야 합니다.</p>
+<p>강사 멘트로는 이렇게 말할 수 있습니다.</p>
+<blockquote>
+<p>"시트는 학생을 줄 세우는 도구가 아니라, 지원 방법을 묶어 보는 도구입니다. 여기서 중요한 것은 '누가 못했나'가 아니라 '어떤 지원이 반복해서 필요한가'입니다."</p>
+</blockquote>
+<p>현장감 있는 예시는 이렇게 넣을 수 있습니다.</p>
+<blockquote>
+<p>"패들렛에 학생 댓글이 28개 올라오면 교사는 흐뭇합니다. 그런데 수업 끝나고 보면 마음속에 이런 생각이 듭니다. '좋다, 그런데 이걸 언제 다 읽지?' 23차시는 그 댓글을 하나씩 다 읽는 부담을 줄이되, 학생 생각을 뭉뚱그리지 않는 방법을 연습하는 시간입니다."</p>
+</blockquote>
+<h3 id="18-00-25-00-24차시-ai-피드백-초안을-환류-결정으로-완성한다">18:00-25:00 24차시: AI 피드백 초안을 환류 결정으로 완성한다</h3>
+<p>세 번째 차시는 <code>피드백 검토와 후속 교수학습 개선 방안 수립</code>입니다(640-667쪽).</p>
+<p>이 차시의 출발점은 "짧은 응답과 긴 글은 다른 도구로 본다"입니다(641쪽). Snorkl과 Sheets가 짧은 응답, 설명, 분류, 학생군 파악에 강점이 있다면, Brisk Teaching은 글쓰기 산출물에 대한 문서형 피드백 초안에 적합합니다(642쪽).</p>
+<p>교안에서는 6학년 국어 <code>주장하는 글 쓰기</code>를 사례로 사용합니다(643-644쪽). 생활 문제 해결을 위한 주장문에서 학생이 주장을 분명히 했는지, 이유가 적절한지, 근거가 타당한지, 반론에 대응했는지, 표현 태도와 글 구조가 적절한지를 봅니다(645쪽).</p>
+<p>이 차시에서 강사 선생님들이 강조하실 문장은 이것입니다.</p>
+<blockquote>
+<p>루브릭이 선명해야 AI 피드백도 평가 목표를 향합니다.</p>
+</blockquote>
+<p>Brisk의 공식 설명에서도 피드백은 루브릭이나 기준에 맞출 수 있고, 댓글은 교사가 검토하고 승인한 뒤 학생에게 게시되는 구조를 강조합니다. 이 점은 12번 과정과 아주 잘 맞습니다. AI가 글을 읽고 피드백 초안을 줄 수 있지만, 최종 피드백은 교사의 검토와 승인으로 완성됩니다.</p>
+<p>646-648쪽에서 반복되는 메시지는 "생성보다 검토"입니다. AI 피드백을 사용할 때 반드시 확인해야 할 것은 다음과 같습니다.</p>
+<ul>
+<li>학생 글의 실제 내용에 근거했는가</li>
+<li>루브릭 기준과 연결되는가</li>
+<li>학생이 바로 고칠 수 있는 다음 행동이 보이는가</li>
+<li>표현이 초등 학습자에게 적절한가</li>
+<li>단정, 낙인, 비교, 과도한 칭찬이나 과도한 비판이 없는가</li>
+<li>개별 피드백이 다음 수업 지원으로 이어지는가</li>
+</ul>
+<p>교안은 같은 주제의 주장문이라도 피드백 지점이 다르다는 것을 사례로 보여 줍니다(654-658쪽). 어떤 학생은 주장은 분명하지만 근거가 약하고, 어떤 학생은 자료는 있으나 주장과 연결이 약합니다. 어떤 학생은 반론을 예상했지만 답변이 약하고, 어떤 학생은 논리는 좋지만 표현 조정이 필요합니다.</p>
+<p>여기서 강사가 꼭 살려야 하는 말은 이것입니다.</p>
+<blockquote>
+<p>같은 주제, 다른 피드백 지점.</p>
+</blockquote>
+<p>학생 글이 모두 "학교 주변 안전 문제"를 다뤄도, 필요한 피드백은 다릅니다. 그래서 AI가 만든 피드백 초안은 한 번 더 교사 관점에서 검토되어야 하고(652쪽), 마지막에는 학생 피드백, 학생군 지원, 다음 수업 개선으로 확장되어야 합니다(662-667쪽).</p>
+<p>이 차시 말미에는 661쪽의 질문을 반드시 다시 꺼내면 좋습니다.</p>
+<blockquote>
+<p>"이 자료가 남도록 수업이 설계되었는가?"</p>
+</blockquote>
+<p>아무리 좋은 피드백 도구가 있어도 학생 응답이 남지 않으면 볼 증거가 없습니다. Padlet, 구글폼, Snorkl, 구글 문서, 시트 중 무엇이든 괜찮습니다. 중요한 것은 도구명이 아니라 학생 사고가 다음 수업 판단에 쓸 수 있는 형태로 남는가입니다.</p>
+<p>강사 멘트로는 이렇게 말할 수 있습니다.</p>
+<blockquote>
+<p>"Brisk가 피드백을 달아 준 순간이 끝이 아닙니다. 그 피드백을 보고 선생님이 '내일은 근거 연결을 다시 미니레슨으로 해야겠다'라고 정하는 순간이 환류입니다."</p>
+</blockquote>
+<p>가볍게 말하면 이렇게도 가능합니다.</p>
+<blockquote>
+<p>"AI 피드백이 학생 글 옆에 붙었다고 끝난 게 아닙니다. 포스트잇을 붙였다고 집 정리가 끝나지는 않잖아요. 이제 무엇을 옮기고, 무엇을 버리고, 무엇을 다시 가르칠지 정해야 합니다."</p>
+</blockquote>
+<h3 id="25-00-28-00-4시간-운영-방안">25:00-28:00 4시간 운영 방안</h3>
+<p>실제 운영은 4시간 전체를 도구 가입과 화면 따라 하기로 채우지 않는 것이 중요합니다. 교안의 의도대로라면 설명 20%, 실습 50%, 토의 30%입니다(570쪽).</p>
+<p>4시간을 실제 240분으로 운영한다면 저는 이렇게 권합니다.</p>
+<table><thead><tr><th>시간</th><th>내용</th><th>운영 포인트</th></tr></thead><tbody>
+<tr><td>0-20분</td><td>과정 취지와 전체 환류 루프 소개</td><td>평가 결과는 끝이 아니라 다음 수업 출발점</td></tr>
+<tr><td>20-75분</td><td>22차시 Snorkl 사고 과정 보기</td><td>정답, 설명, 재시도, 교사용 결과 화면을 함께 읽기</td></tr>
+<tr><td>75-85분</td><td>휴식</td><td>계정·마이크·녹화 문제 정리</td></tr>
+<tr><td>85-130분</td><td>23차시 Sheets/Gemini 학습 데이터 분석</td><td>학생별 읽기와 학생군별 읽기 구분</td></tr>
+<tr><td>130-140분</td><td>휴식</td><td>시트 공유와 예시 데이터 확인</td></tr>
+<tr><td>140-195분</td><td>24차시 Brisk 루브릭 피드백 검토</td><td>글쓰기 피드백 초안을 교사 피드백으로 수정</td></tr>
+<tr><td>195-205분</td><td>휴식</td><td>산출물 정리</td></tr>
+<tr><td>205-230분</td><td>환류 결정 설계와 동료 검토</td><td>개별 피드백, 학생군 지원, 다음 수업 개선으로 나누기</td></tr>
+<tr><td>230-240분</td><td>정리</td><td>내 수업에 적용할 환류 행동 1개 작성</td></tr>
+</tbody></table>
+<p>만약 연수가 4차시, 즉 50분 단위 4개 차시로 운영된다면 전체 200분 기준으로 줄여야 합니다.</p>
+<table><thead><tr><th>차시</th><th>50분 운영</th></tr></thead><tbody>
+<tr><td>1차시</td><td>과정 프레임과 Snorkl 학생 사고 과정 보기</td></tr>
+<tr><td>2차시</td><td>Snorkl 교사용 결과 화면과 지원 단서 찾기</td></tr>
+<tr><td>3차시</td><td>Sheets/Gemini로 학생군별 피드백 초안 만들기</td></tr>
+<tr><td>4차시</td><td>Brisk 루브릭 피드백 검토와 환류 계획 수립</td></tr>
+</tbody></table>
+<p>어느 방식이든 강사는 모든 버튼을 완벽히 설명하려고 하지 말고, 각 차시마다 하나의 산출물을 남기게 하면 됩니다.</p>
+<ul>
+<li>22차시 산출물: 학생 사고 과정에서 찾은 지원 단서 3개</li>
+<li>23차시 산출물: 학생군별 피드백 초안과 후속 활동 1개</li>
+<li>24차시 산출물: 루브릭 기반 교사 피드백 수정본과 다음 수업 개선안</li>
+</ul>
+<h3 id="28-00-30-00-마무리">28:00-30:00 마무리</h3>
+<p>정리하겠습니다.</p>
+<p>12번 과정은 세 가지 도구 블록처럼 보이지만, 사실 하나의 흐름입니다.</p>
+<ol>
+<li>학생의 사고 과정을 봅니다.</li>
+<li>여러 학생의 응답을 모아 패턴을 봅니다.</li>
+<li>AI 피드백 초안을 루브릭과 교사 판단으로 검토합니다.</li>
+<li>마지막에는 다음 수업에서 무엇을 바꿀지 정합니다.</li>
+</ol>
+<p>그래서 강사 선생님들께 부탁드리고 싶은 운영 원칙은 세 가지입니다.</p>
+<p>첫째, 정답보다 사고 과정을 보게 해 주세요.  <br>
+둘째, AI 초안보다 교사 검토를 보게 해 주세요.  <br>
+셋째, 피드백보다 환류 결정을 남기게 해 주세요.</p>
+<p>마지막으로 이런 문장으로 마무리하셔도 좋겠습니다.</p>
+<blockquote>
+<p>"평가 결과는 끝이 아닙니다. 학생을 다시 보는 자료이고, 교사가 다음 수업을 바꾸는 출발점입니다. AI는 그 출발점을 조금 더 빨리 보여 줄 수 있지만, 방향을 정하는 사람은 여전히 교사입니다."</p>
+</blockquote>
+<h2 id="강사용-운영-메모">강사용 운영 메모</h2>
+<h3 id="꼭-살릴-메시지">꼭 살릴 메시지</h3>
+<ul>
+<li>"평가 결과 기반 교수학습 환류"는 평가 처리 자동화가 아니라 수업 개선 루프입니다.</li>
+<li>정답만 보면 학생 사고 과정과 오개념의 질을 놓칠 수 있습니다(572-576쪽).</li>
+<li>Snorkl은 음성 설명, 식·표·그림, AI 즉각 피드백, 재시도 여부, 교사용 결과 화면을 학습 증거로 남깁니다(617쪽).</li>
+<li>시트에 응답을 모으면 학생별 피드백 단서와 학생군별 지원 단서를 함께 볼 수 있습니다(625쪽).</li>
+<li>AI 피드백 초안은 근거성, 실행성, 안전성, 환류성으로 검토합니다(633쪽).</li>
+<li>루브릭이 명확해야 AI 피드백도 평가 목표를 향합니다(645쪽).</li>
+<li>최종 환류는 AI 초안이 아니라 교사의 수정과 수업 조정으로 완성됩니다(667쪽).</li>
+</ul>
+<h3 id="강사가-조심할-점">강사가 조심할 점</h3>
+<ol>
+<li>도구 계정과 마이크 권한이 시간을 잡아먹습니다.</li>
+</ol>
+<p>   Snorkl은 학생 모드 녹화, 마이크 권한, 교사 계정, 활동 배정 단계가 있으므로 예시 화면과 대체 자료를 준비하세요.</p>
+<ol>
+<li>실습이 "도구 따라 하기"로만 흘러가면 안 됩니다.</li>
+</ol>
+<p>   각 실습 뒤에는 반드시 "이 결과를 보고 다음 수업에서 무엇을 바꾸나요?"를 물어야 합니다.</p>
+<ol>
+<li>AI 분석 결과를 정답처럼 다루면 안 됩니다.</li>
+</ol>
+<p>   분류와 피드백은 초안입니다. 학생 응답, 수업 맥락, 교사 관찰과 종합해야 합니다.</p>
+<ol>
+<li>개인정보와 민감정보를 짧게라도 반드시 다룹니다.</li>
+</ol>
+<p>   학생 이름, 가정 상황, 상담 맥락, 건강·정서 관련 내용은 제거하거나 익명화해야 합니다.</p>
+<ol>
+<li>피드백을 너무 많이 만들지 않습니다.</li>
+</ol>
+<p>   학생이 실제로 고칠 수 있는 우선순위 1-2개가 장문의 친절한 댓글보다 낫습니다.</p>
+<ol>
+<li>학생군별 지원을 "수준별 낙인"처럼 말하지 않습니다.</li>
+</ol>
+<p>   "부족한 학생"이 아니라 "지금 이 개념에서 이 지원이 필요한 학생군"으로 표현합니다.</p>
+<ol>
+<li>환류를 반드시 수업 행동으로 닫습니다.</li>
+</ol>
+<p>   개별 피드백, 소그룹 미니레슨, 전체 재설명, 다음 과제 수정, 루브릭 재안내 중 하나로 끝나야 합니다.</p>
+<h3 id="강사의-마음을-편하게-하는-해석">강사의 마음을 편하게 하는 해석</h3>
+<p>강사 선생님들에게는 아래처럼 말해 주면 좋습니다.</p>
+<blockquote>
+<p>"이 교안은 Snorkl, Sheets, Brisk의 모든 기능을 설명하는 교안이 아닙니다. 평가 결과를 학생 지원과 다음 수업 개선으로 바꾸는 판단 루틴을 연습시키는 교안입니다."</p>
+</blockquote>
+<p>운영 중 문제가 생겼을 때도 기준은 간단합니다.</p>
+<table><thead><tr><th>상황</th><th>강사의 대응 방향</th></tr></thead><tbody>
+<tr><td>Snorkl 녹화나 마이크가 안 됨</td><td>강사 예시 응답을 함께 보고 학습 증거 읽기 활동으로 전환</td></tr>
+<tr><td>Gemini/Sheets 함수가 안 됨</td><td>준비된 AI 피드백 초안 예시를 나눠 주고 검토 활동 진행</td></tr>
+<tr><td>Brisk 로그인이 막힘</td><td>생성된 피드백 예시를 활용해 루브릭 기반 수정 실습 진행</td></tr>
+<tr><td>시간이 부족함</td><td>도구 시연을 줄이고 <code>증거 - 판단 - 환류 행동</code>만 남김</td></tr>
+<tr><td>참가자가 AI 결과를 과신함</td><td>633쪽 네 질문으로 다시 검토하게 함</td></tr>
+</tbody></table>
+<p>강사가 가져야 할 포지션은 "AI 피드백 전문가"보다 "환류 설계 안내자"입니다. 모든 기능을 아는 사람이 아니라, 참가자가 자기 수업에서 학생 증거를 읽고 다음 행동을 정하게 하는 사람입니다.</p>
+<h3 id="현장-반응별-응답">현장 반응별 응답</h3>
+<p>수강생을 유형으로 나누어 판단하기보다, 연수장에서 실제로 나올 수 있는 반응에 짧게 답할 준비를 해 두면 좋습니다. 핵심은 반박보다 인정, 그다음 실행 가능한 장면 하나로 낮추는 것입니다.</p>
+<table><thead><tr><th>현장 반응</th><th>강사의 좋은 응답</th></tr></thead><tbody>
+<tr><td>"채점하고 나면 이미 지쳐요. 환류까지 할 여력이 없어요."</td><td>"맞습니다. 그래서 수업 전체를 다시 설계하자는 것이 아니라, 다음 수업에서 바꿀 장면 하나만 정해 보겠습니다."</td></tr>
+<tr><td>"AI 피드백을 믿어도 되나요?"</td><td>"믿자는 과정이 아닙니다. 근거성, 실행성, 안전성, 환류성으로 의심하고 검토하는 과정입니다."</td></tr>
+<tr><td>"데이터가 다음 수업이랑 어떻게 연결되죠?"</td><td>"학생군별로 필요한 지원을 보고, 다음 수업 도입, 소그룹 미니레슨, 개별 피드백 중 하나로 연결해 보겠습니다."</td></tr>
+<tr><td>"학생 응답을 매번 남겨야 하나요?"</td><td>"모든 활동을 기록하자는 뜻은 아닙니다. 환류가 필요한 핵심 장면에서만 학생 사고가 남도록 설계하면 됩니다."</td></tr>
+<tr><td>"도구가 안 되면 이 차시는 못 하나요?"</td><td>"도구가 막혀도 예시 응답과 피드백 초안으로 증거 읽기와 환류 결정 실습은 할 수 있습니다."</td></tr>
+<tr><td>"AI 피드백을 학생에게 바로 보여줘도 되나요?"</td><td>"바로 보내기보다 교사가 먼저 검토하고 수정하는 것을 원칙으로 안내하는 편이 안전합니다."</td></tr>
+</tbody></table>
+<h3 id="예비-q-a">예비 Q&amp;A</h3>
+<p>도구 접근, 계정, 정책은 학교와 교육청 환경에 따라 달라질 수 있습니다. 그래서 답변은 단정하지 말고, 사전 확인과 대체 활동을 함께 안내하는 편이 좋습니다.</p>
+<table><thead><tr><th>질문</th><th>답변 방향</th></tr></thead><tbody>
+<tr><td>Snorkl이 현장에서 바로 되나요?</td><td>연수 전 교사 계정, 학생 참여 방식, 마이크 권한을 확인하세요. 접속이 안 되는 경우를 대비해 강사용 예시 응답을 준비하세요.</td></tr>
+<tr><td>Gemini/Sheets 기능이 모든 계정에서 되나요?</td><td>계정과 기관 정책에 따라 기능 접근이 다를 수 있습니다. 실습 전 사용 가능 여부를 확인하고, 안 될 경우 준비된 시트 분석 예시로 검토 활동을 진행하세요.</td></tr>
+<tr><td>Brisk 설치가 어려우면 어떻게 하나요?</td><td>확장 프로그램 설치가 막히는 환경이 있을 수 있습니다. 설치 실습에 매달리기보다, 생성된 피드백 예시를 루브릭으로 검토하는 활동을 준비하세요.</td></tr>
+<tr><td>AI 피드백은 어느 정도까지 믿어도 되나요?</td><td>초안으로만 다룹니다. 학생 응답에 근거하는지, 다음 행동이 보이는지, 안전한 표현인지, 다음 수업으로 이어지는지를 교사가 확인해야 합니다.</td></tr>
+<tr><td>개인정보는 어떻게 처리하나요?</td><td>학생 이름, 가정 상황, 상담 맥락, 건강·정서 정보 등 불필요하거나 민감한 정보는 입력하지 않는 방향으로 안내하세요. 가능하면 익명화된 예시 자료를 씁니다.</td></tr>
+</tbody></table>
+<h3 id="요즘-교사들이-공감하는-말">요즘 교사들이 공감하는 말</h3>
+<p>아래 문장은 발표 중간중간 분위기가 딱딱해질 때 넣기 좋습니다.</p>
+<ul>
+<li>"대시보드는 많은데 내일 수업이 그대로라면, 데이터가 아니라 장식이 됩니다."</li>
+<li>"AI 피드백이 길수록 좋은 것은 아닙니다. 학생이 읽고 움직일 수 있어야 좋은 피드백입니다."</li>
+<li>"정답률은 평균을 보여 주지만, 교사는 평균 뒤의 사연을 봐야 합니다."</li>
+<li>"루브릭 없이 AI에게 피드백을 맡기는 것은 목적지 없이 내비게이션을 켜는 것과 비슷합니다."</li>
+<li>"학생군은 줄 세우기가 아니라 지원 방법을 묶어 보는 방식입니다."</li>
+</ul>
+<h2 id="4시간-연수-운영안-상세">4시간 연수 운영안 상세</h2>
+<h3 id="운영-원칙">운영 원칙</h3>
+<ul>
+<li>설명은 짧게: 각 도구 설명은 5분을 넘기지 않습니다.</li>
+<li>실습은 증거 중심으로: 버튼을 누른 흔적보다 학생 사고와 지원 단서를 찾게 합니다.</li>
+<li>토의는 판단 중심으로: "AI 피드백이 괜찮나요?"보다 "이 피드백을 보고 다음 수업을 어떻게 바꾸나요?"를 묻습니다.</li>
+<li>강사는 보험을 준비합니다: 예비 계정, 예비 링크, 예시 응답, 시트 샘플, Brisk 피드백 예시, 오프라인 검토지를 준비합니다.</li>
+<li>사례는 작게, 자주 넣습니다: 10분마다 한 번씩 "실제 교실에서는 이렇게 보입니다"를 끼워 넣으면 추상도가 확 내려갑니다.</li>
+</ul>
+<h3 id="240분-운영-시나리오">240분 운영 시나리오</h3>
+<h4 id="0-20분-전체-프레임">0-20분: 전체 프레임</h4>
+<p>목표: 강사와 참여자가 12번 과정을 하나의 환류 루프로 이해하게 합니다.</p>
+<p>진행:</p>
+<ul>
+<li>오늘의 핵심 문장 제시: "평가 결과는 끝이 아니라 다음 수업의 출발점"</li>
+<li>세 차시 흐름 소개</li>
+<li>연수 산출물 안내</li>
+<li>개인정보와 AI 결과 검토 원칙 확인</li>
+</ul>
+<p>강사 멘트:</p>
+<blockquote>
+<p>"오늘은 평가 결과를 더 많이 모으는 시간이 아닙니다. 평가 결과를 보고 수업을 어디서 바꿀지 정하는 시간입니다."</p>
+</blockquote>
+<p>추가 오프닝 사례:</p>
+<blockquote>
+<p>"요즘은 점수, 댓글, 음성, 시트, AI 피드백까지 자료가 너무 많이 남습니다. 그런데 자료가 많다고 환류가 되는 것은 아닙니다. 오늘은 그 자료를 다음 수업 행동으로 바꾸는 연습을 합니다."</p>
+</blockquote>
+<h4 id="20-75분-22차시-snorkl-사고-과정-보기">20-75분: 22차시 Snorkl 사고 과정 보기</h4>
+<p>목표: 참가자가 Snorkl 응답에서 학생 사고 과정과 지원 단서를 읽습니다.</p>
+<p>진행:</p>
+<ol>
+<li>비와 비율 불량률 문제 맥락 소개</li>
+<li>학생 모드로 말하며 설명하기 체험</li>
+<li>AI 피드백 확인</li>
+<li>다시 답변하기 체험</li>
+<li>교사용 결과 화면에서 정답·오답 응답 보기</li>
+<li>학생별 피드백과 성장 여부 확인</li>
+<li>공통 오류와 후속 지원 단서 작성</li>
+</ol>
+<p>볼 것:</p>
+<ul>
+<li>기준량을 정확히 잡았는가</li>
+<li>비교하는 양을 어떻게 표현했는가</li>
+<li>계산은 맞지만 질문 해석이 흔들리지는 않았는가</li>
+<li>AI 피드백 후 재시도에서 무엇이 바뀌었는가</li>
+<li>교사는 전체 재설명, 소그룹 지원, 개별 피드백 중 무엇을 선택할 것인가</li>
+</ul>
+<p>강사 멘트:</p>
+<blockquote>
+<p>"Snorkl에서 중요한 것은 녹음이 잘 되었느냐가 아니라, 학생이 어디서 생각을 멈췄느냐입니다."</p>
+</blockquote>
+<p>짧은 농담:</p>
+<blockquote>
+<p>"마이크 권한이 안 열릴 때가 있습니다. 그럴 때는 AI보다 브라우저가 더 강력한 수업 변수라는 것을 인정하고, 예시 응답으로 넘어가시면 됩니다."</p>
+</blockquote>
+<h4 id="75-85분-휴식-및-접속-정리">75-85분: 휴식 및 접속 정리</h4>
+<p>목표: 다음 실습을 위해 계정, 마이크, 링크 문제를 조용히 정리합니다.</p>
+<p>팁:</p>
+<ul>
+<li>문제가 생긴 참가자는 쉬는 시간에 1:1로 돕습니다.</li>
+<li>전체 시간을 멈추고 계정 문제를 해결하지 않습니다.</li>
+<li>Snorkl이 안 되는 참가자는 강사 예시 자료로 학습 증거 읽기를 계속하게 합니다.</li>
+</ul>
+<h4 id="85-130분-23차시-sheets-gemini-학습-데이터-분석">85-130분: 23차시 Sheets/Gemini 학습 데이터 분석</h4>
+<p>목표: 참가자가 학생 응답을 학생별, 학생군별로 읽고 피드백 초안을 검토합니다.</p>
+<p>진행:</p>
+<ol>
+<li>동물 보호소 안락사 토론 Padlet 사례 소개</li>
+<li>응답 시트 구조 확인</li>
+<li>학생별 피드백 단서 찾기</li>
+<li>학생군별 공통 보완점 찾기</li>
+<li>Gemini/Sheets 함수 또는 예시 결과로 피드백 초안 확인</li>
+<li>네 질문으로 AI 초안 검토</li>
+<li>후속 토론 활동 또는 미니레슨 아이디어 작성</li>
+</ol>
+<p>AI 피드백 초안 검토 질문:</p>
+<ul>
+<li>이 피드백은 학생의 실제 응답에 근거하는가?</li>
+<li>학생이 다음에 무엇을 해야 하는지 보이는가?</li>
+<li>단정, 낙인, 비교, 성격 추정이 없는가?</li>
+<li>다음 수업에서 교사가 바꿀 장면으로 이어지는가?</li>
+</ul>
+<p>강사 멘트:</p>
+<blockquote>
+<p>"AI가 학생 응답을 분류해 줄 수는 있습니다. 하지만 그 분류가 수업적으로 의미 있는 묶음인지 결정하는 것은 교사입니다."</p>
+</blockquote>
+<p>실제감 있는 추가 사례:</p>
+<blockquote>
+<p>"학생 응답을 하나씩 읽으면 '이 학생에게 뭐라고 말하지?'가 보입니다. 그런데 시트로 모아 보면 '아, 우리 반이 전체적으로 반론에 답하는 힘이 약하구나'가 보입니다. 그 순간 피드백은 개별 코멘트에서 다음 수업 설계로 넘어갑니다."</p>
+</blockquote>
+<h4 id="130-140분-휴식">130-140분: 휴식</h4>
+<p>목표: 시트 공유 상태와 Brisk 실습 준비 상태를 확인합니다.</p>
+<h4 id="140-195분-24차시-brisk-루브릭-피드백-검토">140-195분: 24차시 Brisk 루브릭 피드백 검토</h4>
+<p>목표: 참가자가 AI 피드백 초안을 루브릭 기준으로 검토하고 교사 피드백으로 수정합니다.</p>
+<p>진행:</p>
+<ol>
+<li>짧은 응답과 긴 글에 적합한 도구 차이 확인</li>
+<li>6학년 국어 주장하는 글 쓰기 사례 소개</li>
+<li>루브릭 기준 확인</li>
+<li>Brisk 피드백 초안 생성 또는 예시 확인</li>
+<li>교사 관점에서 피드백 검토</li>
+<li>우선순위 1-2개로 피드백 수정</li>
+<li>같은 주제, 다른 피드백 지점 비교</li>
+</ol>
+<p>루브릭 예시:</p>
+<table><thead><tr><th>기준</th><th>확인할 내용</th></tr></thead><tbody>
+<tr><td>주장 명확성</td><td>글쓴이의 입장이 분명하게 드러나는가</td></tr>
+<tr><td>이유 적절성</td><td>주장을 뒷받침하는 이유가 타당한가</td></tr>
+<tr><td>근거 타당성</td><td>근거가 주장과 관련 있고 충분한가</td></tr>
+<tr><td>반론 대응</td><td>예상되는 반론을 이해하고 답변했는가</td></tr>
+<tr><td>표현 태도</td><td>상대를 존중하는 표현을 사용했는가</td></tr>
+<tr><td>글 구조</td><td>주장, 이유, 근거, 반론, 답변, 정리가 연결되는가</td></tr>
+</tbody></table>
+<p>강사 멘트:</p>
+<blockquote>
+<p>"루브릭은 AI에게 주는 채점표이기도 하지만, 학생에게 보여 줄 길 안내판이기도 합니다."</p>
+</blockquote>
+<p>짧은 농담:</p>
+<blockquote>
+<p>"AI에게 '좋은 피드백 해 줘'라고만 하면, AI도 좋은 사람이 되려고 너무 애씁니다. 그래서 칭찬은 많은데 고칠 곳은 흐릿한 피드백이 나옵니다. 기준을 줘야 합니다."</p>
+</blockquote>
+<h4 id="195-205분-휴식">195-205분: 휴식</h4>
+<p>목표: 산출물을 정리하고 환류 계획 단계로 넘어갈 준비를 합니다.</p>
+<h4 id="205-230분-환류-결정-설계와-동료-검토">205-230분: 환류 결정 설계와 동료 검토</h4>
+<p>목표: 참가자가 피드백 초안을 다음 수업 개선안으로 바꿉니다.</p>
+<p>진행:</p>
+<ol>
+<li>개별 피드백, 학생군 지원, 전체 수업 개선을 구분</li>
+<li>다음 수업에서 바꿀 장면 1개 작성</li>
+<li>동료와 환류 계획 교환</li>
+<li>실행 가능성 점검</li>
+<li>수정 후 최종 공유</li>
+</ol>
+<p>환류 계획 점검 질문:</p>
+<ul>
+<li>이 환류는 학생의 실제 증거에서 출발했는가?</li>
+<li>학생이 다음 행동을 알 수 있는가?</li>
+<li>교사가 다음 수업에서 실행할 장면이 구체적인가?</li>
+<li>너무 많은 학생을 한꺼번에 묶거나 낙인찍고 있지는 않은가?</li>
+<li>개인정보와 민감정보를 안전하게 처리했는가?</li>
+</ul>
+<p>더 짧게는 아래 세 질문만으로도 충분합니다.</p>
+<ol>
+<li>이번 수업에서 학생 응답이 어딘가에 남는가?</li>
+<li>그 응답에서 패턴을 볼 수 있는가?</li>
+<li>패턴을 보고 다음 수업에서 바꿀 장면 하나가 있는가?</li>
+</ol>
+<p>강사 멘트:</p>
+<blockquote>
+<p>"환류 계획은 거창할 필요가 없습니다. 다음 수업 도입 5분을 바꾸는 것도 환류입니다. 중요한 것은 평가 결과가 수업을 실제로 움직였는가입니다."</p>
+</blockquote>
+<h4 id="230-240분-정리와-적용-약속">230-240분: 정리와 적용 약속</h4>
+<p>목표: 각 참가자가 다음 주 수업에서 시도할 작은 환류 행동 하나를 정합니다.</p>
+<p>마무리 질문:</p>
+<ul>
+<li>내 수업에서 평가 결과를 보고 가장 먼저 바꿀 장면 하나는 무엇인가요?</li>
+<li>오늘 만든 피드백 중 학생에게 바로 줄 수 있는 것은 무엇인가요?</li>
+<li>오늘 만든 피드백 중 교사가 다시 검토해야 하는 것은 무엇인가요?</li>
+<li>개별 피드백, 학생군 지원, 전체 수업 개선 중 나에게 가장 필요한 환류 방식은 무엇인가요?</li>
+<li>다음 수업에서 학생 응답이 남도록 바꿀 수 있는 작은 장치는 무엇인가요?</li>
+</ul>
+<p>마무리 멘트:</p>
+<blockquote>
+<p>"오늘의 목표는 AI 피드백을 많이 만드는 것이 아니라, 평가 결과를 보고 수업을 실제로 바꾸는 루프 하나를 가져가는 것입니다."</p>
+</blockquote>
+<h2 id="강사에게-주면-좋은-5분-브리핑-요약">강사에게 주면 좋은 5분 브리핑 요약</h2>
+<p>시간이 아주 짧다면 아래만 말해도 됩니다.</p>
+<ol>
+<li>12번 과정은 <code>학생 사고 과정 확인 - 학습 데이터 분석 - AI 피드백 검토 - 후속 수업 개선</code>의 환류 과정입니다.</li>
+<li>도구는 Snorkl, Gemini/Google Sheets, Brisk Teaching이 나오지만, 핵심은 도구명이 아닙니다.</li>
+<li>Snorkl은 말, 식, 그림, 재시도 여부를 통해 정답 뒤의 사고 과정을 보게 합니다.</li>
+<li>Sheets/Gemini는 학생별 응답과 학생군별 패턴을 읽어 피드백 초안을 만드는 데 활용합니다.</li>
+<li>Brisk는 글쓰기 산출물에 루브릭 기반 피드백 초안을 제공하지만, 최종 피드백은 교사가 검토합니다.</li>
+<li>22차시에서 학생 사고 증거가 남아야 23차시 분석과 24차시 환류 결정이 살아납니다.</li>
+<li>마지막 메시지는 "AI가 피드백을 끝내는 수업"이 아니라 "교사가 평가 결과를 다음 수업으로 환류하는 수업"입니다.</li>
+</ol>
+<h2 id="자료-근거">자료 근거</h2>
+<h3 id="pdf-근거">PDF 근거</h3>
+<ul>
+<li>567쪽: 과정명 <code>평가 결과 기반 교수학습 환류</code></li>
+<li>568쪽: 교원 AI·디지털 교육 역량체계</li>
+<li>569쪽: 학습 안내, 학습 목표, 학습 활동, 평가 방안</li>
+<li>570쪽: 학습 형태 20% 강의형, 50% 실습형, 30% 토의·토론형</li>
+<li>571-620쪽: 22차시 평가 결과 기반 교수학습 환류 이해</li>
+<li>617쪽: Snorkl 학습 증거와 교사 활용 지점</li>
+<li>619쪽: Snorkl은 <code>피드백 완료</code>가 아니라 <code>환류의 출발점</code></li>
+<li>621-639쪽: 23차시 학습 데이터 분석과 맞춤형 피드백 설계</li>
+<li>625쪽: 시트에 모이면 학생군이 보인다는 메시지</li>
+<li>633쪽: AI 피드백 초안을 4개의 질문으로 검토</li>
+<li>637쪽: 학생 응답을 AI에 넣기 전에 확인할 것</li>
+<li>640-667쪽: 24차시 피드백 검토와 후속 교수학습 개선 방안 수립</li>
+<li>645쪽: AI 피드백 기준은 루브릭으로 명확히 한다</li>
+<li>667쪽: Snorkl, Gemini/Sheets, Brisk, 교사 판단을 연결해 환류 완성</li>
+<li>668-669쪽: 정리 및 마무리</li>
+</ul>
+<h3 id="외부-참고-자료">외부 참고 자료</h3>
+<ul>
+<li>Snorkl Help Center, <code>What Is Snorkl?</code></li>
+</ul>
+<p>  https://help.snorkl.app/en/articles/12615061-what-is-snorkl  <br>
+  Snorkl을 학생이 말하고, 쓰고, 그리며 사고 과정을 드러내고, AI 즉각 피드백과 교사용 대시보드로 형성평가를 돕는 플랫폼으로 설명합니다.</p>
+<ul>
+<li>Google Workspace Updates, <code>Generate data with Gemini in Google Sheets</code></li>
+</ul>
+<p>  https://workspaceupdates.googleblog.com/2025/06/generate-data-with-gemini-in-google-sheets.html  <br>
+  Google Sheets의 AI function이 텍스트 생성, 요약, 범주화, 감정 분석 등에 활용될 수 있음을 설명합니다.</p>
+<ul>
+<li>Brisk Teaching, <code>Give Feedback</code></li>
+</ul>
+<p>  https://www.briskteaching.com/give-feedback  <br>
+  Brisk가 루브릭·기준과 연계된 피드백, Google Docs 댓글, 교사 검토 후 게시 구조를 제공한다는 점을 확인할 수 있습니다.</p>
+<ul>
+<li>Brisk Teaching, <code>Brisk Boost</code></li>
+</ul>
+<p>  https://www.briskteaching.com/briskboost  <br>
+  교사가 활동 목표, 학년, 언어, 가드레일을 설정하고 학생 진행 상황을 모니터링한다는 관점에서 학생 안전과 교사 가시성 설명에 참고할 수 있습니다.</p>
+<ul>
+<li>Education Endowment Foundation, <code>Teacher Feedback to Improve Pupil Learning</code></li>
+</ul>
+<p>  https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/feedback  <br>
+  좋은 피드백은 방법보다 원리가 중요하며, 학생이 피드백을 받아 다음 학습으로 움직일 수 있어야 한다는 점을 설명합니다.</p>
+<ul>
+<li>OECD Digital Education Outlook 2026 소개, <code>How generative AI can support learning when used effectively</code></li>
+</ul>
+<p>  https://digital-skills-jobs.europa.eu/en/latest/news/oecd-digital-education-outlook-2026-how-generative-ai-can-support-learning-when-used  <br>
+  생성형 AI는 명확한 교수학습 원리 안에서 쓰일 때 학습을 지원하며, 그렇지 않으면 과제 수행만 빨라지고 실제 학습으로 이어지지 않을 수 있다는 관점을 제공합니다.</p>
+<ul>
+<li>Gallup, <code>Most Teachers Receive No Formal Guidance on AI Use</code></li>
+</ul>
+<p>  https://news.gallup.com/poll/710534/teachers-receive-no-formal-guidance.aspx  <br>
+  교사들이 AI를 업무에 쓰는 흐름은 커지고 있지만 공식 안내는 부족하다는 조사 결과로, 피드백 자동화보다 판단 기준이 필요하다는 맥락을 설명할 수 있습니다.</p>
+<ul>
+<li>Stanford SCALE Initiative, <code>The Evidence Base on AI in K-12: A 2026 Review</code></li>
+</ul>
+<p>  https://scale.stanford.edu/sites/default/files/The%20Evidence%20Base%20on%20AI%20in%20K-12%20Report.pdf  <br>
+  K-12 AI 연구에서 도구 접근 중 성과 향상, 독립 수행 전이의 불확실성, 가드레일이 있는 AI 튜터의 가능성 등을 정리합니다.</p>
+<ul>
+<li>UNESCO, <code>AI competency framework for teachers</code></li>
+</ul>
+<p>  https://www.unesco.org/en/articles/ai-competency-framework-teachers  <br>
+  교사 AI 역량을 인간 중심 사고, AI 윤리, AI 기초와 활용, AI 교수법, 전문적 학습으로 제시합니다.</p>
+<h2 id="발표자가-기억할-마지막-문장">발표자가 기억할 마지막 문장</h2>
+<blockquote>
+<p>"12번 과정은 평가 결과를 정리하는 과정이 아닙니다. 학생의 다음 배움과 교사의 다음 수업을 설계하는 과정입니다."</p>
+</blockquote>
+<p>더 짧게 닫고 싶다면 이렇게 말하면 됩니다.</p>
+<blockquote>
+<p>"평가 결과는 끝이 아니라, 다음 수업을 바꾸는 출발점입니다."</p>
+</blockquote>
+<p>연수 성공 기준까지 붙여 말하면 이렇게 닫을 수 있습니다.</p>
+<blockquote>
+<p>"오늘의 목표는 AI 피드백을 많이 만드는 것이 아니라, 학생 응답을 보고 다음 수업에서 바꿀 장면 하나를 정하게 하는 것입니다."</p>
+</blockquote>
+      </article>
+      <aside class="toc" aria-label="목차">
+        <h2>목차</h2>
+        <a href="#한-문장-소개">한 문장 소개</a>
+<a href="#강사들이-먼저-공감할-요즘-흐름">강사들이 먼저 공감할 요즘 흐름</a>
+<a href="#강사가-이-교안을-쉽게-이해하는-법">강사가 이 교안을 쉽게 이해하는 법</a>
+<a href="#강사가-잡고-들어갈-환류-루프">강사가 잡고 들어갈 환류 루프</a>
+<a href="#바로-써먹는-공감-오프닝-5개">바로 써먹는 공감 오프닝 5개</a>
+<a href="#12번-과정의-전체-구조">12번 과정의 전체 구조</a>
+<a href="#요즘-넣으면-좋은-사례-카드">요즘 넣으면 좋은 사례 카드</a>
+<a href="#30분-발표-스크립트">30분 발표 스크립트</a>
+<a href="#0-00-2-00-오프닝">0:00-2:00 오프닝</a>
+<a href="#2-00-5-00-왜-이-과정이-필요한가">2:00-5:00 왜 이 과정이 필요한가</a>
+<a href="#5-00-12-00-22차시-정답만-보지-말고-학생-사고-과정을-본다">5:00-12:00 22차시: 정답만 보지 말고 학생 사고 과정을 본다</a>
+<a href="#12-00-18-00-23차시-시트에-모이면-학생군이-보인다">12:00-18:00 23차시: 시트에 모이면 학생군이 보인다</a>
+<a href="#18-00-25-00-24차시-ai-피드백-초안을-환류-결정으로-완성한다">18:00-25:00 24차시: AI 피드백 초안을 환류 결정으로 완성한다</a>
+<a href="#25-00-28-00-4시간-운영-방안">25:00-28:00 4시간 운영 방안</a>
+<a href="#28-00-30-00-마무리">28:00-30:00 마무리</a>
+<a href="#강사용-운영-메모">강사용 운영 메모</a>
+<a href="#꼭-살릴-메시지">꼭 살릴 메시지</a>
+<a href="#강사가-조심할-점">강사가 조심할 점</a>
+<a href="#강사의-마음을-편하게-하는-해석">강사의 마음을 편하게 하는 해석</a>
+<a href="#현장-반응별-응답">현장 반응별 응답</a>
+<a href="#예비-q-a">예비 Q&amp;A</a>
+<a href="#요즘-교사들이-공감하는-말">요즘 교사들이 공감하는 말</a>
+<a href="#4시간-연수-운영안-상세">4시간 연수 운영안 상세</a>
+<a href="#운영-원칙">운영 원칙</a>
+<a href="#240분-운영-시나리오">240분 운영 시나리오</a>
+<a href="#강사에게-주면-좋은-5분-브리핑-요약">강사에게 주면 좋은 5분 브리핑 요약</a>
+<a href="#자료-근거">자료 근거</a>
+<a href="#pdf-근거">PDF 근거</a>
+<a href="#외부-참고-자료">외부 참고 자료</a>
+<a href="#발표자가-기억할-마지막-문장">발표자가 기억할 마지막 문장</a>
+        <a class="top-link" href="#top">맨 위</a>
+      </aside>
+    </div>
+    <details class="raw">
+      <summary>원문 Markdown 그대로 보기</summary>
+      <pre># 12번 과정 강사 대상 소개 스크립트
+
+작성일: 2026-06-26  
+대상: 인공지능 활용 선도교사 연수 강사  
+원자료: `★초등_공통_F.pdf` 567-669쪽, 12번 과정 `평가 결과 기반 교수학습 환류`  
+발표 목적: 내가 집필한 12번 과정의 의도, 흐름, 운영 방안을 강사들에게 30분 안에 소개
+
+## 한 문장 소개
+
+12번 과정은 평가 결과를 점수나 기록으로 끝내지 않고, 학생의 사고 증거를 읽고, AI 피드백 초안을 교사가 검토한 뒤, 다음 수업을 바꾸는 환류 과정으로 연결하는 연수입니다.
+
+조금 더 강사용으로 말하면 이렇게 정리할 수 있습니다.
+
+&gt; 이 과정의 핵심은 &quot;평가를 빨리 처리하는 법&quot;이 아니라 &quot;평가 결과를 다음 수업 행동으로 번역하는 법&quot;입니다.  
+&gt; Snorkl로 학생의 사고 과정을 보고, Gemini/Sheets로 학생군과 피드백 단서를 찾고, Brisk와 루브릭으로 피드백 초안을 검토한 뒤, 마지막에는 교사가 환류 결정을 내리는 과정입니다.
+
+## 강사들이 먼저 공감할 요즘 흐름
+
+10번 과정이 &quot;수업 중 학생 생각을 어떻게 보이게 할 것인가&quot;였다면, 12번 과정은 &quot;수업 뒤에 남은 증거를 보고 내일 수업을 어떻게 바꿀 것인가&quot;입니다.
+
+요즘 교실에는 데이터가 많습니다. 퀴즈 점수도 있고, 패들렛 댓글도 있고, 구글 폼 응답도 있고, AI가 써 준 피드백도 있습니다. 그런데 교사들이 정말 힘들어하는 지점은 데이터가 없는 것이 아닙니다.
+
+&gt; &quot;자료는 많은데, 그래서 내일 2교시 수업을 어떻게 바꾸라는 건지가 안 보입니다.&quot;
+
+그래서 이 과정의 출발점은 &quot;AI가 피드백을 대신 해 줍니다&quot;가 아니라 이렇게 잡는 편이 좋습니다.
+
+&gt; &quot;AI는 피드백을 빨리 만들 수 있습니다. 하지만 어떤 피드백을 학생에게 줄지, 어떤 학생군을 다시 볼지, 다음 수업을 어디서 바꿀지는 교사가 결정합니다.&quot;
+
+최근 흐름을 세 가지로 정리하면 강사들이 교안의 필요성을 쉽게 잡습니다.
+
+| 흐름 | 강사용 해석 | 12번 과정에서 받는 답 |
+|---|---|---|
+| 정답보다 사고 과정이 중요해짐 | 맞힌 학생도 설명이 흔들릴 수 있고, 틀린 학생도 좋은 전략을 갖고 있을 수 있음 | Snorkl로 말, 식, 그림, 재시도 여부를 함께 봄 |
+| AI가 피드백 초안을 빠르게 만들 수 있음 | 빠른 피드백은 장점이지만, 근거 없는 칭찬이나 모호한 조언은 오히려 혼란을 줌 | 근거성, 실행성, 안전성, 환류성으로 AI 초안을 검토 |
+| 교사의 업무 부담과 데이터 안전이 함께 중요해짐 | 피드백이 좋아도 시간이 과도하게 들거나 개인정보 위험이 생기면 현장 적용이 어려움 | 학생 응답을 AI에 넣기 전 최소화, 익명화, 민감정보 제거를 확인 |
+
+발표 중에는 이렇게 풀어 말하면 좋습니다.
+
+&gt; &quot;이 과정은 점수를 예쁜 그래프로 만드는 연수가 아닙니다. 그래프를 보고 선생님이 내일 칠판 앞에서 어떤 질문을 다시 할지 정하는 연수입니다.&quot;
+
+## 강사가 이 교안을 쉽게 이해하는 법
+
+PDF 567-669쪽을 보면 도구 화면이 많아서 처음에는 &quot;Snorkl, Gemini, Sheets, Brisk를 다 설명해야 하나?&quot;라는 생각이 들 수 있습니다. 하지만 강사에게는 이렇게 설명하면 됩니다.
+
+&gt; &quot;103쪽을 다 설명하는 교안이 아니라, 평가 결과를 환류로 바꾸는 3개의 루틴을 경험시키는 교안입니다.&quot;
+
+세 차시는 도구별 묶음이 아니라 학습 증거별 묶음입니다.
+
+| 차시 | 강사가 기억할 한 문장 | 참가자가 가져갈 산출물 | 피해야 할 함정 |
+|---|---|---|---|
+| 22차시 | 정답만 보지 말고 학생의 사고 과정을 본다 | Snorkl 응답에서 찾은 학생별 지원 단서 | Snorkl AI 피드백을 피드백 완료로 착각하기 |
+| 23차시 | 시트에 모이면 학생군이 보인다 | 학생군별 피드백 초안과 후속 활동 아이디어 | AI 분류 결과를 교사 판단 없이 그대로 믿기 |
+| 24차시 | 루브릭이 선명해야 AI 피드백도 목표를 향한다 | 루브릭 기반 교사 피드백 수정본과 환류 계획 | 문장 좋은 피드백을 수업에 연결하지 않고 끝내기 |
+
+강사 입장에서는 모든 메뉴를 다 시연하지 않아도 됩니다. 참가자가 연수장을 나갈 때 아래 네 문장을 말할 수 있으면 성공입니다.
+
+1. &quot;평가 결과는 점수가 아니라 학생 지원 단서다.&quot;
+2. &quot;AI 피드백은 초안이고, 교사 피드백은 판단이다.&quot;
+3. &quot;개별 피드백과 학생군 지원은 다르게 설계해야 한다.&quot;
+4. &quot;환류는 좋은 말 한 줄이 아니라 다음 수업의 변화다.&quot;
+
+## 강사가 잡고 들어갈 환류 루프
+
+12번 과정은 Snorkl, Gemini/Sheets, Brisk Teaching을 순서대로 소개하는 과정처럼 보일 수 있습니다. 하지만 강사가 잡고 들어가야 할 실제 뼈대는 도구 순서가 아니라 환류 루프입니다.
+
+```text
+학생의 사고 증거가 남는가?
+        ↓
+그 증거에서 개인별·학생군별 패턴이 보이는가?
+        ↓
+AI 피드백 초안을 교사가 검토했는가?
+        ↓
+다음 수업에서 바꿀 장면 하나가 정해졌는가?
+```
+
+이 루프로 보면 세 차시의 연결이 선명해집니다.
+
+| 차시 | 루프에서의 역할 | 수강생에게 일어나야 할 변화 |
+|---|---|---|
+| 22차시 | 학생 사고 과정이 남도록 한다 | 정답 뒤의 설명, 식, 그림, 재시도 여부를 보게 된다 |
+| 23차시 | 여러 응답을 모아 패턴을 본다 | 한 명씩 읽을 때와 표로 모아 볼 때 보이는 것이 다름을 안다 |
+| 24차시 | 피드백 초안을 수업 변화로 완성한다 | 좋은 피드백은 다음 수업에서 바꿀 장면으로 이어져야 함을 안다 |
+
+여기서 강사가 꼭 기억할 말이 있습니다.
+
+&gt; 22차시 없이 23·24차시는 허공에 뜹니다. 학생 사고 증거가 남아야 분석할 데이터가 생기고, 분석할 데이터가 있어야 다음 수업을 바꿀 수 있습니다.
+
+그래서 12번 과정의 마지막 질문은 늘 이쪽으로 돌아와야 합니다.
+
+1. 이번 수업에서 학생 응답이 어딘가에 남는가?
+2. 그 응답에서 패턴을 볼 수 있는가?
+3. 패턴을 보고 다음 수업에서 바꿀 장면 하나가 있는가?
+
+## 바로 써먹는 공감 오프닝 5개
+
+강사들이 자기 말투에 맞게 골라 쓸 수 있는 20초짜리 오프닝입니다.
+
+1. &quot;오늘은 평가 결과를 더 많이 모으자는 시간이 아닙니다. 이미 남아 있는 평가 결과를 보고, 내일 수업을 어디서 바꿀지 정하는 시간입니다.&quot;
+
+2. &quot;AI가 피드백을 써 준다고 하면 반가운데, 막상 열어 보면 학생 문서가 댓글 축제가 될 때가 있습니다. 오늘은 댓글을 많이 다는 법이 아니라 쓸모 있는 피드백을 고르는 법을 보겠습니다.&quot;
+
+3. &quot;대시보드가 예쁘다고 수업이 바뀌지는 않습니다. 예쁜 그래프보다 중요한 건 &#x27;그래서 내일 누구를 어떻게 도울 것인가&#x27;입니다.&quot;
+
+4. &quot;정답을 맞힌 학생도 설명은 흔들릴 수 있고, 틀린 학생도 생각의 방향은 좋을 수 있습니다. 12번 과정은 그 차이를 보자는 연수입니다.&quot;
+
+5. &quot;평가가 끝난 뒤 교사가 제일 많이 하는 말이 &#x27;채점 끝났다&#x27;라면, 오늘은 그 다음 문장을 만들어 보겠습니다. &#x27;그러면 다음 수업은 이렇게 바꾸자&#x27;입니다.&quot;
+
+## 12번 과정의 전체 구조
+
+PDF 567-669쪽은 12번 과정 전체이며, 실제 흐름은 세 차시로 나뉩니다.
+
+| 차시 | PDF 쪽 | 주제 | 핵심 메시지 |
+|---|---:|---|---|
+| 22차시 | 571-620쪽 | 평가 결과 기반 교수학습 환류 이해 | 정답만 보면 놓치는 학생 사고 과정을 Snorkl로 본다 |
+| 23차시 | 621-639쪽 | 학습 데이터 분석과 맞춤형 피드백 설계 | 흩어진 응답을 시트로 모으면 학생군과 지원 단서가 보인다 |
+| 24차시 | 640-667쪽 | 피드백 검토와 후속 교수학습 개선 방안 수립 | AI 피드백 초안은 루브릭과 교사 판단으로 환류 결정이 된다 |
+| 정리 | 668-669쪽 | 평가 결과 기반 교수학습 환류 정리 | 평가 결과는 끝이 아니라 다음 수업을 바꾸는 출발점 |
+
+교안 앞부분에는 학습 형태가 강의형 20%, 실습형 50%, 토의·토론형 30%로 제시되어 있습니다(570쪽). 따라서 강사는 도구 설명자라기보다, 평가 증거를 해석하고 다음 수업 행동으로 바꾸게 돕는 운영자에 가깝습니다.
+
+## 요즘 넣으면 좋은 사례 카드
+
+아래 사례는 발표 중간에 20-40초짜리로 끼워 넣기 좋습니다. 너무 길게 설명하지 말고, &quot;그래서 12번 과정과 어떻게 연결되는가&quot;로 바로 넘기면 좋습니다.
+
+| 사례 | 짧은 멘트 | 12번 과정 연결 |
+|---|---|---|
+| 정답은 맞았는데 설명은 틀린 학생 | 객관식으로는 맞았는데 말로 설명하게 하면 &quot;그냥 나눴어요&quot;에서 멈추는 학생이 있습니다. 맞았다고 넘어가면 다음 단원에서 무너집니다. | 22차시: Snorkl로 사고 과정 확인 |
+| 오답이지만 전략은 좋은 학생 | 답은 틀렸지만 기준량을 잡고 비교하려는 방향은 맞는 학생도 있습니다. 점수만 보면 이 학생의 좋은 출발점을 놓칩니다. | 22차시: 음성, 식, 그림을 함께 보기 |
+| 댓글 축제가 된 AI 피드백 | AI가 친절하게 피드백을 많이 달아 주면 문서가 순식간에 댓글 밭이 됩니다. 학생은 그중 무엇부터 고쳐야 할지 모릅니다. | 24차시: 루브릭 기준과 우선순위 |
+| 대시보드 묘지 | 퀴즈, 폼, 시트 대시보드가 많지만 다음 수업에 쓰이지 않으면 자료는 쌓이고 수업은 그대로입니다. | 23차시: 학생군별 지원 단서 찾기 |
+| &quot;좋아요, 더 구체적으로 써 보세요&quot; 피드백 | 틀린 말은 아니지만 학생 입장에서는 무엇을 어떻게 고쳐야 할지 모호합니다. | 23-24차시: 실행 가능한 피드백으로 수정 |
+| 개인정보가 섞인 응답 | 학생 성명, 가정 상황, 민감한 상담 내용이 있는 응답을 그대로 AI에 넣으면 수업 효율보다 위험이 커집니다. | 23차시: AI 입력 전 안전 점검 |
+| 루브릭 없는 AI 피드백 | 기준 없이 AI에게 &quot;피드백해 줘&quot;라고 하면 친절한 문장은 나오지만 평가 목표와 멀어질 수 있습니다. | 24차시: 루브릭 기반 피드백 기준 설정 |
+| 환류 없는 피드백 | 학생에게 좋은 말을 남겼지만 다음 수업에서 다시 보지 않으면 피드백이 공중에 떠 버립니다. | 24차시: 피드백을 후속 수업으로 연결 |
+
+짧은 농담으로 바꾸면 이렇게 말할 수 있습니다.
+
+&gt; &quot;평가 결과가 대시보드에만 남으면 그것은 수업 자료가 아니라 예쁜 벽지입니다. 벽지는 예쁘지만 아이를 도와주지는 않습니다.&quot;
+
+&gt; &quot;AI 피드백이 너무 길면 학생은 읽다가 &#x27;선생님, 이거 숙제인가요?&#x27;라고 할 수 있습니다. 좋은 피드백은 친절한 장문보다 다음 행동이 보이는 한 문장일 때가 많습니다.&quot;
+
+&gt; &quot;정답률 80%를 보면 마음이 편해집니다. 그런데 나머지 20%가 아니라, 맞힌 80% 중에서도 설명이 흔들리는 아이가 있을 수 있습니다. 교실은 늘 평균 뒤에 사연이 있습니다.&quot;
+
+## 30분 발표 스크립트
+
+### 0:00-2:00 오프닝
+
+안녕하세요. 내일 12번 과정, `평가 결과 기반 교수학습 환류`를 운영하실 강사 선생님들께 제가 집필한 교안의 의도와 운영 포인트를 간단히 소개드리겠습니다.
+
+먼저 이 과정을 한 문장으로 말씀드리면, &quot;평가를 빨리 처리하는 과정&quot;이 아니라 &quot;평가 결과를 다음 수업 행동으로 바꾸는 과정&quot;입니다.
+
+강사 입장에서 이 교안은 Snorkl, Gemini, Google Sheets, Brisk가 이어져서 도구가 많아 보일 수 있습니다. 그런데 이 과정은 도구 세 개를 모두 능숙하게 설명하라는 교안이 아닙니다. 평가 결과를 환류로 바꾸는 세 가지 장면을 경험시키는 교안입니다.
+
+이 과정을 설명할 때 강사 선생님들이 가장 먼저 잡아야 할 흐름은 이것입니다.
+
+&gt; 학생의 사고 증거가 남고, 그 증거에서 패턴을 보고, AI 피드백 초안을 검토하고, 다음 수업에서 바꿀 장면 하나를 정한다.
+
+이 흐름이 끊기면 12번 과정은 도구 체험으로 흩어집니다. 반대로 이 흐름만 붙잡으면 Snorkl, Sheets, Brisk가 각각 왜 필요한지 자연스럽게 설명됩니다.
+
+오늘 강사 선생님들께 제가 부탁드리고 싶은 첫 문장은 이것입니다.
+
+&gt; &quot;평가 결과는 끝이 아닙니다. 다음 수업을 바꾸는 출발점입니다.&quot;
+
+요즘 AI 연수를 하면 피드백 자동 생성이 굉장히 매력적으로 보입니다. 버튼을 누르면 학생 글에 피드백이 달리고, 시트에서는 분류가 되고, 대시보드는 패턴을 보여 줍니다. 그런데 여기서 조심해야 할 것이 있습니다.
+
+&gt; &quot;AI가 피드백을 만들었다&quot;와 &quot;학생이 다음 행동을 알게 되었다&quot;는 같은 말이 아닙니다.
+
+이 과정은 그 차이를 강사 선생님들이 잡아 주셔야 합니다. AI는 초안을 빠르게 만들 수 있지만, 학생에게 무엇을 줄지, 어떤 학생군을 다시 모을지, 다음 수업에서 무엇을 바꿀지는 교사의 전문성으로 결정됩니다.
+
+가볍게 말하면 이렇습니다.
+
+&gt; &quot;AI가 댓글을 많이 달아 준다고 좋은 피드백은 아닙니다. 학생 문서가 댓글 축제가 되면 아이는 공부보다 스크롤을 먼저 배웁니다.&quot;
+
+### 2:00-5:00 왜 이 과정이 필요한가
+
+교안의 초반부는 2022 개정 교육과정의 성장 지원 평가와 AI·디지털 기반 교수학습 환류의 연결을 다룹니다(569쪽). 학습 목표도 세 가지로 정리됩니다.
+
+1. 성장 지원 평가와 AI·디지털 기반 교수학습 환류의 연계성을 설명한다.
+2. AI·디지털 도구로 학습 과정 자료와 평가 결과를 수집·해석하고, 교사 관찰과 종합해 학생의 학습 상태와 지원 요구를 파악한다.
+3. 평가 결과와 피드백 자료를 바탕으로 맞춤형 피드백 계획과 후속 교수학습 개선 방안을 수립한다.
+
+핵심 문제의식은 간단합니다.
+
+&gt; 평가 결과는 많아졌지만, 환류는 자동으로 일어나지 않는다.
+
+학생이 몇 점인지, 몇 명이 틀렸는지, 어떤 문항이 어려웠는지는 디지털 도구가 보여 줄 수 있습니다. 하지만 그 결과를 보고 &quot;다음 시간에 어떤 예시를 다시 들까&quot;, &quot;어떤 학생을 짧게 모아 볼까&quot;, &quot;전체 재설명이 필요한가, 개별 피드백이면 되는가&quot;를 결정하는 것은 교사의 일입니다.
+
+EEF의 피드백 가이드도 좋은 피드백의 핵심을 방법 자체보다 원리에 둡니다. written이냐 verbal이냐보다, 학생이 그 피드백을 받고 다음 학습 행동을 할 수 있어야 한다는 점이 중요합니다. OECD의 2026 디지털 교육 전망 역시 생성형 AI가 명확한 교수학습 원리 안에서 쓰일 때 학습을 지원할 수 있다고 봅니다. 이 흐름을 12번 과정에 연결하면 이렇게 됩니다.
+
+&gt; &quot;AI 피드백의 품질은 문장이 얼마나 자연스러운지가 아니라, 학생의 다음 행동과 교사의 다음 수업을 얼마나 분명하게 만드는가로 판단합니다.&quot;
+
+### 5:00-12:00 22차시: 정답만 보지 말고 학생 사고 과정을 본다
+
+첫 번째 차시는 `평가 결과 기반 교수학습 환류 이해`입니다(571-620쪽).
+
+이 차시에서 강사 선생님들이 강조하실 문장은 이것입니다.
+
+&gt; 정답만 보면 학생의 생각이 사라집니다.
+
+교안은 &quot;점수만 남은 수업과 환류가 가능한 수업&quot;의 차이에서 시작합니다(572쪽). 이어서 수학 6-1-4 `비와 비율`의 불량률 비교 문제를 다룹니다(574쪽). 이 문제는 겉으로는 정답과 오답이 보이지만, 실제로는 학생이 기준량과 비교하는 양을 어떻게 잡았는지, 불량품 수와 불량률을 혼동했는지, 계산은 했지만 질문 해석이 흔들렸는지가 더 중요합니다.
+
+여기서 Snorkl이 등장합니다. Snorkl은 학생이 말하고, 쓰고, 그리면서 자신의 풀이 과정을 설명하게 하고, AI가 즉각 피드백을 제공합니다(577-603쪽). 공식 도움말에서도 Snorkl은 학생의 답만이 아니라 어떻게 생각하는지를 보게 하는 형성평가 플랫폼으로 설명됩니다.
+
+하지만 이 차시에서 강사가 꼭 잡아야 할 메시지는 &quot;Snorkl이 피드백을 끝내 준다&quot;가 아닙니다.
+
+&gt; Snorkl은 피드백을 대신 끝내는 도구가 아니라, 교사가 학생 사고를 더 자세히 보게 하는 도구입니다.
+
+617쪽은 이 메시지를 아주 잘 보여 줍니다. Snorkl이 남기는 학습 증거는 다섯 가지입니다.
+
+- 음성 설명: 학생이 어떤 기준으로 비교했는가
+- 식, 표, 그림: 기준량과 비교하는 양을 어떻게 표현했는가
+- AI 즉각 피드백: AI가 어떤 지원 방향을 제안했는가
+- 재시도 여부: 피드백 후 생각을 수정했는가
+- 교사용 결과 화면: 공통 오류와 학생별 지원 필요가 보이는가
+
+운영 팁은 기능 설명을 줄이고 &quot;같은 정답, 다른 사고&quot;를 보게 하는 것입니다. 예를 들어 두 학생이 모두 150%라고 답해도 한 학생은 비율 개념으로 설명했고, 다른 학생은 수를 나누다 보니 우연히 맞았을 수 있습니다. 반대로 답은 틀렸지만 기준량을 찾으려는 방향이 좋은 학생도 있습니다.
+
+강사 멘트로는 이렇게 말할 수 있습니다.
+
+&gt; &quot;Snorkl에서 우리가 보려는 것은 말 잘하는 학생이 아닙니다. 설명하다가 막히는 지점입니다. 막히는 지점이 보이면, 그곳이 다음 수업의 입구가 됩니다.&quot;
+
+그리고 619쪽의 메시지를 꼭 살려 주세요.
+
+&gt; Snorkl은 `피드백 완료`가 아니라 `환류의 출발점`입니다.
+
+학생이 AI 피드백을 확인하고 다시 답변하는 장면(604-606쪽)은 좋습니다. 하지만 거기서 끝나면 학생 개인의 수정 경험입니다. 교사가 오답 응답과 정답 응답을 모아 보고(609-610쪽), 학생별 피드백과 성장 여부를 확인하고(612-613쪽), 공통 오류를 다음 수업으로 가져갈 때 환류가 됩니다.
+
+짧은 농담은 이렇게 넣을 수 있습니다.
+
+&gt; &quot;정답만 보는 평가는 사진 한 장 보고 영화 줄거리를 맞히는 것과 비슷합니다. Snorkl은 그 중간 장면을 조금 더 보여 주는 도구입니다.&quot;
+
+### 12:00-18:00 23차시: 시트에 모이면 학생군이 보인다
+
+두 번째 차시는 `학습 데이터 분석과 맞춤형 피드백 설계`입니다(621-639쪽).
+
+이 차시의 핵심은 학생 응답을 모아 &quot;학생군별 지원 단서&quot;를 찾는 것입니다. 교안에서는 동물 보호소 안락사 토론 Padlet 사례를 사용합니다(622쪽). 학생들은 입장, 근거, 상대측 반론, 답변, 보완하고 싶은 점을 남깁니다. 한 명씩 읽으면 개별 피드백 단서가 보이고, 시트로 모아 보면 공통 보완점과 학생군별 지원 단서가 보입니다(625쪽).
+
+이 차시의 핵심 문장은 이것입니다.
+
+&gt; 한 명씩 보면 개별 피드백이 보이고, 표로 모아 보면 학생군별 지원 단서가 보입니다.
+
+Google Sheets의 AI function은 텍스트 생성, 요약, 범주화, 감정 분석 같은 작업을 셀 안에서 수행할 수 있도록 공개되었습니다. 교안에서는 이 흐름을 활용해 학생 응답을 분류하고 피드백 초안을 생성하는 방식으로 연결합니다(627-632쪽).
+
+하지만 강사는 여기서 &quot;AI가 분석해 주니 끝&quot;으로 가지 않게 해야 합니다. 626쪽이 중요한 이유가 여기에 있습니다.
+
+&gt; AI 분석 초안과 교사 판단을 구분해야 합니다.
+
+633쪽은 AI 피드백 초안을 네 개의 질문으로 검토하게 합니다.
+
+| 기준 | 확인 질문 |
+|---|---|
+| 근거성 | 이 피드백은 학생의 실제 응답에 근거하는가? |
+| 실행성 | 학생이 다음에 무엇을 해야 하는지 보이는가? |
+| 안전성 | 단정, 낙인, 비교, 성격 추정이 없는가? |
+| 환류성 | 다음 수업에서 교사가 바꿀 장면으로 이어지는가? |
+
+이 네 질문은 12번 과정 전체에서 강사가 반복해도 좋습니다. AI가 만든 문장이 자연스러워도, 학생 응답에 근거하지 않거나 &quot;더 열심히 해 보세요&quot;처럼 실행이 안 보이면 좋은 피드백이 아닙니다.
+
+그리고 637쪽은 안전 기준을 다룹니다. 학생 응답을 AI에 넣기 전에는 이름, 개인정보, 민감한 가정 상황, 상담 맥락, 불필요한 식별 정보를 제거해야 합니다. 이 부분은 짧게라도 반드시 짚어야 합니다.
+
+강사 멘트로는 이렇게 말할 수 있습니다.
+
+&gt; &quot;시트는 학생을 줄 세우는 도구가 아니라, 지원 방법을 묶어 보는 도구입니다. 여기서 중요한 것은 &#x27;누가 못했나&#x27;가 아니라 &#x27;어떤 지원이 반복해서 필요한가&#x27;입니다.&quot;
+
+현장감 있는 예시는 이렇게 넣을 수 있습니다.
+
+&gt; &quot;패들렛에 학생 댓글이 28개 올라오면 교사는 흐뭇합니다. 그런데 수업 끝나고 보면 마음속에 이런 생각이 듭니다. &#x27;좋다, 그런데 이걸 언제 다 읽지?&#x27; 23차시는 그 댓글을 하나씩 다 읽는 부담을 줄이되, 학생 생각을 뭉뚱그리지 않는 방법을 연습하는 시간입니다.&quot;
+
+### 18:00-25:00 24차시: AI 피드백 초안을 환류 결정으로 완성한다
+
+세 번째 차시는 `피드백 검토와 후속 교수학습 개선 방안 수립`입니다(640-667쪽).
+
+이 차시의 출발점은 &quot;짧은 응답과 긴 글은 다른 도구로 본다&quot;입니다(641쪽). Snorkl과 Sheets가 짧은 응답, 설명, 분류, 학생군 파악에 강점이 있다면, Brisk Teaching은 글쓰기 산출물에 대한 문서형 피드백 초안에 적합합니다(642쪽).
+
+교안에서는 6학년 국어 `주장하는 글 쓰기`를 사례로 사용합니다(643-644쪽). 생활 문제 해결을 위한 주장문에서 학생이 주장을 분명히 했는지, 이유가 적절한지, 근거가 타당한지, 반론에 대응했는지, 표현 태도와 글 구조가 적절한지를 봅니다(645쪽).
+
+이 차시에서 강사 선생님들이 강조하실 문장은 이것입니다.
+
+&gt; 루브릭이 선명해야 AI 피드백도 평가 목표를 향합니다.
+
+Brisk의 공식 설명에서도 피드백은 루브릭이나 기준에 맞출 수 있고, 댓글은 교사가 검토하고 승인한 뒤 학생에게 게시되는 구조를 강조합니다. 이 점은 12번 과정과 아주 잘 맞습니다. AI가 글을 읽고 피드백 초안을 줄 수 있지만, 최종 피드백은 교사의 검토와 승인으로 완성됩니다.
+
+646-648쪽에서 반복되는 메시지는 &quot;생성보다 검토&quot;입니다. AI 피드백을 사용할 때 반드시 확인해야 할 것은 다음과 같습니다.
+
+- 학생 글의 실제 내용에 근거했는가
+- 루브릭 기준과 연결되는가
+- 학생이 바로 고칠 수 있는 다음 행동이 보이는가
+- 표현이 초등 학습자에게 적절한가
+- 단정, 낙인, 비교, 과도한 칭찬이나 과도한 비판이 없는가
+- 개별 피드백이 다음 수업 지원으로 이어지는가
+
+교안은 같은 주제의 주장문이라도 피드백 지점이 다르다는 것을 사례로 보여 줍니다(654-658쪽). 어떤 학생은 주장은 분명하지만 근거가 약하고, 어떤 학생은 자료는 있으나 주장과 연결이 약합니다. 어떤 학생은 반론을 예상했지만 답변이 약하고, 어떤 학생은 논리는 좋지만 표현 조정이 필요합니다.
+
+여기서 강사가 꼭 살려야 하는 말은 이것입니다.
+
+&gt; 같은 주제, 다른 피드백 지점.
+
+학생 글이 모두 &quot;학교 주변 안전 문제&quot;를 다뤄도, 필요한 피드백은 다릅니다. 그래서 AI가 만든 피드백 초안은 한 번 더 교사 관점에서 검토되어야 하고(652쪽), 마지막에는 학생 피드백, 학생군 지원, 다음 수업 개선으로 확장되어야 합니다(662-667쪽).
+
+이 차시 말미에는 661쪽의 질문을 반드시 다시 꺼내면 좋습니다.
+
+&gt; &quot;이 자료가 남도록 수업이 설계되었는가?&quot;
+
+아무리 좋은 피드백 도구가 있어도 학생 응답이 남지 않으면 볼 증거가 없습니다. Padlet, 구글폼, Snorkl, 구글 문서, 시트 중 무엇이든 괜찮습니다. 중요한 것은 도구명이 아니라 학생 사고가 다음 수업 판단에 쓸 수 있는 형태로 남는가입니다.
+
+강사 멘트로는 이렇게 말할 수 있습니다.
+
+&gt; &quot;Brisk가 피드백을 달아 준 순간이 끝이 아닙니다. 그 피드백을 보고 선생님이 &#x27;내일은 근거 연결을 다시 미니레슨으로 해야겠다&#x27;라고 정하는 순간이 환류입니다.&quot;
+
+가볍게 말하면 이렇게도 가능합니다.
+
+&gt; &quot;AI 피드백이 학생 글 옆에 붙었다고 끝난 게 아닙니다. 포스트잇을 붙였다고 집 정리가 끝나지는 않잖아요. 이제 무엇을 옮기고, 무엇을 버리고, 무엇을 다시 가르칠지 정해야 합니다.&quot;
+
+### 25:00-28:00 4시간 운영 방안
+
+실제 운영은 4시간 전체를 도구 가입과 화면 따라 하기로 채우지 않는 것이 중요합니다. 교안의 의도대로라면 설명 20%, 실습 50%, 토의 30%입니다(570쪽).
+
+4시간을 실제 240분으로 운영한다면 저는 이렇게 권합니다.
+
+| 시간 | 내용 | 운영 포인트 |
+|---:|---|---|
+| 0-20분 | 과정 취지와 전체 환류 루프 소개 | 평가 결과는 끝이 아니라 다음 수업 출발점 |
+| 20-75분 | 22차시 Snorkl 사고 과정 보기 | 정답, 설명, 재시도, 교사용 결과 화면을 함께 읽기 |
+| 75-85분 | 휴식 | 계정·마이크·녹화 문제 정리 |
+| 85-130분 | 23차시 Sheets/Gemini 학습 데이터 분석 | 학생별 읽기와 학생군별 읽기 구분 |
+| 130-140분 | 휴식 | 시트 공유와 예시 데이터 확인 |
+| 140-195분 | 24차시 Brisk 루브릭 피드백 검토 | 글쓰기 피드백 초안을 교사 피드백으로 수정 |
+| 195-205분 | 휴식 | 산출물 정리 |
+| 205-230분 | 환류 결정 설계와 동료 검토 | 개별 피드백, 학생군 지원, 다음 수업 개선으로 나누기 |
+| 230-240분 | 정리 | 내 수업에 적용할 환류 행동 1개 작성 |
+
+만약 연수가 4차시, 즉 50분 단위 4개 차시로 운영된다면 전체 200분 기준으로 줄여야 합니다.
+
+| 차시 | 50분 운영 |
+|---|---|
+| 1차시 | 과정 프레임과 Snorkl 학생 사고 과정 보기 |
+| 2차시 | Snorkl 교사용 결과 화면과 지원 단서 찾기 |
+| 3차시 | Sheets/Gemini로 학생군별 피드백 초안 만들기 |
+| 4차시 | Brisk 루브릭 피드백 검토와 환류 계획 수립 |
+
+어느 방식이든 강사는 모든 버튼을 완벽히 설명하려고 하지 말고, 각 차시마다 하나의 산출물을 남기게 하면 됩니다.
+
+- 22차시 산출물: 학생 사고 과정에서 찾은 지원 단서 3개
+- 23차시 산출물: 학생군별 피드백 초안과 후속 활동 1개
+- 24차시 산출물: 루브릭 기반 교사 피드백 수정본과 다음 수업 개선안
+
+### 28:00-30:00 마무리
+
+정리하겠습니다.
+
+12번 과정은 세 가지 도구 블록처럼 보이지만, 사실 하나의 흐름입니다.
+
+1. 학생의 사고 과정을 봅니다.
+2. 여러 학생의 응답을 모아 패턴을 봅니다.
+3. AI 피드백 초안을 루브릭과 교사 판단으로 검토합니다.
+4. 마지막에는 다음 수업에서 무엇을 바꿀지 정합니다.
+
+그래서 강사 선생님들께 부탁드리고 싶은 운영 원칙은 세 가지입니다.
+
+첫째, 정답보다 사고 과정을 보게 해 주세요.  
+둘째, AI 초안보다 교사 검토를 보게 해 주세요.  
+셋째, 피드백보다 환류 결정을 남기게 해 주세요.
+
+마지막으로 이런 문장으로 마무리하셔도 좋겠습니다.
+
+&gt; &quot;평가 결과는 끝이 아닙니다. 학생을 다시 보는 자료이고, 교사가 다음 수업을 바꾸는 출발점입니다. AI는 그 출발점을 조금 더 빨리 보여 줄 수 있지만, 방향을 정하는 사람은 여전히 교사입니다.&quot;
+
+## 강사용 운영 메모
+
+### 꼭 살릴 메시지
+
+- &quot;평가 결과 기반 교수학습 환류&quot;는 평가 처리 자동화가 아니라 수업 개선 루프입니다.
+- 정답만 보면 학생 사고 과정과 오개념의 질을 놓칠 수 있습니다(572-576쪽).
+- Snorkl은 음성 설명, 식·표·그림, AI 즉각 피드백, 재시도 여부, 교사용 결과 화면을 학습 증거로 남깁니다(617쪽).
+- 시트에 응답을 모으면 학생별 피드백 단서와 학생군별 지원 단서를 함께 볼 수 있습니다(625쪽).
+- AI 피드백 초안은 근거성, 실행성, 안전성, 환류성으로 검토합니다(633쪽).
+- 루브릭이 명확해야 AI 피드백도 평가 목표를 향합니다(645쪽).
+- 최종 환류는 AI 초안이 아니라 교사의 수정과 수업 조정으로 완성됩니다(667쪽).
+
+### 강사가 조심할 점
+
+1. 도구 계정과 마이크 권한이 시간을 잡아먹습니다.  
+   Snorkl은 학생 모드 녹화, 마이크 권한, 교사 계정, 활동 배정 단계가 있으므로 예시 화면과 대체 자료를 준비하세요.
+
+2. 실습이 &quot;도구 따라 하기&quot;로만 흘러가면 안 됩니다.  
+   각 실습 뒤에는 반드시 &quot;이 결과를 보고 다음 수업에서 무엇을 바꾸나요?&quot;를 물어야 합니다.
+
+3. AI 분석 결과를 정답처럼 다루면 안 됩니다.  
+   분류와 피드백은 초안입니다. 학생 응답, 수업 맥락, 교사 관찰과 종합해야 합니다.
+
+4. 개인정보와 민감정보를 짧게라도 반드시 다룹니다.  
+   학생 이름, 가정 상황, 상담 맥락, 건강·정서 관련 내용은 제거하거나 익명화해야 합니다.
+
+5. 피드백을 너무 많이 만들지 않습니다.  
+   학생이 실제로 고칠 수 있는 우선순위 1-2개가 장문의 친절한 댓글보다 낫습니다.
+
+6. 학생군별 지원을 &quot;수준별 낙인&quot;처럼 말하지 않습니다.  
+   &quot;부족한 학생&quot;이 아니라 &quot;지금 이 개념에서 이 지원이 필요한 학생군&quot;으로 표현합니다.
+
+7. 환류를 반드시 수업 행동으로 닫습니다.  
+   개별 피드백, 소그룹 미니레슨, 전체 재설명, 다음 과제 수정, 루브릭 재안내 중 하나로 끝나야 합니다.
+
+### 강사의 마음을 편하게 하는 해석
+
+강사 선생님들에게는 아래처럼 말해 주면 좋습니다.
+
+&gt; &quot;이 교안은 Snorkl, Sheets, Brisk의 모든 기능을 설명하는 교안이 아닙니다. 평가 결과를 학생 지원과 다음 수업 개선으로 바꾸는 판단 루틴을 연습시키는 교안입니다.&quot;
+
+운영 중 문제가 생겼을 때도 기준은 간단합니다.
+
+| 상황 | 강사의 대응 방향 |
+|---|---|
+| Snorkl 녹화나 마이크가 안 됨 | 강사 예시 응답을 함께 보고 학습 증거 읽기 활동으로 전환 |
+| Gemini/Sheets 함수가 안 됨 | 준비된 AI 피드백 초안 예시를 나눠 주고 검토 활동 진행 |
+| Brisk 로그인이 막힘 | 생성된 피드백 예시를 활용해 루브릭 기반 수정 실습 진행 |
+| 시간이 부족함 | 도구 시연을 줄이고 `증거 - 판단 - 환류 행동`만 남김 |
+| 참가자가 AI 결과를 과신함 | 633쪽 네 질문으로 다시 검토하게 함 |
+
+강사가 가져야 할 포지션은 &quot;AI 피드백 전문가&quot;보다 &quot;환류 설계 안내자&quot;입니다. 모든 기능을 아는 사람이 아니라, 참가자가 자기 수업에서 학생 증거를 읽고 다음 행동을 정하게 하는 사람입니다.
+
+### 현장 반응별 응답
+
+수강생을 유형으로 나누어 판단하기보다, 연수장에서 실제로 나올 수 있는 반응에 짧게 답할 준비를 해 두면 좋습니다. 핵심은 반박보다 인정, 그다음 실행 가능한 장면 하나로 낮추는 것입니다.
+
+| 현장 반응 | 강사의 좋은 응답 |
+|---|---|
+| &quot;채점하고 나면 이미 지쳐요. 환류까지 할 여력이 없어요.&quot; | &quot;맞습니다. 그래서 수업 전체를 다시 설계하자는 것이 아니라, 다음 수업에서 바꿀 장면 하나만 정해 보겠습니다.&quot; |
+| &quot;AI 피드백을 믿어도 되나요?&quot; | &quot;믿자는 과정이 아닙니다. 근거성, 실행성, 안전성, 환류성으로 의심하고 검토하는 과정입니다.&quot; |
+| &quot;데이터가 다음 수업이랑 어떻게 연결되죠?&quot; | &quot;학생군별로 필요한 지원을 보고, 다음 수업 도입, 소그룹 미니레슨, 개별 피드백 중 하나로 연결해 보겠습니다.&quot; |
+| &quot;학생 응답을 매번 남겨야 하나요?&quot; | &quot;모든 활동을 기록하자는 뜻은 아닙니다. 환류가 필요한 핵심 장면에서만 학생 사고가 남도록 설계하면 됩니다.&quot; |
+| &quot;도구가 안 되면 이 차시는 못 하나요?&quot; | &quot;도구가 막혀도 예시 응답과 피드백 초안으로 증거 읽기와 환류 결정 실습은 할 수 있습니다.&quot; |
+| &quot;AI 피드백을 학생에게 바로 보여줘도 되나요?&quot; | &quot;바로 보내기보다 교사가 먼저 검토하고 수정하는 것을 원칙으로 안내하는 편이 안전합니다.&quot; |
+
+### 예비 Q&amp;A
+
+도구 접근, 계정, 정책은 학교와 교육청 환경에 따라 달라질 수 있습니다. 그래서 답변은 단정하지 말고, 사전 확인과 대체 활동을 함께 안내하는 편이 좋습니다.
+
+| 질문 | 답변 방향 |
+|---|---|
+| Snorkl이 현장에서 바로 되나요? | 연수 전 교사 계정, 학생 참여 방식, 마이크 권한을 확인하세요. 접속이 안 되는 경우를 대비해 강사용 예시 응답을 준비하세요. |
+| Gemini/Sheets 기능이 모든 계정에서 되나요? | 계정과 기관 정책에 따라 기능 접근이 다를 수 있습니다. 실습 전 사용 가능 여부를 확인하고, 안 될 경우 준비된 시트 분석 예시로 검토 활동을 진행하세요. |
+| Brisk 설치가 어려우면 어떻게 하나요? | 확장 프로그램 설치가 막히는 환경이 있을 수 있습니다. 설치 실습에 매달리기보다, 생성된 피드백 예시를 루브릭으로 검토하는 활동을 준비하세요. |
+| AI 피드백은 어느 정도까지 믿어도 되나요? | 초안으로만 다룹니다. 학생 응답에 근거하는지, 다음 행동이 보이는지, 안전한 표현인지, 다음 수업으로 이어지는지를 교사가 확인해야 합니다. |
+| 개인정보는 어떻게 처리하나요? | 학생 이름, 가정 상황, 상담 맥락, 건강·정서 정보 등 불필요하거나 민감한 정보는 입력하지 않는 방향으로 안내하세요. 가능하면 익명화된 예시 자료를 씁니다. |
+
+### 요즘 교사들이 공감하는 말
+
+아래 문장은 발표 중간중간 분위기가 딱딱해질 때 넣기 좋습니다.
+
+- &quot;대시보드는 많은데 내일 수업이 그대로라면, 데이터가 아니라 장식이 됩니다.&quot;
+- &quot;AI 피드백이 길수록 좋은 것은 아닙니다. 학생이 읽고 움직일 수 있어야 좋은 피드백입니다.&quot;
+- &quot;정답률은 평균을 보여 주지만, 교사는 평균 뒤의 사연을 봐야 합니다.&quot;
+- &quot;루브릭 없이 AI에게 피드백을 맡기는 것은 목적지 없이 내비게이션을 켜는 것과 비슷합니다.&quot;
+- &quot;학생군은 줄 세우기가 아니라 지원 방법을 묶어 보는 방식입니다.&quot;
+
+## 4시간 연수 운영안 상세
+
+### 운영 원칙
+
+- 설명은 짧게: 각 도구 설명은 5분을 넘기지 않습니다.
+- 실습은 증거 중심으로: 버튼을 누른 흔적보다 학생 사고와 지원 단서를 찾게 합니다.
+- 토의는 판단 중심으로: &quot;AI 피드백이 괜찮나요?&quot;보다 &quot;이 피드백을 보고 다음 수업을 어떻게 바꾸나요?&quot;를 묻습니다.
+- 강사는 보험을 준비합니다: 예비 계정, 예비 링크, 예시 응답, 시트 샘플, Brisk 피드백 예시, 오프라인 검토지를 준비합니다.
+- 사례는 작게, 자주 넣습니다: 10분마다 한 번씩 &quot;실제 교실에서는 이렇게 보입니다&quot;를 끼워 넣으면 추상도가 확 내려갑니다.
+
+### 240분 운영 시나리오
+
+#### 0-20분: 전체 프레임
+
+목표: 강사와 참여자가 12번 과정을 하나의 환류 루프로 이해하게 합니다.
+
+진행:
+
+- 오늘의 핵심 문장 제시: &quot;평가 결과는 끝이 아니라 다음 수업의 출발점&quot;
+- 세 차시 흐름 소개
+- 연수 산출물 안내
+- 개인정보와 AI 결과 검토 원칙 확인
+
+강사 멘트:
+
+&gt; &quot;오늘은 평가 결과를 더 많이 모으는 시간이 아닙니다. 평가 결과를 보고 수업을 어디서 바꿀지 정하는 시간입니다.&quot;
+
+추가 오프닝 사례:
+
+&gt; &quot;요즘은 점수, 댓글, 음성, 시트, AI 피드백까지 자료가 너무 많이 남습니다. 그런데 자료가 많다고 환류가 되는 것은 아닙니다. 오늘은 그 자료를 다음 수업 행동으로 바꾸는 연습을 합니다.&quot;
+
+#### 20-75분: 22차시 Snorkl 사고 과정 보기
+
+목표: 참가자가 Snorkl 응답에서 학생 사고 과정과 지원 단서를 읽습니다.
+
+진행:
+
+1. 비와 비율 불량률 문제 맥락 소개
+2. 학생 모드로 말하며 설명하기 체험
+3. AI 피드백 확인
+4. 다시 답변하기 체험
+5. 교사용 결과 화면에서 정답·오답 응답 보기
+6. 학생별 피드백과 성장 여부 확인
+7. 공통 오류와 후속 지원 단서 작성
+
+볼 것:
+
+- 기준량을 정확히 잡았는가
+- 비교하는 양을 어떻게 표현했는가
+- 계산은 맞지만 질문 해석이 흔들리지는 않았는가
+- AI 피드백 후 재시도에서 무엇이 바뀌었는가
+- 교사는 전체 재설명, 소그룹 지원, 개별 피드백 중 무엇을 선택할 것인가
+
+강사 멘트:
+
+&gt; &quot;Snorkl에서 중요한 것은 녹음이 잘 되었느냐가 아니라, 학생이 어디서 생각을 멈췄느냐입니다.&quot;
+
+짧은 농담:
+
+&gt; &quot;마이크 권한이 안 열릴 때가 있습니다. 그럴 때는 AI보다 브라우저가 더 강력한 수업 변수라는 것을 인정하고, 예시 응답으로 넘어가시면 됩니다.&quot;
+
+#### 75-85분: 휴식 및 접속 정리
+
+목표: 다음 실습을 위해 계정, 마이크, 링크 문제를 조용히 정리합니다.
+
+팁:
+
+- 문제가 생긴 참가자는 쉬는 시간에 1:1로 돕습니다.
+- 전체 시간을 멈추고 계정 문제를 해결하지 않습니다.
+- Snorkl이 안 되는 참가자는 강사 예시 자료로 학습 증거 읽기를 계속하게 합니다.
+
+#### 85-130분: 23차시 Sheets/Gemini 학습 데이터 분석
+
+목표: 참가자가 학생 응답을 학생별, 학생군별로 읽고 피드백 초안을 검토합니다.
+
+진행:
+
+1. 동물 보호소 안락사 토론 Padlet 사례 소개
+2. 응답 시트 구조 확인
+3. 학생별 피드백 단서 찾기
+4. 학생군별 공통 보완점 찾기
+5. Gemini/Sheets 함수 또는 예시 결과로 피드백 초안 확인
+6. 네 질문으로 AI 초안 검토
+7. 후속 토론 활동 또는 미니레슨 아이디어 작성
+
+AI 피드백 초안 검토 질문:
+
+- 이 피드백은 학생의 실제 응답에 근거하는가?
+- 학생이 다음에 무엇을 해야 하는지 보이는가?
+- 단정, 낙인, 비교, 성격 추정이 없는가?
+- 다음 수업에서 교사가 바꿀 장면으로 이어지는가?
+
+강사 멘트:
+
+&gt; &quot;AI가 학생 응답을 분류해 줄 수는 있습니다. 하지만 그 분류가 수업적으로 의미 있는 묶음인지 결정하는 것은 교사입니다.&quot;
+
+실제감 있는 추가 사례:
+
+&gt; &quot;학생 응답을 하나씩 읽으면 &#x27;이 학생에게 뭐라고 말하지?&#x27;가 보입니다. 그런데 시트로 모아 보면 &#x27;아, 우리 반이 전체적으로 반론에 답하는 힘이 약하구나&#x27;가 보입니다. 그 순간 피드백은 개별 코멘트에서 다음 수업 설계로 넘어갑니다.&quot;
+
+#### 130-140분: 휴식
+
+목표: 시트 공유 상태와 Brisk 실습 준비 상태를 확인합니다.
+
+#### 140-195분: 24차시 Brisk 루브릭 피드백 검토
+
+목표: 참가자가 AI 피드백 초안을 루브릭 기준으로 검토하고 교사 피드백으로 수정합니다.
+
+진행:
+
+1. 짧은 응답과 긴 글에 적합한 도구 차이 확인
+2. 6학년 국어 주장하는 글 쓰기 사례 소개
+3. 루브릭 기준 확인
+4. Brisk 피드백 초안 생성 또는 예시 확인
+5. 교사 관점에서 피드백 검토
+6. 우선순위 1-2개로 피드백 수정
+7. 같은 주제, 다른 피드백 지점 비교
+
+루브릭 예시:
+
+| 기준 | 확인할 내용 |
+|---|---|
+| 주장 명확성 | 글쓴이의 입장이 분명하게 드러나는가 |
+| 이유 적절성 | 주장을 뒷받침하는 이유가 타당한가 |
+| 근거 타당성 | 근거가 주장과 관련 있고 충분한가 |
+| 반론 대응 | 예상되는 반론을 이해하고 답변했는가 |
+| 표현 태도 | 상대를 존중하는 표현을 사용했는가 |
+| 글 구조 | 주장, 이유, 근거, 반론, 답변, 정리가 연결되는가 |
+
+강사 멘트:
+
+&gt; &quot;루브릭은 AI에게 주는 채점표이기도 하지만, 학생에게 보여 줄 길 안내판이기도 합니다.&quot;
+
+짧은 농담:
+
+&gt; &quot;AI에게 &#x27;좋은 피드백 해 줘&#x27;라고만 하면, AI도 좋은 사람이 되려고 너무 애씁니다. 그래서 칭찬은 많은데 고칠 곳은 흐릿한 피드백이 나옵니다. 기준을 줘야 합니다.&quot;
+
+#### 195-205분: 휴식
+
+목표: 산출물을 정리하고 환류 계획 단계로 넘어갈 준비를 합니다.
+
+#### 205-230분: 환류 결정 설계와 동료 검토
+
+목표: 참가자가 피드백 초안을 다음 수업 개선안으로 바꿉니다.
+
+진행:
+
+1. 개별 피드백, 학생군 지원, 전체 수업 개선을 구분
+2. 다음 수업에서 바꿀 장면 1개 작성
+3. 동료와 환류 계획 교환
+4. 실행 가능성 점검
+5. 수정 후 최종 공유
+
+환류 계획 점검 질문:
+
+- 이 환류는 학생의 실제 증거에서 출발했는가?
+- 학생이 다음 행동을 알 수 있는가?
+- 교사가 다음 수업에서 실행할 장면이 구체적인가?
+- 너무 많은 학생을 한꺼번에 묶거나 낙인찍고 있지는 않은가?
+- 개인정보와 민감정보를 안전하게 처리했는가?
+
+더 짧게는 아래 세 질문만으로도 충분합니다.
+
+1. 이번 수업에서 학생 응답이 어딘가에 남는가?
+2. 그 응답에서 패턴을 볼 수 있는가?
+3. 패턴을 보고 다음 수업에서 바꿀 장면 하나가 있는가?
+
+강사 멘트:
+
+&gt; &quot;환류 계획은 거창할 필요가 없습니다. 다음 수업 도입 5분을 바꾸는 것도 환류입니다. 중요한 것은 평가 결과가 수업을 실제로 움직였는가입니다.&quot;
+
+#### 230-240분: 정리와 적용 약속
+
+목표: 각 참가자가 다음 주 수업에서 시도할 작은 환류 행동 하나를 정합니다.
+
+마무리 질문:
+
+- 내 수업에서 평가 결과를 보고 가장 먼저 바꿀 장면 하나는 무엇인가요?
+- 오늘 만든 피드백 중 학생에게 바로 줄 수 있는 것은 무엇인가요?
+- 오늘 만든 피드백 중 교사가 다시 검토해야 하는 것은 무엇인가요?
+- 개별 피드백, 학생군 지원, 전체 수업 개선 중 나에게 가장 필요한 환류 방식은 무엇인가요?
+- 다음 수업에서 학생 응답이 남도록 바꿀 수 있는 작은 장치는 무엇인가요?
+
+마무리 멘트:
+
+&gt; &quot;오늘의 목표는 AI 피드백을 많이 만드는 것이 아니라, 평가 결과를 보고 수업을 실제로 바꾸는 루프 하나를 가져가는 것입니다.&quot;
+
+## 강사에게 주면 좋은 5분 브리핑 요약
+
+시간이 아주 짧다면 아래만 말해도 됩니다.
+
+1. 12번 과정은 `학생 사고 과정 확인 - 학습 데이터 분석 - AI 피드백 검토 - 후속 수업 개선`의 환류 과정입니다.
+2. 도구는 Snorkl, Gemini/Google Sheets, Brisk Teaching이 나오지만, 핵심은 도구명이 아닙니다.
+3. Snorkl은 말, 식, 그림, 재시도 여부를 통해 정답 뒤의 사고 과정을 보게 합니다.
+4. Sheets/Gemini는 학생별 응답과 학생군별 패턴을 읽어 피드백 초안을 만드는 데 활용합니다.
+5. Brisk는 글쓰기 산출물에 루브릭 기반 피드백 초안을 제공하지만, 최종 피드백은 교사가 검토합니다.
+6. 22차시에서 학생 사고 증거가 남아야 23차시 분석과 24차시 환류 결정이 살아납니다.
+7. 마지막 메시지는 &quot;AI가 피드백을 끝내는 수업&quot;이 아니라 &quot;교사가 평가 결과를 다음 수업으로 환류하는 수업&quot;입니다.
+
+## 자료 근거
+
+### PDF 근거
+
+- 567쪽: 과정명 `평가 결과 기반 교수학습 환류`
+- 568쪽: 교원 AI·디지털 교육 역량체계
+- 569쪽: 학습 안내, 학습 목표, 학습 활동, 평가 방안
+- 570쪽: 학습 형태 20% 강의형, 50% 실습형, 30% 토의·토론형
+- 571-620쪽: 22차시 평가 결과 기반 교수학습 환류 이해
+- 617쪽: Snorkl 학습 증거와 교사 활용 지점
+- 619쪽: Snorkl은 `피드백 완료`가 아니라 `환류의 출발점`
+- 621-639쪽: 23차시 학습 데이터 분석과 맞춤형 피드백 설계
+- 625쪽: 시트에 모이면 학생군이 보인다는 메시지
+- 633쪽: AI 피드백 초안을 4개의 질문으로 검토
+- 637쪽: 학생 응답을 AI에 넣기 전에 확인할 것
+- 640-667쪽: 24차시 피드백 검토와 후속 교수학습 개선 방안 수립
+- 645쪽: AI 피드백 기준은 루브릭으로 명확히 한다
+- 667쪽: Snorkl, Gemini/Sheets, Brisk, 교사 판단을 연결해 환류 완성
+- 668-669쪽: 정리 및 마무리
+
+### 외부 참고 자료
+
+- Snorkl Help Center, `What Is Snorkl?`  
+  https://help.snorkl.app/en/articles/12615061-what-is-snorkl  
+  Snorkl을 학생이 말하고, 쓰고, 그리며 사고 과정을 드러내고, AI 즉각 피드백과 교사용 대시보드로 형성평가를 돕는 플랫폼으로 설명합니다.
+
+- Google Workspace Updates, `Generate data with Gemini in Google Sheets`  
+  https://workspaceupdates.googleblog.com/2025/06/generate-data-with-gemini-in-google-sheets.html  
+  Google Sheets의 AI function이 텍스트 생성, 요약, 범주화, 감정 분석 등에 활용될 수 있음을 설명합니다.
+
+- Brisk Teaching, `Give Feedback`  
+  https://www.briskteaching.com/give-feedback  
+  Brisk가 루브릭·기준과 연계된 피드백, Google Docs 댓글, 교사 검토 후 게시 구조를 제공한다는 점을 확인할 수 있습니다.
+
+- Brisk Teaching, `Brisk Boost`  
+  https://www.briskteaching.com/briskboost  
+  교사가 활동 목표, 학년, 언어, 가드레일을 설정하고 학생 진행 상황을 모니터링한다는 관점에서 학생 안전과 교사 가시성 설명에 참고할 수 있습니다.
+
+- Education Endowment Foundation, `Teacher Feedback to Improve Pupil Learning`  
+  https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/feedback  
+  좋은 피드백은 방법보다 원리가 중요하며, 학생이 피드백을 받아 다음 학습으로 움직일 수 있어야 한다는 점을 설명합니다.
+
+- OECD Digital Education Outlook 2026 소개, `How generative AI can support learning when used effectively`  
+  https://digital-skills-jobs.europa.eu/en/latest/news/oecd-digital-education-outlook-2026-how-generative-ai-can-support-learning-when-used  
+  생성형 AI는 명확한 교수학습 원리 안에서 쓰일 때 학습을 지원하며, 그렇지 않으면 과제 수행만 빨라지고 실제 학습으로 이어지지 않을 수 있다는 관점을 제공합니다.
+
+- Gallup, `Most Teachers Receive No Formal Guidance on AI Use`  
+  https://news.gallup.com/poll/710534/teachers-receive-no-formal-guidance.aspx  
+  교사들이 AI를 업무에 쓰는 흐름은 커지고 있지만 공식 안내는 부족하다는 조사 결과로, 피드백 자동화보다 판단 기준이 필요하다는 맥락을 설명할 수 있습니다.
+
+- Stanford SCALE Initiative, `The Evidence Base on AI in K-12: A 2026 Review`  
+  https://scale.stanford.edu/sites/default/files/The%20Evidence%20Base%20on%20AI%20in%20K-12%20Report.pdf  
+  K-12 AI 연구에서 도구 접근 중 성과 향상, 독립 수행 전이의 불확실성, 가드레일이 있는 AI 튜터의 가능성 등을 정리합니다.
+
+- UNESCO, `AI competency framework for teachers`  
+  https://www.unesco.org/en/articles/ai-competency-framework-teachers  
+  교사 AI 역량을 인간 중심 사고, AI 윤리, AI 기초와 활용, AI 교수법, 전문적 학습으로 제시합니다.
+
+## 발표자가 기억할 마지막 문장
+
+&gt; &quot;12번 과정은 평가 결과를 정리하는 과정이 아닙니다. 학생의 다음 배움과 교사의 다음 수업을 설계하는 과정입니다.&quot;
+
+더 짧게 닫고 싶다면 이렇게 말하면 됩니다.
+
+&gt; &quot;평가 결과는 끝이 아니라, 다음 수업을 바꾸는 출발점입니다.&quot;
+
+연수 성공 기준까지 붙여 말하면 이렇게 닫을 수 있습니다.
+
+&gt; &quot;오늘의 목표는 AI 피드백을 많이 만드는 것이 아니라, 학생 응답을 보고 다음 수업에서 바꿀 장면 하나를 정하게 하는 것입니다.&quot;
+</pre>
+    </details>
   </main>
-  <footer>
-    <div class="wrap">Source condensed for 30-minute presenter cue-card use only. No external dependencies.</div>
-  </footer>
+  <footer class="footer">원본 스크립트를 HTML로 변환한 표시본입니다. 내용 수정 없이 읽기용 레이아웃만 적용했습니다.</footer>
 </body>
 </html>
